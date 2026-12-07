@@ -107,7 +107,8 @@ function showPreviewSource() {
     const detail = info.detail ? " · 子毛比例 " + Math.round(info.detail.child_fraction * 100) + "%" : "";
     const sample = info.collection ? " · 包内预览 " + (info.collection === "Golden Retriever" ? "金毛（Golden Retriever）" : info.collection) : "";
     const reason = info.stillReason ? " · " + info.stillReason : "";
-    renderInfo.textContent = "Cycles CUDA · " + label + " · " + frames + detail + sample + reason;
+    const visibility = info.renderEnabledMeshes?.length ? " · 预览启用了原工程视口中可见的 " + info.renderEnabledMeshes.length + " 个动物网格" : "";
+    renderInfo.textContent = "Cycles CUDA · " + label + " · " + frames + detail + sample + visibility + reason;
   }
   const deps = byId("preview-dependencies");
   const missing = source.missingImages || [];
