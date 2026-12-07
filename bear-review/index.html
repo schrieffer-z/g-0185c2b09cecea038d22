@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>熊类毛发审阅 · Ultra 3D</title>
+<link rel="stylesheet" href="review.css"><script src="review.js" defer></script></head>
+<body><main class="shell">
+<header><a href="../">← 资产图库</a><span lang="en">Ultra 3D</span></header>
+<div class="heading"><div><h1>熊类毛发审阅</h1><p>查看动作渲染，按成品提交修改建议。</p></div><button id="refresh" type="button">刷新成品</button></div>
+<nav id="groups" aria-label="审阅批次"><button type="button" data-group="T1" aria-pressed="true">T1　整套 GT 移植 <span id="count-T1">—</span></button><button type="button" data-group="T2" aria-pressed="false">T2　毛层组合 <span id="count-T2">—</span></button></nav>
+<p id="catalog-status" role="status" class="quiet">正在读取渲染清单…</p>
+<section id="empty" hidden><h2>等待首个成品</h2><p>通过渲染校验的动作视频会出现在这里。</p></section>
+<div id="work" hidden><div class="picker"><label for="pick">选择成品</label><select id="pick"></select><button type="button" id="prev" aria-label="上一个成品">←</button><button type="button" id="next" aria-label="下一个成品">→</button></div>
+<div class="columns"><section class="player"><video id="video" controls playsinline muted loop preload="metadata"></video><div class="caption"><h2 id="title"></h2><p id="meta"></p><code id="task-id"></code></div></section>
+<form id="feedback"><h2>提交修改建议</h2><label for="name">填写人</label><input required id="name" maxlength="60" autocomplete="name" placeholder="你的名字">
+<label for="note">建议</label><textarea required id="note" maxlength="2500" rows="6" placeholder="哪个部位需要调整？动作里看到了什么？"></textarea>
+<label class="timer"><input type="checkbox" id="attach-time"><span>附上当前播放时间</span> <output id="clock">0:00</output></label>
+<button class="primary" type="submit" id="submit">保存到 NAS</button><p id="receipt" role="status" aria-live="polite"></p></form></div></div>
+</main></body></html>
