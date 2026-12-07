@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ultra 3D 资产渲染图和 NAS 工程位置。">
+  <meta name="robots" content="noindex, nofollow, noimageindex">
+  <title>Ultra 3D · 资产图库</title>
+  <link rel="stylesheet" href="gallery.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="gallery.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <h1><span class="wordmark" lang="en">Ultra 3D</span><span class="gallery-title">资产图库</span></h1>
+      <label class="search">
+        <span class="search-icon" aria-hidden="true"></span>
+        <input id="search" type="search" aria-label="搜索资产名或 NAS 路径" placeholder="搜索资产名或 NAS 路径" autocomplete="off">
+      </label>
+    </div>
+  </header>
+  <main class="shell" id="gallery">
+    <div class="toolbar">
+      <nav class="filters" aria-label="资产目录">
+        <button type="button" data-group="benchmark" aria-pressed="true">全部资产</button>
+        <button type="button" data-group="clean" aria-pressed="false">Clean</button>
+        <button type="button" data-group="unclean" aria-pressed="false">Unclean</button>
+        <button type="button" data-group="cotw" aria-pressed="false">COTW</button>
+      </nav>
+      <p id="count" class="count" aria-live="polite"></p>
+    </div>
+    <div id="grid" class="grid"></div>
+    <p id="empty" class="empty" hidden>没有匹配的资产</p>
+    <nav id="pagination" class="pagination" aria-label="图库分页" hidden>
+      <button id="previous" type="button">上一页</button>
+      <span id="page-number"></span>
+      <button id="next" type="button">下一页</button>
+    </nav>
+    <noscript><p>请启用 JavaScript 浏览图库。</p></noscript>
+  </main>
+
+  <template id="asset-card">
+    <article class="asset">
+      <button class="picture" type="button" aria-haspopup="dialog"><img alt=""><span class="zoom" aria-hidden="true">+</span></button>
+      <div class="asset-info">
+        <div class="asset-heading">
+          <h2 class="asset-name"></h2>
+          <button class="copy" type="button">复制 NAS</button>
+        </div>
+        <p class="variant" hidden></p>
+        <code class="nas-path"></code>
+        <code class="nas-path archive-member" hidden></code>
+        <button class="other-sources" type="button" aria-haspopup="dialog" hidden></button>
+      </div>
+    </article>
+  </template>
+
+  <dialog id="preview" aria-labelledby="preview-title">
+    <div class="preview-heading">
+      <div><h2 id="preview-title"></h2><p id="preview-variant" class="variant" hidden></p></div>
+      <form method="dialog"><button class="close" aria-label="关闭预览" autofocus>×</button></form>
+    </div>
+    <div class="preview-picture"><img id="preview-image" alt=""></div>
+    <div class="preview-info">
+      <div class="preview-location"><span>NAS 位置</span><button class="copy" id="copy-preview" type="button">复制 NAS</button></div>
+      <select id="preview-source" aria-label="选择 NAS 位置" hidden></select>
+      <code id="preview-path" class="nas-path"></code>
+      <code id="preview-member" class="nas-path archive-member" hidden></code>
+    </div>
+  </dialog>
+  <p class="sr-only" id="copy-status" role="status"></p>
+</body>
+</html>
