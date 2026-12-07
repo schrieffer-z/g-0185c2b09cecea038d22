@@ -196,14 +196,22 @@ function changePage(direction) {
   grid.querySelector(".picture").focus({ preventScroll: true });
 }
 
+function showGroupFromUrl() {
+  const requested = location.hash.slice(1);
+  group = Object.hasOwn(groups, requested) ? requested : "benchmark";
+  page = 0;
+  for (const filter of filters) filter.setAttribute("aria-pressed", String(filter.dataset.group === group));
+  render();
+}
+
 for (const filter of filters) {
   filter.addEventListener("click", () => {
-    group = filter.dataset.group;
-    page = 0;
-    for (const option of filters) option.setAttribute("aria-pressed", String(option === filter));
-    render();
+    const hash = "#" + filter.dataset.group;
+    if (location.hash === hash) showGroupFromUrl();
+    else location.hash = hash;
   });
 }
+window.addEventListener("hashchange", showGroupFromUrl);
 search.addEventListener("input", () => {
   page = 0;
   render();
@@ -215,4 +223,4 @@ byId("copy-preview").addEventListener("click", event => copyPath(previewPath.tex
 preview.addEventListener("click", event => {
   if (event.target === preview) preview.close();
 });
-render();
+showGroupFromUrl();
