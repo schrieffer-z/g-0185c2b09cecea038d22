@@ -114,7 +114,11 @@ function showPreviewSource() {
   const missing = source.missingImages || [];
   deps.textContent = missing.length ? "源工程缺少的图像 · " + missing.join("、") : "";
   if (source.materialDefaults?.length) deps.textContent += "。预览采用材质默认值的输入 · " + source.materialDefaults.join("、");
-  deps.hidden = !missing.length;
+  if (info?.restoredImages?.length) {
+    if (deps.textContent) deps.textContent += "。";
+    deps.textContent += "已从原包接回贴图 · " + info.restoredImages.join("、");
+  }
+  deps.hidden = !deps.textContent;
 }
 
 function openPreview(asset) {
