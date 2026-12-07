@@ -203,7 +203,11 @@ function makeCard(asset, index) {
 
 function render() {
   const words = normalize(search.value).trim().split(/\s+/).filter(Boolean);
-  const assets = groups[group].filter(asset => words.every(word => searchText.get(asset).includes(word)));
+  const assets = groups[group].filter(asset => words.every(word =>
+    /^#\d+$/.test(word)
+      ? asset.sources.some(source => source.number === Number(word.slice(1)))
+      : searchText.get(asset).includes(word)
+  ));
   const pages = Math.ceil(assets.length / pageSize);
   for (const video of grid.querySelectorAll("video")) { autoplay.unobserve(video); release(video); }
   grid.replaceChildren(...assets.slice(page * pageSize, (page + 1) * pageSize).map(makeCard));
