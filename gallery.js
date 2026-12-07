@@ -36,7 +36,9 @@ function release(video) {
   video.removeAttribute("src");
   video.load();
 }
-preview.addEventListener("close", () => release(previewVideo));
+preview.addEventListener("close", () => {
+  if (!preview.open) release(previewVideo);
+});
 
 let group = "benchmark";
 let page = 0;
