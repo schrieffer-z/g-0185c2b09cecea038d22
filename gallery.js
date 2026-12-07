@@ -123,12 +123,11 @@ function showPreviewSource() {
   }
   const deps = byId("preview-dependencies");
   const missing = source.missingImages || [];
-  deps.textContent = missing.length ? "源工程缺少的图像 · " + missing.join("、") : "";
-  if (source.materialDefaults?.length) deps.textContent += "。预览采用材质默认值的输入 · " + source.materialDefaults.join("、");
-  if (info?.restoredImages?.length) {
-    if (deps.textContent) deps.textContent += "。";
-    deps.textContent += "已从原包接回贴图 · " + info.restoredImages.join("、");
-  }
+  const notes = [];
+  if (missing.length) notes.push("源工程缺少的图像 · " + missing.join("、"));
+  if (source.materialDefaults?.length) notes.push("预览采用材质默认值的输入 · " + source.materialDefaults.join("、"));
+  if (info?.restoredImages?.length) notes.push("已从原包接回贴图 · " + info.restoredImages.join("、"));
+  deps.textContent = notes.join("。");
   deps.hidden = !deps.textContent;
 }
 
@@ -138,7 +137,7 @@ function openPreview(asset) {
     const primary = {...source, choiceLabel:collectionLabel(source.renderInfo.collection)};
     return [primary, ...source.otherPreviews.map(view => ({
       ...source, choiceLabel:collectionLabel(view.renderInfo.collection), image:view.image, video:null,
-      renderInfo:view.renderInfo, missingImages:[], materialDefaults:[],
+      renderInfo:view.renderInfo, missingImages:[], materialDefaults:view.materialDefaults || [],
     }))];
   });
   previewAsset = {...asset, sources:choices};
