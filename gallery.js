@@ -113,7 +113,8 @@ function showPreviewSource() {
     const sample = info.collection ? " · 包内预览 " + (info.collection === "Golden Retriever" ? "金毛（Golden Retriever）" : info.collection) : "";
     const reason = info.stillReason ? " · " + info.stillReason : "";
     const visibility = info.renderEnabledMeshes?.length ? " · 预览启用了原工程视口中可见的 " + info.renderEnabledMeshes.length + " 个动物网格" : "";
-    renderInfo.textContent = "Cycles CUDA · " + label + " · " + frames + detail + sample + visibility + reason;
+    const matte = info.holdoutCollection ? " · 预览已关闭动物集合的遮罩，显示原材质和毛发" : "";
+    renderInfo.textContent = "Cycles CUDA · " + label + " · " + frames + detail + sample + visibility + matte + reason;
   }
   const deps = byId("preview-dependencies");
   const missing = source.missingImages || [];
