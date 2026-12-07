@@ -98,6 +98,15 @@ function showPreviewSource() {
   const origin = byId("preview-origin");
   origin.textContent = source.origin || "";
   origin.hidden = !source.origin;
+  const renderInfo = byId("preview-render-info");
+  const info = source.renderInfo;
+  renderInfo.hidden = !info;
+  if (info) {
+    const label = info.mode === "still" ? "静帧" : (info.action || "原工程时间线");
+    const frames = info.mode === "still" ? "第 " + info.range[0] + " 帧" : info.frames + " 帧";
+    const detail = info.detail ? " · 子毛比例 " + Math.round(info.detail.child_fraction * 100) + "%" : "";
+    renderInfo.textContent = "Cycles CUDA · " + label + " · " + frames + detail;
+  }
   const deps = byId("preview-dependencies");
   const missing = source.missingImages || [];
   deps.textContent = missing.length ? "源工程缺少的图像 · " + missing.join("、") : "";
