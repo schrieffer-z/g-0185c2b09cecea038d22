@@ -3,12 +3,12 @@
 const byId = id => document.getElementById(id);
 const { clean, unclean, cotw } = window.ULTRA_ASSETS;
 const groups = { benchmark: [...clean, ...unclean], clean, unclean, cotw };
-const pageSize = 30;
+const pageSize = 32;
 const number = new Intl.NumberFormat("zh-CN");
 const normalize = text => text.normalize("NFKC").toLowerCase().replace(/[_-]/g, " ");
 const searchText = new Map([...groups.benchmark, ...cotw].map(asset => [
   asset,
-  normalize([asset.name, asset.variant, ...asset.sources.flatMap(source => [source.name, source.path, source.member])].join(" ")),
+  normalize([asset.name, asset.variant, ...asset.sources.flatMap(source => [source.name, source.path, source.member, source.origin, source.number])].join(" ")),
 ]));
 
 const search = byId("search");
@@ -23,6 +23,20 @@ const previewImage = byId("preview-image");
 const previewPath = byId("preview-path");
 const copyStatus = byId("copy-status");
 const copyTimers = new WeakMap();
+const previewVideo = byId("preview-video");
+const autoplay = new IntersectionObserver(entries => {
+  for (const {target, isIntersecting} of entries) {
+    if (!isIntersecting) { target.pause(); continue; }
+    if (!target.hasAttribute("src")) target.src = target.dataset.src;
+    target.play().catch(() => {});
+  }
+});
+function release(video) {
+  video.pause();
+  video.removeAttribute("src");
+  video.load();
+}
+preview.addEventListener("close", () => release(previewVideo));
 
 let group = "benchmark";
 let page = 0;
@@ -66,7 +80,17 @@ function showPreviewSource() {
   const name = source.name || previewAsset.name;
   byId("preview-title").textContent = name;
   previewImage.alt = `${name}渲染图`;
-  previewImage.src = source.image;
+  release(previewVideo);
+  previewVideo.hidden = !source.video;
+  previewImage.hidden = Boolean(source.video) || !source.image;
+  byId("preview-pending").hidden = Boolean(source.image || source.video);
+  if (source.image) previewImage.src = source.image;
+  else previewImage.removeAttribute("src");
+  if (source.video) {
+    previewVideo.poster = source.image || "";
+    previewVideo.src = source.video;
+    previewVideo.play().catch(() => {});
+  }
   previewPath.textContent = source.path;
   const member = byId("preview-member");
   member.textContent = source.member || "";
@@ -93,7 +117,16 @@ function makeCard(asset, index) {
   const img = picture.querySelector("img");
   img.loading = index < 6 ? "eager" : "lazy";
   img.decoding = "async";
-  img.src = source.image;
+  if (source.image) img.src = source.image;
+  else img.hidden = true;
+  picture.querySelector(".picture-empty").hidden = Boolean(source.image || source.video);
+  if (source.video) {
+    const video = document.createElement("video");
+    video.muted = true; video.defaultMuted = true; video.loop = true; video.playsInline = true;
+    video.preload = "none"; video.poster = source.image || ""; video.dataset.src = source.video;
+    picture.insertBefore(video, picture.querySelector(".zoom"));
+    autoplay.observe(video);
+  }
   const title = [asset.name, asset.variant].filter(Boolean).join(" · ");
   picture.setAttribute("aria-label", `查看 ${title} 的渲染图`);
   picture.addEventListener("click", () => openPreview(asset));
@@ -125,6 +158,7 @@ function render() {
   const words = normalize(search.value).trim().split(/\s+/).filter(Boolean);
   const assets = groups[group].filter(asset => words.every(word => searchText.get(asset).includes(word)));
   const pages = Math.ceil(assets.length / pageSize);
+  for (const video of grid.querySelectorAll("video")) { autoplay.unobserve(video); release(video); }
   grid.replaceChildren(...assets.slice(page * pageSize, (page + 1) * pageSize).map(makeCard));
   byId("count").textContent = `${number.format(assets.length)} 个资产`;
   byId("empty").hidden = assets.length > 0;

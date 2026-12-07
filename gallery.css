@@ -19,7 +19,7 @@ button, input, select { font: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: default; }
 :focus-visible { outline: 3px solid #21826a; outline-offset: 3px; }
-.shell { width: min(100% - 72px, 1296px); margin-inline: auto; }
+.shell { width: min(100% - 48px, 1760px); margin-inline: auto; }
 
 .masthead { background: #fcfdfc; border-top: 4px solid var(--accent); border-bottom: 1px solid var(--line); }
 .masthead-inner { display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 113px; }
@@ -40,16 +40,16 @@ main { padding-bottom: 56px; }
 .filters button:hover, .pagination button:not(:disabled):hover { background: #e6eee9; }
 .filters button[aria-pressed="true"] { color: white; background: var(--accent); }
 .count { margin: 0; white-space: nowrap; color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; }
-.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; }
 .asset { min-width: 0; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
 .picture { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 0; background: #e7e9e7; }
 .picture:focus-visible { outline-offset: -4px; }
-.picture img, .preview-picture img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.picture img, .picture video, .preview-picture img, .preview-picture video { display: block; width: 100%; height: 100%; object-fit: contain; }
 .zoom { position: absolute; display: grid; place-items: center; right: 10px; bottom: 10px; width: 30px; height: 30px; border-radius: 5px; background: #172220d9; color: #fff; font: 1.3rem/1 var(--sans); opacity: 0; }
 .picture:hover .zoom, .picture:focus-visible .zoom { opacity: 1; }
-.asset-info { padding: 14px 15px 15px; }
+.asset-info { padding: 8px 9px 10px; }
 .asset-heading, .preview-location { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.asset-name { margin: 0; font-size: 1.04rem; line-height: 1.25; font-weight: 670; }
+.asset-name { overflow-wrap: anywhere; margin: 0; font-size: .86rem; line-height: 1.25; font-weight: 670; }
 .variant { margin: 6px 0 0; color: var(--muted); font: .83rem/1.45 var(--mono); overflow-wrap: anywhere; }
 .nas-path { display: block; margin-top: 8px; color: #384945; font: .8125rem/1.55 var(--mono); overflow-wrap: anywhere; user-select: all; }
 .archive-member { margin-left: 5px; padding-left: 10px; border-left: 2px solid var(--line); }
@@ -74,9 +74,17 @@ body:has(dialog[open]) { overflow: hidden; }
 .preview-info select { width: 100%; margin-top: 10px; padding: 7px 8px; border: 1px solid var(--line); border-radius: 5px; color: var(--ink); background: var(--paper); font: .8125rem var(--mono); }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-@media (max-width: 960px) {
+.picture video { position: absolute; inset: 0; }
+.asset-heading { align-items: start; flex-wrap: wrap; gap: 5px; }
+.asset .nas-path, .asset .variant { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: .70rem; }
+.asset .copy { font-size: .68rem; padding: 3px 5px; }
+.asset .other-sources { font-size: .72rem; }
+.preview-picture { display: grid; place-items: center; }
+.picture-empty { color: var(--muted); font-size: .8rem; }
+@media (max-width: 1099px) { .grid { grid-template-columns: repeat(6,minmax(0,1fr)); } }
+@media (max-width: 840px) {
   .shell { width: calc(100% - 48px); }
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
 }
 
 @media (max-width: 600px) {
@@ -88,6 +96,6 @@ body:has(dialog[open]) { overflow: hidden; }
   .toolbar { padding-block: 15px; gap: 8px; }
   .filters { gap: 2px; }
   .filters button { padding: 6px 8px; }
-  .grid { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
   .preview-picture { max-height: min(54dvh, 360px); }
 }
