@@ -77,6 +77,10 @@ async function copyPath(path, button) {
   }, 1500));
 }
 
+function collectionLabel(name) {
+  return ({"Golden Retriever":"金毛（Golden Retriever）", "Great Dane":"大丹（Great Dane）"})[name] || name;
+}
+
 function showPreviewSource() {
   const source = previewAsset.sources[Number(previewSelector.value)];
   const name = source.name || previewAsset.name;
@@ -110,7 +114,7 @@ function showPreviewSource() {
     const label = info.mode === "still" ? "静帧" : (info.action || "原工程时间线");
     const frames = info.mode === "still" ? "第 " + info.range[0] + " 帧" : info.frames + " 帧";
     const detail = info.detail ? " · 子毛比例 " + Math.round(info.detail.child_fraction * 100) + "%" : "";
-    const sample = info.collection ? " · 包内预览 " + (info.collection === "Golden Retriever" ? "金毛（Golden Retriever）" : info.collection) : "";
+    const sample = info.collection ? " · 包内预览 " + collectionLabel(info.collection) : "";
     const reason = info.stillReason ? " · " + info.stillReason : "";
     const visibility = info.renderEnabledMeshes?.length ? " · 预览启用了原工程视口中可见的 " + info.renderEnabledMeshes.length + " 个动物网格" : "";
     const matte = info.holdoutCollection ? " · 预览已关闭动物集合的遮罩，显示原材质和毛发" : "";
@@ -129,14 +133,23 @@ function showPreviewSource() {
 }
 
 function openPreview(asset) {
-  previewAsset = asset;
+  const choices = asset.sources.flatMap(source => {
+    if (!source.otherPreviews?.length) return [source];
+    const primary = {...source, choiceLabel:collectionLabel(source.renderInfo.collection)};
+    return [primary, ...source.otherPreviews.map(view => ({
+      ...source, choiceLabel:collectionLabel(view.renderInfo.collection), image:view.image, video:null,
+      renderInfo:view.renderInfo, missingImages:[], materialDefaults:[],
+    }))];
+  });
+  previewAsset = {...asset, sources:choices};
   const variant = byId("preview-variant");
   variant.textContent = asset.variant || "";
   variant.hidden = !asset.variant;
-  previewSelector.replaceChildren(...asset.sources.map((source, i) => (
-    new Option(source.path, i)
+  previewSelector.replaceChildren(...choices.map((source, i) => (
+    new Option(source.choiceLabel || source.path, i)
   )));
-  previewSelector.hidden = asset.sources.length === 1;
+  previewSelector.setAttribute("aria-label",choices.some(s => s.choiceLabel) ? "选择资产预览" : "选择 NAS 位置");
+  previewSelector.hidden = choices.length === 1;
   showPreviewSource();
   preview.showModal();
 }
@@ -181,8 +194,8 @@ function makeCard(asset, index) {
   copy.setAttribute("aria-label", `复制 ${title} 的 NAS 路径`);
   copy.addEventListener("click", () => copyPath(source.path, copy));
   const otherSources = card.querySelector(".other-sources");
-  if (asset.sources.length > 1) {
-    otherSources.textContent = `另 ${asset.sources.length - 1} 个 NAS 位置`;
+  if (asset.sources.length > 1 || source.otherPreviews?.length) {
+    otherSources.textContent = asset.sources.length > 1 ? `另 ${asset.sources.length - 1} 个 NAS 位置` : `${source.otherPreviews.length + 1} 个包内预览`;
     otherSources.hidden = false;
     otherSources.addEventListener("click", () => openPreview(asset));
   }
