@@ -106,7 +106,8 @@ function showPreviewSource() {
     const frames = info.mode === "still" ? "第 " + info.range[0] + " 帧" : info.frames + " 帧";
     const detail = info.detail ? " · 子毛比例 " + Math.round(info.detail.child_fraction * 100) + "%" : "";
     const sample = info.collection ? " · 包内预览 " + (info.collection === "Golden Retriever" ? "金毛（Golden Retriever）" : info.collection) : "";
-    renderInfo.textContent = "Cycles CUDA · " + label + " · " + frames + detail + sample;
+    const reason = info.stillReason ? " · " + info.stillReason : "";
+    renderInfo.textContent = "Cycles CUDA · " + label + " · " + frames + detail + sample + reason;
   }
   const deps = byId("preview-dependencies");
   const missing = source.missingImages || [];
