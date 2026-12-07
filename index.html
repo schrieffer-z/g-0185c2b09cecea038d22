@@ -49,6 +49,7 @@
           <button class="copy" type="button">复制 NAS</button>
         </div>
         <p class="variant" hidden></p>
+        <p class="origin variant" hidden></p>
         <code class="nas-path"></code>
         <code class="nas-path archive-member" hidden></code>
         <button class="other-sources" type="button" aria-haspopup="dialog" hidden></button>
@@ -67,6 +68,8 @@
       <select id="preview-source" aria-label="选择 NAS 位置" hidden></select>
       <code id="preview-path" class="nas-path"></code>
       <code id="preview-member" class="nas-path archive-member" hidden></code>
+      <p id="preview-origin" class="variant" hidden></p>
+      <p id="preview-dependencies" class="variant" hidden></p>
     </div>
   </dialog>
   <p class="sr-only" id="copy-status" role="status"></p>

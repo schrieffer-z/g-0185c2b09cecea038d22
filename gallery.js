@@ -95,6 +95,13 @@ function showPreviewSource() {
   const member = byId("preview-member");
   member.textContent = source.member || "";
   member.hidden = !source.member;
+  const origin = byId("preview-origin");
+  origin.textContent = source.origin || "";
+  origin.hidden = !source.origin;
+  const deps = byId("preview-dependencies");
+  const missing = source.missingImages || [];
+  deps.textContent = missing.length ? "源工程缺少的图像 · " + missing.join("、") : "";
+  deps.hidden = !missing.length;
 }
 
 function openPreview(asset) {
@@ -137,6 +144,9 @@ function makeCard(asset, index) {
     variant.hidden = false;
   }
   card.querySelector(".nas-path").textContent = source.path;
+  const origin = card.querySelector(".origin");
+  origin.textContent = source.origin || "";
+  origin.hidden = !source.origin;
   if (source.member) {
     const member = card.querySelector(".archive-member");
     member.textContent = source.member;
