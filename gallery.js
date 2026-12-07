@@ -8,7 +8,7 @@ const number = new Intl.NumberFormat("zh-CN");
 const normalize = text => text.normalize("NFKC").toLowerCase().replace(/[_-]/g, " ");
 const searchText = new Map([...groups.benchmark, ...cotw].map(asset => [
   asset,
-  normalize([asset.name, asset.variant, ...asset.sources.flatMap(source => [source.name, source.path, source.member, source.origin, source.number])].join(" ")),
+  normalize([asset.name, asset.variant, ...asset.sources.flatMap(source => [source.name, source.path, source.member, source.origin, source.number, source.projectSubject])].join(" ")),
 ]));
 
 const search = byId("search");
@@ -100,6 +100,9 @@ function showPreviewSource() {
   const origin = byId("preview-origin");
   origin.textContent = source.origin || "";
   origin.hidden = !source.origin;
+  const note = byId("preview-note");
+  note.textContent = source.note || "";
+  note.hidden = !note.textContent;
   const renderInfo = byId("preview-render-info");
   const info = source.renderInfo;
   renderInfo.hidden = !info;
@@ -158,8 +161,9 @@ function makeCard(asset, index) {
   picture.addEventListener("click", () => openPreview(asset));
   card.querySelector(".asset-name").textContent = asset.name;
   const variant = card.querySelector(".variant");
-  if (asset.variant) {
-    variant.textContent = asset.variant;
+  const subtitle = [asset.variant, source.projectSubject && "包内工程 · " + source.projectSubject].filter(Boolean).join(" · ");
+  if (subtitle) {
+    variant.textContent = subtitle;
     variant.hidden = false;
   }
   card.querySelector(".nas-path").textContent = source.path;
