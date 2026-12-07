@@ -119,7 +119,8 @@ function showPreviewSource() {
     const visibility = info.renderEnabledMeshes?.length ? " · 预览启用了原工程视口中可见的 " + info.renderEnabledMeshes.length + " 个动物网格" : "";
     const matte = info.holdoutCollection ? " · 预览已关闭动物集合的遮罩，显示原材质和毛发" : "";
     const instance = info.rigInstance ? " · 骨架所在集合 " + info.instanceCollection : "";
-    renderInfo.textContent = "Cycles CUDA · " + label + " · " + frames + detail + sample + visibility + matte + instance + reason;
+    const playback = info.rigPosePlayback ? " · 骨架 " + info.rigPosePlayback.rig + " 已从静置姿态切换到原动作" : "";
+    renderInfo.textContent = "Cycles CUDA · " + label + " · " + frames + detail + sample + visibility + matte + instance + playback + reason;
   }
   const deps = byId("preview-dependencies");
   const missing = source.missingImages || [];
