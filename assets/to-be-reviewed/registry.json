@@ -1,0 +1,1898 @@
+[
+  {
+    "name": "V4-T1 · 01　美洲黑熊常规体",
+    "variant": "深黑 · 大熊猫 · 警觉吠叫",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-01/result.blend",
+        "video": "/bear-fur-review/media/4bd95ac73e277a8581dc0a7be5b9994f058142440f2f4c78c02e17fc57a4d0aa.mp4",
+        "image": "assets/to-be-reviewed/4bd95ac73e277a8581dc0a7be5b9994f058142440f2f4c78c02e17fc57a4d0aa.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 02　美洲黑熊常规体",
+    "variant": "深黑 · 北极熊 · 向前奔跑",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-02/result.blend",
+        "video": "/bear-fur-review/media/b0abe2d33417bd2c16de46b2c09cd0c8b7047a676491b1c82cbb90582f3b4465.mp4",
+        "image": "assets/to-be-reviewed/b0abe2d33417bd2c16de46b2c09cd0c8b7047a676491b1c82cbb90582f3b4465.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 03　美洲黑熊常规体",
+    "variant": "深黑 · 棕熊 · 向前慢跑",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-03/result.blend",
+        "video": "/bear-fur-review/media/977646f91322ebf1fb6e49148ac4d7dc503fd6a8771e4a615786aa8e3523ade9.mp4",
+        "image": "assets/to-be-reviewed/977646f91322ebf1fb6e49148ac4d7dc503fd6a8771e4a615786aa8e3523ade9.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 04　美洲黑熊常规体",
+    "variant": "暖红棕 · 大熊猫 · 向左转九十度",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-04/result.blend",
+        "video": "/bear-fur-review/media/0c1dacee160fe211b8a6333806fc4d5625297abde3ff26e2d96e7951bea1cb3a.mp4",
+        "image": "assets/to-be-reviewed/0c1dacee160fe211b8a6333806fc4d5625297abde3ff26e2d96e7951bea1cb3a.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 05　美洲黑熊常规体",
+    "variant": "暖红棕 · 北极熊 · 向前步行",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-05/result.blend",
+        "video": "/bear-fur-review/media/891b978abe667eb674f4b46658fa5c369b1cea0197300bfc17b6070ee6408bfc.mp4",
+        "image": "assets/to-be-reviewed/891b978abe667eb674f4b46658fa5c369b1cea0197300bfc17b6070ee6408bfc.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 06　美洲黑熊常规体",
+    "variant": "暖红棕 · 棕熊 · 向前慢跑",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-06/result.blend",
+        "video": "/bear-fur-review/media/c9a3ac2eb2c33b517e9f536669cb86ea8d70e9b7f49d9c3e5b13e95155628eb2.mp4",
+        "image": "assets/to-be-reviewed/c9a3ac2eb2c33b517e9f536669cb86ea8d70e9b7f49d9c3e5b13e95155628eb2.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 07　美洲黑熊常规体",
+    "variant": "浅色 · 大熊猫 · 驻足嗅闻",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-07/result.blend",
+        "video": "/bear-fur-review/media/bbd3a87366be3cb9ac6f7f7020d92ac9dba640dbaf8a30a037ef5c6afb26d9b0.mp4",
+        "image": "assets/to-be-reviewed/bbd3a87366be3cb9ac6f7f7020d92ac9dba640dbaf8a30a037ef5c6afb26d9b0.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 08　美洲黑熊常规体",
+    "variant": "浅色 · 北极熊 · 警觉吠叫",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-08/result.blend",
+        "video": "/bear-fur-review/media/f6bfbdbd052c343bcede7cbdc2d28b640345983effbb0d07a2b31d772f10fbea.mp4",
+        "image": "assets/to-be-reviewed/f6bfbdbd052c343bcede7cbdc2d28b640345983effbb0d07a2b31d772f10fbea.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 09　美洲黑熊常规体",
+    "variant": "浅色 · 棕熊 · 向左转九十度",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-09/result.blend",
+        "video": "/bear-fur-review/media/d2ae9628769aaf11a63b092fe9f9ea6950d53cab84d8ab078e58a817a6869f7e.mp4",
+        "image": "assets/to-be-reviewed/d2ae9628769aaf11a63b092fe9f9ea6950d53cab84d8ab078e58a817a6869f7e.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 10　美洲黑熊常规体",
+    "variant": "眼圈斑 · 大熊猫 · 由休息姿态起身",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-10/result.blend",
+        "video": "/bear-fur-review/media/88761b5a0689cbb1853aac2e4d5aad2e5f0b65dd93e1c4aea08f7699b74a6e7e.mp4",
+        "image": "assets/to-be-reviewed/88761b5a0689cbb1853aac2e4d5aad2e5f0b65dd93e1c4aea08f7699b74a6e7e.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 11　美洲黑熊常规体",
+    "variant": "眼圈斑 · 北极熊 · 由休息姿态起身",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-11/result.blend",
+        "video": "/bear-fur-review/media/d30758f2a419e4253488972741f8777924a0023c0e5b790df3b6a7a79a0a29e5.mp4",
+        "image": "assets/to-be-reviewed/d30758f2a419e4253488972741f8777924a0023c0e5b790df3b6a7a79a0a29e5.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 12　美洲黑熊常规体",
+    "variant": "眼圈斑 · 棕熊 · 驻足嗅闻",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-12/result.blend",
+        "video": "/bear-fur-review/media/4d68d8b439f103c1fc8ca8209e56dff926337eacf3491abc9409478f809174e0.mp4",
+        "image": "assets/to-be-reviewed/4d68d8b439f103c1fc8ca8209e56dff926337eacf3491abc9409478f809174e0.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 13　美洲黑熊常规体",
+    "variant": "花斑 · 大熊猫 · 向前奔跑",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-13/result.blend",
+        "video": "/bear-fur-review/media/87bae1785381f24b51fcf677f46b021009e7fed65fd39dde0866e470df720689.mp4",
+        "image": "assets/to-be-reviewed/87bae1785381f24b51fcf677f46b021009e7fed65fd39dde0866e470df720689.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 14　美洲黑熊常规体",
+    "variant": "花斑 · 北极熊 · 向前奔跑",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-14/result.blend",
+        "video": "/bear-fur-review/media/03ec8c3d8c995201d407687d9519940fa53e83808f67184e152a87b0177770d3.mp4",
+        "image": "assets/to-be-reviewed/03ec8c3d8c995201d407687d9519940fa53e83808f67184e152a87b0177770d3.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 15　美洲黑熊常规体",
+    "variant": "花斑 · 棕熊 · 向前步行",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-15/result.blend",
+        "video": "/bear-fur-review/media/ab50de7d751b5f3eb370ef68344adb744b31ead1ef567326d608ca377424165d.mp4",
+        "image": "assets/to-be-reviewed/ab50de7d751b5f3eb370ef68344adb744b31ead1ef567326d608ca377424165d.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 16　美洲黑熊宽体",
+    "variant": "深黑 · 大熊猫 · 由休息姿态起身",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-16/result.blend",
+        "video": "/bear-fur-review/media/010f48f4a2f8d9d28ecd0df7d7e616a11c4254c4d01f48e1e5466dd85a7fe1fa.mp4",
+        "image": "assets/to-be-reviewed/010f48f4a2f8d9d28ecd0df7d7e616a11c4254c4d01f48e1e5466dd85a7fe1fa.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 17　美洲黑熊宽体",
+    "variant": "深黑 · 北极熊 · 驻足嗅闻",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-17/result.blend",
+        "video": "/bear-fur-review/media/98ef0965e9724926215ac469584bc9466b9c6a960b65317dc0479710419f1038.mp4",
+        "image": "assets/to-be-reviewed/98ef0965e9724926215ac469584bc9466b9c6a960b65317dc0479710419f1038.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 18　美洲黑熊宽体",
+    "variant": "深黑 · 棕熊 · 驻足嗅闻",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-18/result.blend",
+        "video": "/bear-fur-review/media/0de4c9b8dce739fc7fe0c2fa4fcb5dbdfeedff1cf4916f64865ef019e22ec8e4.mp4",
+        "image": "assets/to-be-reviewed/0de4c9b8dce739fc7fe0c2fa4fcb5dbdfeedff1cf4916f64865ef019e22ec8e4.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 19　美洲黑熊宽体",
+    "variant": "暖红棕 · 大熊猫 · 由休息姿态起身",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-19/result.blend",
+        "video": "/bear-fur-review/media/9399a2ec82d64e5fcc1b03a38fb57ebc56fae1e3d72a919e418b8a227a018c07.mp4",
+        "image": "assets/to-be-reviewed/9399a2ec82d64e5fcc1b03a38fb57ebc56fae1e3d72a919e418b8a227a018c07.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 20　美洲黑熊宽体",
+    "variant": "暖红棕 · 北极熊 · 驻足嗅闻",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-20/result.blend",
+        "video": "/bear-fur-review/media/7afbd521aa3d7fa0a4c7a4879b507d8d6498bde9a5f64ebbcaadb6a6ce04c8fd.mp4",
+        "image": "assets/to-be-reviewed/7afbd521aa3d7fa0a4c7a4879b507d8d6498bde9a5f64ebbcaadb6a6ce04c8fd.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 21　美洲黑熊宽体",
+    "variant": "暖红棕 · 棕熊 · 向左转九十度",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-21/result.blend",
+        "video": "/bear-fur-review/media/8a30b66251ce85a8854af9cf209f5546c2e47ed5395383e085daa087af0f741d.mp4",
+        "image": "assets/to-be-reviewed/8a30b66251ce85a8854af9cf209f5546c2e47ed5395383e085daa087af0f741d.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 22　美洲黑熊宽体",
+    "variant": "浅色 · 大熊猫 · 警觉吠叫",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-22/result.blend",
+        "video": "/bear-fur-review/media/76a6381d096dec5bfacf99dd72c34460d5f5aa2d0ce1a655085d38080decfbba.mp4",
+        "image": "assets/to-be-reviewed/76a6381d096dec5bfacf99dd72c34460d5f5aa2d0ce1a655085d38080decfbba.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 23　美洲黑熊宽体",
+    "variant": "浅色 · 北极熊 · 向前奔跑",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-23/result.blend",
+        "video": "/bear-fur-review/media/7c87e2764299f942e3fc3840556ef9f9810a02dc21e4600a6996083b0baa3d3d.mp4",
+        "image": "assets/to-be-reviewed/7c87e2764299f942e3fc3840556ef9f9810a02dc21e4600a6996083b0baa3d3d.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 24　美洲黑熊宽体",
+    "variant": "浅色 · 棕熊 · 向前慢跑",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-24/result.blend",
+        "video": "/bear-fur-review/media/e0b5611b8664356538bcdd86b012ba40147716566d68797dc29b4c386ea7275c.mp4",
+        "image": "assets/to-be-reviewed/e0b5611b8664356538bcdd86b012ba40147716566d68797dc29b4c386ea7275c.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 25　美洲黑熊宽体",
+    "variant": "眼圈斑 · 大熊猫 · 向前慢跑",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-25/result.blend",
+        "video": "/bear-fur-review/media/ff47f40380585a6cfe782e1365f97e6874d4df0043578347bff8110e36da5743.mp4",
+        "image": "assets/to-be-reviewed/ff47f40380585a6cfe782e1365f97e6874d4df0043578347bff8110e36da5743.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 26　美洲黑熊宽体",
+    "variant": "眼圈斑 · 北极熊 · 向前步行",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-26/result.blend",
+        "video": "/bear-fur-review/media/c01aad8fad1e1d40c78609a8475d473f283ca3e84943ff4f07e1be5a095aed34.mp4",
+        "image": "assets/to-be-reviewed/c01aad8fad1e1d40c78609a8475d473f283ca3e84943ff4f07e1be5a095aed34.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 27　美洲黑熊宽体",
+    "variant": "眼圈斑 · 棕熊 · 向前步行",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-27/result.blend",
+        "video": "/bear-fur-review/media/f7e07af57d950ee6c33b7dc3abec1adbb47131170607d681aa2ebeafbf7233bb.mp4",
+        "image": "assets/to-be-reviewed/f7e07af57d950ee6c33b7dc3abec1adbb47131170607d681aa2ebeafbf7233bb.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 28　美洲黑熊宽体",
+    "variant": "花斑 · 大熊猫 · 向前奔跑",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-28/result.blend",
+        "video": "/bear-fur-review/media/2d552c1da7973506b1f2c61cdb3c86c515e8489ad85b51532b620cbcd42461d2.mp4",
+        "image": "assets/to-be-reviewed/2d552c1da7973506b1f2c61cdb3c86c515e8489ad85b51532b620cbcd42461d2.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 29　美洲黑熊宽体",
+    "variant": "花斑 · 北极熊 · 警觉吠叫",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-29/result.blend",
+        "video": "/bear-fur-review/media/723efaa125b5636c02478508ce19c6253ec394101d5f9e62685c68ed3ca85ab1.mp4",
+        "image": "assets/to-be-reviewed/723efaa125b5636c02478508ce19c6253ec394101d5f9e62685c68ed3ca85ab1.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 30　美洲黑熊宽体",
+    "variant": "花斑 · 棕熊 · 向左转九十度",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-30/result.blend",
+        "video": "/bear-fur-review/media/aadd947b91f1b1eb64bd7f823a8cf91f50b982302722f4fa83c366d761f36410.mp4",
+        "image": "assets/to-be-reviewed/aadd947b91f1b1eb64bd7f823a8cf91f50b982302722f4fa83c366d761f36410.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 31　欧亚棕熊",
+    "variant": "深黑 · 大熊猫 · 由休息姿态起身",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-31/result.blend",
+        "video": "/bear-fur-review/media/d0ad63c2d6d4ba6c91e7b95611716e5a4783cea80a1ed3e2cb395e8da0e0d886.mp4",
+        "image": "assets/to-be-reviewed/d0ad63c2d6d4ba6c91e7b95611716e5a4783cea80a1ed3e2cb395e8da0e0d886.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 32　欧亚棕熊",
+    "variant": "深黑 · 北极熊 · 向左转九十度",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-32/result.blend",
+        "video": "/bear-fur-review/media/18664491dcdd5d803b7886c7b1252ead7dcc5c1c7569ee92a3e042df681f1c43.mp4",
+        "image": "assets/to-be-reviewed/18664491dcdd5d803b7886c7b1252ead7dcc5c1c7569ee92a3e042df681f1c43.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 33　欧亚棕熊",
+    "variant": "深黑 · 棕熊 · 警觉吠叫",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-33/result.blend",
+        "video": "/bear-fur-review/media/b0aadd445a1a2f2c7e36532541b4edc2351cb5714e1ac3d77362c392c01e0f01.mp4",
+        "image": "assets/to-be-reviewed/b0aadd445a1a2f2c7e36532541b4edc2351cb5714e1ac3d77362c392c01e0f01.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 34　欧亚棕熊",
+    "variant": "暖红棕 · 大熊猫 · 由休息姿态起身",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-34/result.blend",
+        "video": "/bear-fur-review/media/3edb6880d9364e402a60c6d42ef0c61071b109b78819f83d71553637c9d08cf2.mp4",
+        "image": "assets/to-be-reviewed/3edb6880d9364e402a60c6d42ef0c61071b109b78819f83d71553637c9d08cf2.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 35　欧亚棕熊",
+    "variant": "暖红棕 · 北极熊 · 驻足嗅闻",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-35/result.blend",
+        "video": "/bear-fur-review/media/f659d36d8ae0956cc3c635b17ce0ba1eb91b8729cf02ce4133f701bec883c72e.mp4",
+        "image": "assets/to-be-reviewed/f659d36d8ae0956cc3c635b17ce0ba1eb91b8729cf02ce4133f701bec883c72e.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 36　欧亚棕熊",
+    "variant": "暖红棕 · 棕熊 · 向左转九十度",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-36/result.blend",
+        "video": "/bear-fur-review/media/483be632a58a933d38f470c76372ca3632b6962124b2a389cedd051b9cfb7518.mp4",
+        "image": "assets/to-be-reviewed/483be632a58a933d38f470c76372ca3632b6962124b2a389cedd051b9cfb7518.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 37　欧亚棕熊",
+    "variant": "浅色 · 大熊猫 · 警觉吠叫",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-37/result.blend",
+        "video": "/bear-fur-review/media/92e5c540fbe5f1c971fd4ec14f1378225f9d1c4231ca409629b0129dbec11f7e.mp4",
+        "image": "assets/to-be-reviewed/92e5c540fbe5f1c971fd4ec14f1378225f9d1c4231ca409629b0129dbec11f7e.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 38　欧亚棕熊",
+    "variant": "浅色 · 北极熊 · 向前步行",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-38/result.blend",
+        "video": "/bear-fur-review/media/57f0a42b6d069d8256b6134113d5bce2ce7b7c62a86aa2e86d408eef2195537c.mp4",
+        "image": "assets/to-be-reviewed/57f0a42b6d069d8256b6134113d5bce2ce7b7c62a86aa2e86d408eef2195537c.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 39　欧亚棕熊",
+    "variant": "浅色 · 棕熊 · 向前慢跑",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-39/result.blend",
+        "video": "/bear-fur-review/media/6224764c29d2f6d1b74a9f1d47f5fa4dbf8e524a97793a66a58995cb386aa245.mp4",
+        "image": "assets/to-be-reviewed/6224764c29d2f6d1b74a9f1d47f5fa4dbf8e524a97793a66a58995cb386aa245.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 40　欧亚棕熊",
+    "variant": "眼圈斑 · 大熊猫 · 向前步行",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-40/result.blend",
+        "video": "/bear-fur-review/media/63ab74e2a74d9bcda608366be8fa074e7f59a1de0e2130234b47a21e5692421c.mp4",
+        "image": "assets/to-be-reviewed/63ab74e2a74d9bcda608366be8fa074e7f59a1de0e2130234b47a21e5692421c.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 41　欧亚棕熊",
+    "variant": "眼圈斑 · 北极熊 · 向前奔跑",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-41/result.blend",
+        "video": "/bear-fur-review/media/893d3ba974ba6835e5cc75e509ede6a17df3b79c2446832be6a45d0cea61c436.mp4",
+        "image": "assets/to-be-reviewed/893d3ba974ba6835e5cc75e509ede6a17df3b79c2446832be6a45d0cea61c436.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 42　欧亚棕熊",
+    "variant": "眼圈斑 · 棕熊 · 驻足嗅闻",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-42/result.blend",
+        "video": "/bear-fur-review/media/fc500573253124d035d2219e6ff33597c1f034d5d3b43baf41d828f803a323a7.mp4",
+        "image": "assets/to-be-reviewed/fc500573253124d035d2219e6ff33597c1f034d5d3b43baf41d828f803a323a7.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 43　欧亚棕熊",
+    "variant": "花斑 · 大熊猫 · 向前奔跑",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-43/result.blend",
+        "video": "/bear-fur-review/media/305da2aa3bb592d384f10fa96e6f663d888d5019d85b8806ab38133fa3421518.mp4",
+        "image": "assets/to-be-reviewed/305da2aa3bb592d384f10fa96e6f663d888d5019d85b8806ab38133fa3421518.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 44　欧亚棕熊",
+    "variant": "花斑 · 北极熊 · 向前慢跑",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-44/result.blend",
+        "video": "/bear-fur-review/media/00fb329ce40af20555b9585a4403414ff47232fc8851f19c8d495126bec19531.mp4",
+        "image": "assets/to-be-reviewed/00fb329ce40af20555b9585a4403414ff47232fc8851f19c8d495126bec19531.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 45　欧亚棕熊",
+    "variant": "花斑 · 棕熊 · 驻足嗅闻",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-45/result.blend",
+        "video": "/bear-fur-review/media/e3377b8461a02898d564bcf83b09f7aab5ee32143255815b5504e692557dcffd.mp4",
+        "image": "assets/to-be-reviewed/e3377b8461a02898d564bcf83b09f7aab5ee32143255815b5504e692557dcffd.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 46　灰熊",
+    "variant": "深黑 · 大熊猫 · 原地理毛",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-46/result.blend",
+        "video": "/bear-fur-review/media/7ebc9b3ef6018f3c6b39b2dd7f830e4b4726370c1a5331a814ce3419720c148e.mp4",
+        "image": "assets/to-be-reviewed/7ebc9b3ef6018f3c6b39b2dd7f830e4b4726370c1a5331a814ce3419720c148e.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 47　灰熊",
+    "variant": "深黑 · 北极熊 · 原地进食",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-47/result.blend",
+        "video": "/bear-fur-review/media/b329e7026fb3c09150802185221238112b557ac78d7b72ccce594217de116fc6.mp4",
+        "image": "assets/to-be-reviewed/b329e7026fb3c09150802185221238112b557ac78d7b72ccce594217de116fc6.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 48　灰熊",
+    "variant": "深黑 · 棕熊 · 原地进食",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-48/result.blend",
+        "video": "/bear-fur-review/media/c76a9ba124b0fda5e6aa70c07f2b3b4f1bc6dd85dcca3a7ed6255e984e10eefb.mp4",
+        "image": "assets/to-be-reviewed/c76a9ba124b0fda5e6aa70c07f2b3b4f1bc6dd85dcca3a7ed6255e984e10eefb.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 49　灰熊",
+    "variant": "暖红棕 · 大熊猫 · 低头饮水",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-49/result.blend",
+        "video": "/bear-fur-review/media/b9f81041159267b08a0c209867df8801e1b3ce23568be504a790631666666556.mp4",
+        "image": "assets/to-be-reviewed/b9f81041159267b08a0c209867df8801e1b3ce23568be504a790631666666556.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 50　灰熊",
+    "variant": "暖红棕 · 北极熊 · 原地理毛",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-50/result.blend",
+        "video": "/bear-fur-review/media/4bc8b3d192ef96cea96b12c6c2e7c68f42cdab97b39a384896fbfbf5a03cde18.mp4",
+        "image": "assets/to-be-reviewed/4bc8b3d192ef96cea96b12c6c2e7c68f42cdab97b39a384896fbfbf5a03cde18.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 51　灰熊",
+    "variant": "暖红棕 · 棕熊 · 低头饮水",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-51/result.blend",
+        "video": "/bear-fur-review/media/3c093404a95a1496164d08ad870d7c30a68b0480ca382244509d2e94a9a96d69.mp4",
+        "image": "assets/to-be-reviewed/3c093404a95a1496164d08ad870d7c30a68b0480ca382244509d2e94a9a96d69.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 52　灰熊",
+    "variant": "浅色 · 大熊猫 · 原地理毛",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-52/result.blend",
+        "video": "/bear-fur-review/media/95ae30fa1f27dee8df87b04a86f3c827d83a31b779c9e4545ceae4b55f0fa27e.mp4",
+        "image": "assets/to-be-reviewed/95ae30fa1f27dee8df87b04a86f3c827d83a31b779c9e4545ceae4b55f0fa27e.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 53　灰熊",
+    "variant": "浅色 · 北极熊 · 低头饮水",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-53/result.blend",
+        "video": "/bear-fur-review/media/5a6270fda7c4d712aafda8355f6801e826c68a54eaa65811bd75d9529d04dd1c.mp4",
+        "image": "assets/to-be-reviewed/5a6270fda7c4d712aafda8355f6801e826c68a54eaa65811bd75d9529d04dd1c.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 54　灰熊",
+    "variant": "浅色 · 棕熊 · 低头饮水",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-54/result.blend",
+        "video": "/bear-fur-review/media/5826acb01a5318556b1fd065f31f703e7d0c07292d9073768634bbe47a5f5abf.mp4",
+        "image": "assets/to-be-reviewed/5826acb01a5318556b1fd065f31f703e7d0c07292d9073768634bbe47a5f5abf.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 55　灰熊",
+    "variant": "眼圈斑 · 大熊猫 · 原地进食",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-55/result.blend",
+        "video": "/bear-fur-review/media/e52a2c99b7579ba5803dff283b85abecb30fd3f601dcc52fc7e80b41c6133544.mp4",
+        "image": "assets/to-be-reviewed/e52a2c99b7579ba5803dff283b85abecb30fd3f601dcc52fc7e80b41c6133544.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 56　灰熊",
+    "variant": "眼圈斑 · 北极熊 · 低头饮水",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-56/result.blend",
+        "video": "/bear-fur-review/media/ee18b14acf30603f8c9106ed8f972d469dc5c0043b5aac1d6903d16cd02f535a.mp4",
+        "image": "assets/to-be-reviewed/ee18b14acf30603f8c9106ed8f972d469dc5c0043b5aac1d6903d16cd02f535a.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 57　灰熊",
+    "variant": "眼圈斑 · 棕熊 · 原地理毛",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-57/result.blend",
+        "video": "/bear-fur-review/media/5e77512ff2b07a718d8c243e13afd45b981dbb31f6a0b88cfb56e84d40fc073d.mp4",
+        "image": "assets/to-be-reviewed/5e77512ff2b07a718d8c243e13afd45b981dbb31f6a0b88cfb56e84d40fc073d.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 58　灰熊",
+    "variant": "花斑 · 大熊猫 · 原地进食",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-58/result.blend",
+        "video": "/bear-fur-review/media/edd0122fe6cca4a3e824978e2d4895c0913eeff7a1b1d1c766be3ca3666736f4.mp4",
+        "image": "assets/to-be-reviewed/edd0122fe6cca4a3e824978e2d4895c0913eeff7a1b1d1c766be3ca3666736f4.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 59　灰熊",
+    "variant": "花斑 · 北极熊 · 原地进食",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-59/result.blend",
+        "video": "/bear-fur-review/media/ef800e6543f7ffdf0829313993162893aa5ac38df5647859117bc46db1fd116b.mp4",
+        "image": "assets/to-be-reviewed/ef800e6543f7ffdf0829313993162893aa5ac38df5647859117bc46db1fd116b.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 60　灰熊",
+    "variant": "花斑 · 棕熊 · 原地理毛",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-60/result.blend",
+        "video": "/bear-fur-review/media/318b859f5c96d01d3e54041a5c0d85e8587980bfff03e94fd04bf741022ffce1.mp4",
+        "image": "assets/to-be-reviewed/318b859f5c96d01d3e54041a5c0d85e8587980bfff03e94fd04bf741022ffce1.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 61　眼镜熊",
+    "variant": "深黑 · 大熊猫 · 向前步行",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-61/result.blend",
+        "video": "/bear-fur-review/media/f7ce4f2113c9763d68e35a8cff989dcc7d44c3201c7a7bf77b655ee6e3e55df6.mp4",
+        "image": "assets/to-be-reviewed/f7ce4f2113c9763d68e35a8cff989dcc7d44c3201c7a7bf77b655ee6e3e55df6.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 62　眼镜熊",
+    "variant": "深黑 · 北极熊 · 向前奔跑",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-62/result.blend",
+        "video": "/bear-fur-review/media/04add6cfe1b292ba206b4ef071683caff171c1055c94244f2734cd5c8642e543.mp4",
+        "image": "assets/to-be-reviewed/04add6cfe1b292ba206b4ef071683caff171c1055c94244f2734cd5c8642e543.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 63　眼镜熊",
+    "variant": "深黑 · 棕熊 · 向左转九十度",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-63/result.blend",
+        "video": "/bear-fur-review/media/d8a86687cc76c1571366c25f1d5f6bb7df6fc524ad93bcef7ec72dc6376193a3.mp4",
+        "image": "assets/to-be-reviewed/d8a86687cc76c1571366c25f1d5f6bb7df6fc524ad93bcef7ec72dc6376193a3.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 64　眼镜熊",
+    "variant": "暖红棕 · 大熊猫 · 由休息姿态起身",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-64/result.blend",
+        "video": "/bear-fur-review/media/2765238ea82764c1595aa2bea5ba3c0edc41ea66e9d182f12b105bdf62cdff94.mp4",
+        "image": "assets/to-be-reviewed/2765238ea82764c1595aa2bea5ba3c0edc41ea66e9d182f12b105bdf62cdff94.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 65　眼镜熊",
+    "variant": "暖红棕 · 北极熊 · 驻足嗅闻",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-65/result.blend",
+        "video": "/bear-fur-review/media/ee797e939bf4d85f08252378ef3f753c3e977a4ed3e0644ba2a358f3dde0cc2c.mp4",
+        "image": "assets/to-be-reviewed/ee797e939bf4d85f08252378ef3f753c3e977a4ed3e0644ba2a358f3dde0cc2c.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 66　眼镜熊",
+    "variant": "暖红棕 · 棕熊 · 驻足嗅闻",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-66/result.blend",
+        "video": "/bear-fur-review/media/a64aed815fb1281769f7ca29e8f2f875f7daab5afcd68bd617129c42d01c1657.mp4",
+        "image": "assets/to-be-reviewed/a64aed815fb1281769f7ca29e8f2f875f7daab5afcd68bd617129c42d01c1657.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 67　眼镜熊",
+    "variant": "浅色 · 大熊猫 · 向前奔跑",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-67/result.blend",
+        "video": "/bear-fur-review/media/96f1173cfff953ace8b77d758452c93efd79584c119f153122156a4499df94a4.mp4",
+        "image": "assets/to-be-reviewed/96f1173cfff953ace8b77d758452c93efd79584c119f153122156a4499df94a4.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 68　眼镜熊",
+    "variant": "浅色 · 北极熊 · 由休息姿态起身",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-68/result.blend",
+        "video": "/bear-fur-review/media/17f0e6cc18465cae084e9d454c9fca07428d223b53976fa751710a2767f11454.mp4",
+        "image": "assets/to-be-reviewed/17f0e6cc18465cae084e9d454c9fca07428d223b53976fa751710a2767f11454.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 69　眼镜熊",
+    "variant": "浅色 · 棕熊 · 警觉吠叫",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-69/result.blend",
+        "video": "/bear-fur-review/media/4c140a589a4fda9ea0d65f5acaf7d9431bc9c233c66e095e3528622720ebee8e.mp4",
+        "image": "assets/to-be-reviewed/4c140a589a4fda9ea0d65f5acaf7d9431bc9c233c66e095e3528622720ebee8e.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 70　眼镜熊",
+    "variant": "眼圈斑 · 大熊猫 · 向左转九十度",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-70/result.blend",
+        "video": "/bear-fur-review/media/e1e800d7d3fcdfc6c5e5cbcd4b08df2025809c246c363a5f35125af4ffc79d3e.mp4",
+        "image": "assets/to-be-reviewed/e1e800d7d3fcdfc6c5e5cbcd4b08df2025809c246c363a5f35125af4ffc79d3e.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 71　眼镜熊",
+    "variant": "眼圈斑 · 北极熊 · 向前慢跑",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-71/result.blend",
+        "video": "/bear-fur-review/media/712bfe9a93a0281b1cb4b9de2300539b54bb535911ae1f5507c4cf34ecfb8f4b.mp4",
+        "image": "assets/to-be-reviewed/712bfe9a93a0281b1cb4b9de2300539b54bb535911ae1f5507c4cf34ecfb8f4b.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 72　眼镜熊",
+    "variant": "眼圈斑 · 棕熊 · 向前慢跑",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-72/result.blend",
+        "video": "/bear-fur-review/media/d782ca4946bd5c4d45a93c2b21356f45490970d42204c566dc88b382786edeaf.mp4",
+        "image": "assets/to-be-reviewed/d782ca4946bd5c4d45a93c2b21356f45490970d42204c566dc88b382786edeaf.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 73　眼镜熊",
+    "variant": "花斑 · 大熊猫 · 向前奔跑",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-73/result.blend",
+        "video": "/bear-fur-review/media/eef0320b09f097ec7b6f8d2757207ae04c5f8215978556a1f192dae09e5b76e6.mp4",
+        "image": "assets/to-be-reviewed/eef0320b09f097ec7b6f8d2757207ae04c5f8215978556a1f192dae09e5b76e6.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 74　眼镜熊",
+    "variant": "花斑 · 北极熊 · 警觉吠叫",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-74/result.blend",
+        "video": "/bear-fur-review/media/4702dfa3f787ef798e3c95f2eb2d2097186824aa721b62dc024fb439bbc8f645.mp4",
+        "image": "assets/to-be-reviewed/4702dfa3f787ef798e3c95f2eb2d2097186824aa721b62dc024fb439bbc8f645.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T1 · 75　眼镜熊",
+    "variant": "花斑 · 棕熊 · 向前步行",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-75/result.blend",
+        "video": "/bear-fur-review/media/ab0fa7c7e288bce5088989143f446aaba9a8f4c5144b09b4c9d3120ae72e3b21.mp4",
+        "image": "assets/to-be-reviewed/ab0fa7c7e288bce5088989143f446aaba9a8f4c5144b09b4c9d3120ae72e3b21.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 001　美洲黑熊常规体",
+    "variant": "深黑 · R01 · 向前慢跑",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-001/result.blend",
+        "video": "/bear-fur-review/media/eed3c1305b027ca6b736d4be8ff1c7cf5cd127a42c8df702127d6c80c553e81f.mp4",
+        "image": "assets/to-be-reviewed/eed3c1305b027ca6b736d4be8ff1c7cf5cd127a42c8df702127d6c80c553e81f.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 002　美洲黑熊常规体",
+    "variant": "暖红棕 · R01 · 向前步行",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-002/result.blend",
+        "video": "/bear-fur-review/media/e65dddff08eda4f982f87834ee09d733a50087da705fcf2c735da8f7472b8ab4.mp4",
+        "image": "assets/to-be-reviewed/e65dddff08eda4f982f87834ee09d733a50087da705fcf2c735da8f7472b8ab4.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 003　美洲黑熊常规体",
+    "variant": "暖红棕 · R02 · 向左转九十度",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-003/result.blend",
+        "video": "/bear-fur-review/media/aea3cd92d7f912d9dbeae61feec8b524c655cd1d492bbe10b58c9e41f20b13d8.mp4",
+        "image": "assets/to-be-reviewed/aea3cd92d7f912d9dbeae61feec8b524c655cd1d492bbe10b58c9e41f20b13d8.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 004　美洲黑熊常规体",
+    "variant": "浅色 · R02 · 警觉吠叫",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-004/result.blend",
+        "video": "/bear-fur-review/media/ac2be2318e512e692659a5caec70dbb1f83cee31e2fab2046c38c440065442cd.mp4",
+        "image": "assets/to-be-reviewed/ac2be2318e512e692659a5caec70dbb1f83cee31e2fab2046c38c440065442cd.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 005　美洲黑熊常规体",
+    "variant": "浅色 · R03 · 驻足嗅闻",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-005/result.blend",
+        "video": "/bear-fur-review/media/74bb7be1db513df2d45301fb9e2d2f7b9c8410bb2f40a816f8f4e93f6f46da4b.mp4",
+        "image": "assets/to-be-reviewed/74bb7be1db513df2d45301fb9e2d2f7b9c8410bb2f40a816f8f4e93f6f46da4b.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 006　美洲黑熊常规体",
+    "variant": "眼圈斑 · R03 · 由休息姿态起身",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-006/result.blend",
+        "video": "/bear-fur-review/media/cf9d86cb6ac39c086c24abba71ff9d7530cb5026e6b755d55020da32ea63cc73.mp4",
+        "image": "assets/to-be-reviewed/cf9d86cb6ac39c086c24abba71ff9d7530cb5026e6b755d55020da32ea63cc73.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 007　美洲黑熊常规体",
+    "variant": "眼圈斑 · R04 · 由休息姿态起身",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-007/result.blend",
+        "video": "/bear-fur-review/media/2317fdaabe18f5556a4ca12728df511800ff48fd83a2335b12a22a4a42a00128.mp4",
+        "image": "assets/to-be-reviewed/2317fdaabe18f5556a4ca12728df511800ff48fd83a2335b12a22a4a42a00128.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 008　美洲黑熊常规体",
+    "variant": "花斑 · R04 · 向前奔跑",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-008/result.blend",
+        "video": "/bear-fur-review/media/32899b6f3fb9671edbd1bd6979ca248ea98273a5fc333fb2698628e0984152d1.mp4",
+        "image": "assets/to-be-reviewed/32899b6f3fb9671edbd1bd6979ca248ea98273a5fc333fb2698628e0984152d1.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 009　美洲黑熊常规体",
+    "variant": "花斑 · R05 · 向前步行",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-009/result.blend",
+        "video": "/bear-fur-review/media/946325c2fe7b1ff812c3f597c8be63012386132d84846c6bc9ff2bc138cba9ea.mp4",
+        "image": "assets/to-be-reviewed/946325c2fe7b1ff812c3f597c8be63012386132d84846c6bc9ff2bc138cba9ea.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 010　美洲黑熊常规体",
+    "variant": "深黑 · R05 · 向前慢跑",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-010/result.blend",
+        "video": "/bear-fur-review/media/5d86ba34eea6bc40f1e4f30728ad7abaa297dcb0a41a572592ab122ccb5074c8.mp4",
+        "image": "assets/to-be-reviewed/5d86ba34eea6bc40f1e4f30728ad7abaa297dcb0a41a572592ab122ccb5074c8.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 011　美洲黑熊常规体",
+    "variant": "深黑 · R06 · 警觉吠叫",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-011/result.blend",
+        "video": "/bear-fur-review/media/af0e7972e064a5a3fbfc10c568f754f7eaf8404210fb2b789d855304a6d965d7.mp4",
+        "image": "assets/to-be-reviewed/af0e7972e064a5a3fbfc10c568f754f7eaf8404210fb2b789d855304a6d965d7.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 012　美洲黑熊常规体",
+    "variant": "浅色 · R06 · 驻足嗅闻",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-012/result.blend",
+        "video": "/bear-fur-review/media/c8712622f2201efba9ada9f9001840e3de19923f353c67bf2c17d047444764a0.mp4",
+        "image": "assets/to-be-reviewed/c8712622f2201efba9ada9f9001840e3de19923f353c67bf2c17d047444764a0.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 013　美洲黑熊常规体",
+    "variant": "暖红棕 · R07 · 向左转九十度",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-013/result.blend",
+        "video": "/bear-fur-review/media/1b6aa0a6f20583edbe235c9a9836c7792d3dd970fc6d6d2278a0507df98d1674.mp4",
+        "image": "assets/to-be-reviewed/1b6aa0a6f20583edbe235c9a9836c7792d3dd970fc6d6d2278a0507df98d1674.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 014　美洲黑熊常规体",
+    "variant": "眼圈斑 · R07 · 驻足嗅闻",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-014/result.blend",
+        "video": "/bear-fur-review/media/b71b7277c1cffeb4296e8b9a2efc645d7c0b98af625aeb1c785de4c7ae601b4e.mp4",
+        "image": "assets/to-be-reviewed/b71b7277c1cffeb4296e8b9a2efc645d7c0b98af625aeb1c785de4c7ae601b4e.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 015　美洲黑熊常规体",
+    "variant": "浅色 · R08 · 向左转九十度",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-015/result.blend",
+        "video": "/bear-fur-review/media/017f3d02a1915c8ae52d99abeda5520c95a2a58730b11427a954ff2d4e9d76ea.mp4",
+        "image": "assets/to-be-reviewed/017f3d02a1915c8ae52d99abeda5520c95a2a58730b11427a954ff2d4e9d76ea.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 016　美洲黑熊常规体",
+    "variant": "花斑 · R08 · 向前奔跑",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-016/result.blend",
+        "video": "/bear-fur-review/media/60d0ab6af54eb6d07e1f9af46662f47b4fbe39b2c085573156c47866acc092de.mp4",
+        "image": "assets/to-be-reviewed/60d0ab6af54eb6d07e1f9af46662f47b4fbe39b2c085573156c47866acc092de.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 017　美洲黑熊常规体",
+    "variant": "眼圈斑 · R09 · 由休息姿态起身",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-017/result.blend",
+        "video": "/bear-fur-review/media/d6615ddbb513b1f4085fa82acbac1b9580cf9e7397cfdcb519cf83b738dec364.mp4",
+        "image": "assets/to-be-reviewed/d6615ddbb513b1f4085fa82acbac1b9580cf9e7397cfdcb519cf83b738dec364.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 018　美洲黑熊常规体",
+    "variant": "深黑 · R09 · 警觉吠叫",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-018/result.blend",
+        "note": "动作预览待验收。"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 019　美洲黑熊常规体",
+    "variant": "花斑 · R10 · 向前奔跑",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-019/result.blend",
+        "video": "/bear-fur-review/media/f2d4154542bca760a6a75f293a92fe81a8ce4b9ae9730ce024e7d60021c4d304.mp4",
+        "image": "assets/to-be-reviewed/f2d4154542bca760a6a75f293a92fe81a8ce4b9ae9730ce024e7d60021c4d304.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 020　美洲黑熊常规体",
+    "variant": "暖红棕 · R10 · 向前步行",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-020/result.blend",
+        "video": "/bear-fur-review/media/826873e36ea7ee1717b30b3d2da17f49a68f9d1061271e72fd32a056b3f2775f.mp4",
+        "image": "assets/to-be-reviewed/826873e36ea7ee1717b30b3d2da17f49a68f9d1061271e72fd32a056b3f2775f.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 021　美洲黑熊宽体",
+    "variant": "暖红棕 · R01 · 由休息姿态起身",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-021/result.blend",
+        "video": "/bear-fur-review/media/d5e13c3a25b0b1d964cd64163d57a4859c5ad6934275e9d1b64ed4e82b49a6ab.mp4",
+        "image": "assets/to-be-reviewed/d5e13c3a25b0b1d964cd64163d57a4859c5ad6934275e9d1b64ed4e82b49a6ab.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 022　美洲黑熊宽体",
+    "variant": "浅色 · R01 · 警觉吠叫",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-022/result.blend",
+        "video": "/bear-fur-review/media/1795fbc125e95848660adeecae344055add41ffc0f60cc00b6fa5bfe11f3f564.mp4",
+        "image": "assets/to-be-reviewed/1795fbc125e95848660adeecae344055add41ffc0f60cc00b6fa5bfe11f3f564.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 023　美洲黑熊宽体",
+    "variant": "浅色 · R02 · 向前慢跑",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-023/result.blend",
+        "video": "/bear-fur-review/media/1e9269d1d677bbaeafe2157e319deb7f3224db91c93e7d9ee30f0b718e75363f.mp4",
+        "image": "assets/to-be-reviewed/1e9269d1d677bbaeafe2157e319deb7f3224db91c93e7d9ee30f0b718e75363f.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 024　美洲黑熊宽体",
+    "variant": "眼圈斑 · R02 · 向前步行",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-024/result.blend",
+        "video": "/bear-fur-review/media/2de1335527f31ee7ea86c1ae306e02b8a32730612d2ac65c5bb7c23cde07399a.mp4",
+        "image": "assets/to-be-reviewed/2de1335527f31ee7ea86c1ae306e02b8a32730612d2ac65c5bb7c23cde07399a.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 025　美洲黑熊宽体",
+    "variant": "眼圈斑 · R03 · 向前慢跑",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-025/result.blend",
+        "video": "/bear-fur-review/media/d324e0eaca5ea0d795264c13a01737c6f982db3fba91e36812c1d6a1a9292cae.mp4",
+        "image": "assets/to-be-reviewed/d324e0eaca5ea0d795264c13a01737c6f982db3fba91e36812c1d6a1a9292cae.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 026　美洲黑熊宽体",
+    "variant": "花斑 · R03 · 向左转九十度",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-026/result.blend",
+        "video": "/bear-fur-review/media/70ff0382adae0fc667d9964929d330f9b5541396728367d954e39de78d368433.mp4",
+        "image": "assets/to-be-reviewed/70ff0382adae0fc667d9964929d330f9b5541396728367d954e39de78d368433.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 027　美洲黑熊宽体",
+    "variant": "花斑 · R04 · 向前奔跑",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-027/result.blend",
+        "video": "/bear-fur-review/media/ccfabbdb987f40118d66308965d9eb6dd182eb185990c79c9dd65ac692c0e449.mp4",
+        "image": "assets/to-be-reviewed/ccfabbdb987f40118d66308965d9eb6dd182eb185990c79c9dd65ac692c0e449.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 028　美洲黑熊宽体",
+    "variant": "深黑 · R04 · 驻足嗅闻",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-028/result.blend",
+        "video": "/bear-fur-review/media/44a2ef6783d0c5698d57e56d2ea428808da33a9331f044d9cfe8531928c8a636.mp4",
+        "image": "assets/to-be-reviewed/44a2ef6783d0c5698d57e56d2ea428808da33a9331f044d9cfe8531928c8a636.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 029　美洲黑熊宽体",
+    "variant": "深黑 · R05 · 驻足嗅闻",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-029/result.blend",
+        "video": "/bear-fur-review/media/a8a5c4e9e4606cdac3b8385749e1a20940a41283048c3a47b05859613aafdda7.mp4",
+        "image": "assets/to-be-reviewed/a8a5c4e9e4606cdac3b8385749e1a20940a41283048c3a47b05859613aafdda7.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 030　美洲黑熊宽体",
+    "variant": "暖红棕 · R05 · 向左转九十度",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-030/result.blend",
+        "video": "/bear-fur-review/media/8dd85373d53dafb2bd2c23de6555d170366b3c1ca1cb73bafcbb65ddf7fad9e3.mp4",
+        "image": "assets/to-be-reviewed/8dd85373d53dafb2bd2c23de6555d170366b3c1ca1cb73bafcbb65ddf7fad9e3.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 031　美洲黑熊宽体",
+    "variant": "暖红棕 · R06 · 由休息姿态起身",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-031/result.blend",
+        "video": "/bear-fur-review/media/5a6aa0a17d265c1f7929932f6557534f67d5e39f2d6fa72913e4b44d873352be.mp4",
+        "image": "assets/to-be-reviewed/5a6aa0a17d265c1f7929932f6557534f67d5e39f2d6fa72913e4b44d873352be.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 032　美洲黑熊宽体",
+    "variant": "眼圈斑 · R06 · 向前步行",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-032/result.blend",
+        "video": "/bear-fur-review/media/79b244a6fda0037eb35fca9654524542e1557e72e4f92f2a23e591fd9899e552.mp4",
+        "image": "assets/to-be-reviewed/79b244a6fda0037eb35fca9654524542e1557e72e4f92f2a23e591fd9899e552.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 033　美洲黑熊宽体",
+    "variant": "浅色 · R07 · 警觉吠叫",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-033/result.blend",
+        "video": "/bear-fur-review/media/6b1b3a195f754255f85c38a196512d6bb2195d0d0f4485a547a655286e123c4f.mp4",
+        "image": "assets/to-be-reviewed/6b1b3a195f754255f85c38a196512d6bb2195d0d0f4485a547a655286e123c4f.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 034　美洲黑熊宽体",
+    "variant": "花斑 · R07 · 向前奔跑",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-034/result.blend",
+        "video": "/bear-fur-review/media/dab7b0761ad75bb8dce0d25c572fd51aec27746797e268a787daded0ad1051ad.mp4",
+        "image": "assets/to-be-reviewed/dab7b0761ad75bb8dce0d25c572fd51aec27746797e268a787daded0ad1051ad.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 035　美洲黑熊宽体",
+    "variant": "眼圈斑 · R08 · 向前慢跑",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-035/result.blend",
+        "video": "/bear-fur-review/media/4315a533945b0785aa8a402b0326b456e3bdd80a9b1ed93a47598993fdc3fbe7.mp4",
+        "image": "assets/to-be-reviewed/4315a533945b0785aa8a402b0326b456e3bdd80a9b1ed93a47598993fdc3fbe7.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 036　美洲黑熊宽体",
+    "variant": "深黑 · R08 · 驻足嗅闻",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-036/result.blend",
+        "video": "/bear-fur-review/media/05a86f8cf7394bce044aea60c2e467b9853c0a6881bcf384646ae3d09e483da7.mp4",
+        "image": "assets/to-be-reviewed/05a86f8cf7394bce044aea60c2e467b9853c0a6881bcf384646ae3d09e483da7.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 037　美洲黑熊宽体",
+    "variant": "花斑 · R09 · 警觉吠叫",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-037/result.blend",
+        "video": "/bear-fur-review/media/4fb2300a7a0837c9ec9c57bea2d079747185d1dc1fac00eaba17abf38b0ffc64.mp4",
+        "image": "assets/to-be-reviewed/4fb2300a7a0837c9ec9c57bea2d079747185d1dc1fac00eaba17abf38b0ffc64.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 038　美洲黑熊宽体",
+    "variant": "暖红棕 · R09 · 向左转九十度",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-038/result.blend",
+        "video": "/bear-fur-review/media/51ea6daa9f3fd56c2f1ca93a7b2532d82c7dcb984d14143fbc424406cfa498f6.mp4",
+        "image": "assets/to-be-reviewed/51ea6daa9f3fd56c2f1ca93a7b2532d82c7dcb984d14143fbc424406cfa498f6.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 039　美洲黑熊宽体",
+    "variant": "深黑 · R10 · 由休息姿态起身",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-039/result.blend",
+        "video": "/bear-fur-review/media/8d0d53fdb5ab9dddfe20585c7ad241fef721986c2219a5e71f568798c2c075f5.mp4",
+        "image": "assets/to-be-reviewed/8d0d53fdb5ab9dddfe20585c7ad241fef721986c2219a5e71f568798c2c075f5.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 040　美洲黑熊宽体",
+    "variant": "浅色 · R10 · 向前奔跑",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-040/result.blend",
+        "video": "/bear-fur-review/media/e5674855923a079ef02bbc61b345fae870a35e9044e7a6c1723fe151d432924a.mp4",
+        "image": "assets/to-be-reviewed/e5674855923a079ef02bbc61b345fae870a35e9044e7a6c1723fe151d432924a.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 041　欧亚棕熊",
+    "variant": "浅色 · R01 · 警觉吠叫",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-041/result.blend",
+        "note": "动作预览待验收。"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 042　欧亚棕熊",
+    "variant": "眼圈斑 · R01 · 驻足嗅闻",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-042/result.blend",
+        "video": "/bear-fur-review/media/dc0dca7a5450d193132662103b48e7d4bf809013dd937c46cb7ea5eeaa579724.mp4",
+        "image": "assets/to-be-reviewed/dc0dca7a5450d193132662103b48e7d4bf809013dd937c46cb7ea5eeaa579724.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 043　欧亚棕熊",
+    "variant": "眼圈斑 · R02 · 向前奔跑",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-043/result.blend",
+        "video": "/bear-fur-review/media/8aee87c9ef649b6f632da8e098ec40a8e0b88e25609bfc16fdf7bae83af095f0.mp4",
+        "image": "assets/to-be-reviewed/8aee87c9ef649b6f632da8e098ec40a8e0b88e25609bfc16fdf7bae83af095f0.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 044　欧亚棕熊",
+    "variant": "花斑 · R02 · 向前慢跑",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-044/result.blend",
+        "video": "/bear-fur-review/media/4f9b6ae7912251fb8e918e67c13435337335fc70a180aa8476a7294f42899e7c.mp4",
+        "image": "assets/to-be-reviewed/4f9b6ae7912251fb8e918e67c13435337335fc70a180aa8476a7294f42899e7c.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 045　欧亚棕熊",
+    "variant": "花斑 · R03 · 向前奔跑",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-045/result.blend",
+        "video": "/bear-fur-review/media/42130a52afcc545b3b0eda17655798ade4d1ddb14a14cce93f1bd18c94b0961c.mp4",
+        "image": "assets/to-be-reviewed/42130a52afcc545b3b0eda17655798ade4d1ddb14a14cce93f1bd18c94b0961c.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 046　欧亚棕熊",
+    "variant": "深黑 · R03 · 由休息姿态起身",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-046/result.blend",
+        "video": "/bear-fur-review/media/9c7b2fed6f0f14853ed2a3b752bddfe1eb3648b7478d3052ba2379802386e935.mp4",
+        "image": "assets/to-be-reviewed/9c7b2fed6f0f14853ed2a3b752bddfe1eb3648b7478d3052ba2379802386e935.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 047　欧亚棕熊",
+    "variant": "深黑 · R04 · 向左转九十度",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-047/result.blend",
+        "video": "/bear-fur-review/media/6a24bcb6c83b3a4c59d3e29d9e317e02cdccfcf3c78f142afe439290792cf669.mp4",
+        "image": "assets/to-be-reviewed/6a24bcb6c83b3a4c59d3e29d9e317e02cdccfcf3c78f142afe439290792cf669.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 048　欧亚棕熊",
+    "variant": "暖红棕 · R04 · 由休息姿态起身",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-048/result.blend",
+        "video": "/bear-fur-review/media/c909abbb9309f1130a38b51a8a7e17d3547169d8455878a2da65c9b8c93da3d9.mp4",
+        "image": "assets/to-be-reviewed/c909abbb9309f1130a38b51a8a7e17d3547169d8455878a2da65c9b8c93da3d9.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 049　欧亚棕熊",
+    "variant": "暖红棕 · R05 · 驻足嗅闻",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-049/result.blend",
+        "note": "动作预览待验收。"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 050　欧亚棕熊",
+    "variant": "浅色 · R05 · 向前步行",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-050/result.blend",
+        "note": "动作预览待验收。"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 051　欧亚棕熊",
+    "variant": "浅色 · R06 · 向前步行",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-051/result.blend",
+        "note": "动作预览待验收。"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 052　欧亚棕熊",
+    "variant": "花斑 · R06 · 向前慢跑",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-052/result.blend",
+        "video": "/bear-fur-review/media/255a1dc40d7d79a242099143518c41818e3c376fddc7266fbbb6f749a53447d7.mp4",
+        "image": "assets/to-be-reviewed/255a1dc40d7d79a242099143518c41818e3c376fddc7266fbbb6f749a53447d7.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 053　欧亚棕熊",
+    "variant": "眼圈斑 · R07 · 向前步行",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-053/result.blend",
+        "video": "/bear-fur-review/media/fc974ab4f251451e1b092323aded386beeceeb0b6b6d65cf3ce7e3e15cb8b2c6.mp4",
+        "image": "assets/to-be-reviewed/fc974ab4f251451e1b092323aded386beeceeb0b6b6d65cf3ce7e3e15cb8b2c6.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 054　欧亚棕熊",
+    "variant": "深黑 · R07 · 向左转九十度",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-054/result.blend",
+        "video": "/bear-fur-review/media/a5dbbec451af53802f73cbb953697bdd29dad4e9ad651de4daa7f9bb5e84ce60.mp4",
+        "image": "assets/to-be-reviewed/a5dbbec451af53802f73cbb953697bdd29dad4e9ad651de4daa7f9bb5e84ce60.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 055　欧亚棕熊",
+    "variant": "花斑 · R08 · 向前奔跑",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-055/result.blend",
+        "note": "动作预览待验收。"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 056　欧亚棕熊",
+    "variant": "暖红棕 · R08 · 驻足嗅闻",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-056/result.blend",
+        "video": "/bear-fur-review/media/4c100b8c48c57fcce2a44fbd1cf5797796bc8a20ca068d2bfacc13f1d49e3dba.mp4",
+        "image": "assets/to-be-reviewed/4c100b8c48c57fcce2a44fbd1cf5797796bc8a20ca068d2bfacc13f1d49e3dba.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 057　欧亚棕熊",
+    "variant": "深黑 · R09 · 由休息姿态起身",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-057/result.blend",
+        "video": "/bear-fur-review/media/098116656e8e454bdbcdf2f6abddc9ecd66e716de6ac149f553d2831f08abf2f.mp4",
+        "image": "assets/to-be-reviewed/098116656e8e454bdbcdf2f6abddc9ecd66e716de6ac149f553d2831f08abf2f.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 058　欧亚棕熊",
+    "variant": "浅色 · R09 · 警觉吠叫",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-058/result.blend",
+        "video": "/bear-fur-review/media/686e35f7c59eb39fd2615d38aad177d7acc78dc1405575560c67202507a442b3.mp4",
+        "image": "assets/to-be-reviewed/686e35f7c59eb39fd2615d38aad177d7acc78dc1405575560c67202507a442b3.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 059　欧亚棕熊",
+    "variant": "暖红棕 · R10 · 向左转九十度",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-059/result.blend",
+        "video": "/bear-fur-review/media/0914458b8cbe7eceb49499c6071199011673af97f1f46e30c65e94bb9f831b6e.mp4",
+        "image": "assets/to-be-reviewed/0914458b8cbe7eceb49499c6071199011673af97f1f46e30c65e94bb9f831b6e.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 060　欧亚棕熊",
+    "variant": "眼圈斑 · R10 · 驻足嗅闻",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-060/result.blend",
+        "video": "/bear-fur-review/media/53d8266fe98f49dd5496d18f0a1690e9bb952f35e33be8bd03e2fcafa14c031f.mp4",
+        "image": "assets/to-be-reviewed/53d8266fe98f49dd5496d18f0a1690e9bb952f35e33be8bd03e2fcafa14c031f.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 061　灰熊",
+    "variant": "眼圈斑 · R01 · 原地进食",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-061/result.blend",
+        "note": "动作预览待验收。"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 062　灰熊",
+    "variant": "花斑 · R01 · 原地理毛",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-062/result.blend",
+        "note": "动作预览待验收。"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 063　灰熊",
+    "variant": "花斑 · R02 · 原地进食",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-063/result.blend",
+        "video": "/bear-fur-review/media/b274cfd09e2f3451fafec07bcce23ef4457337029d76661b17b4aed286db3414.mp4",
+        "image": "assets/to-be-reviewed/b274cfd09e2f3451fafec07bcce23ef4457337029d76661b17b4aed286db3414.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 064　灰熊",
+    "variant": "深黑 · R02 · 原地理毛",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-064/result.blend",
+        "video": "/bear-fur-review/media/1e43daeb3e3cee925464456e0d75d692a86a9581a9a1e69d7c9c23f5a9200237.mp4",
+        "image": "assets/to-be-reviewed/1e43daeb3e3cee925464456e0d75d692a86a9581a9a1e69d7c9c23f5a9200237.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 065　灰熊",
+    "variant": "深黑 · R03 · 原地进食",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-065/result.blend",
+        "video": "/bear-fur-review/media/9273f80c06162717f7a758c00413a438d4c36518cb17f00a32fbe775b9da7d29.mp4",
+        "image": "assets/to-be-reviewed/9273f80c06162717f7a758c00413a438d4c36518cb17f00a32fbe775b9da7d29.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 066　灰熊",
+    "variant": "暖红棕 · R03 · 低头饮水",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-066/result.blend",
+        "video": "/bear-fur-review/media/7534f08a567bdf57112a7c973e034fb531fc893f7c38c868bd9ff4d661cd9d5f.mp4",
+        "image": "assets/to-be-reviewed/7534f08a567bdf57112a7c973e034fb531fc893f7c38c868bd9ff4d661cd9d5f.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 067　灰熊",
+    "variant": "暖红棕 · R04 · 低头饮水",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-067/result.blend",
+        "video": "/bear-fur-review/media/63eea8236436e483e5300e04546d9ee2a27f82077ee6f8116a6b0a6e4bb38642.mp4",
+        "image": "assets/to-be-reviewed/63eea8236436e483e5300e04546d9ee2a27f82077ee6f8116a6b0a6e4bb38642.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 068　灰熊",
+    "variant": "浅色 · R04 · 原地理毛",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-068/result.blend",
+        "video": "/bear-fur-review/media/1420924d50b5981af1cd46be477a122f331411006169fecbb19abaf1d7712f1f.mp4",
+        "image": "assets/to-be-reviewed/1420924d50b5981af1cd46be477a122f331411006169fecbb19abaf1d7712f1f.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 069　灰熊",
+    "variant": "浅色 · R05 · 原地理毛",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-069/result.blend",
+        "note": "动作预览待验收。"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 070　灰熊",
+    "variant": "眼圈斑 · R05 · 低头饮水",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-070/result.blend",
+        "video": "/bear-fur-review/media/dd765153d755612a3bfa955aeb4e2ea5af95028af50a27b342a917df235eac28.mp4",
+        "image": "assets/to-be-reviewed/dd765153d755612a3bfa955aeb4e2ea5af95028af50a27b342a917df235eac28.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 071　灰熊",
+    "variant": "眼圈斑 · R06 · 低头饮水",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-071/result.blend",
+        "video": "/bear-fur-review/media/821412a5ab48d21ad1dc3283bd4b4d797552e756eee9f140be76eed1ae259734.mp4",
+        "image": "assets/to-be-reviewed/821412a5ab48d21ad1dc3283bd4b4d797552e756eee9f140be76eed1ae259734.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 072　灰熊",
+    "variant": "深黑 · R06 · 原地进食",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-072/result.blend",
+        "video": "/bear-fur-review/media/962bc74e68ec9497ae4e33b2a079105733040c1f199f2a575299b4cca8d979b9.mp4",
+        "image": "assets/to-be-reviewed/962bc74e68ec9497ae4e33b2a079105733040c1f199f2a575299b4cca8d979b9.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 073　灰熊",
+    "variant": "花斑 · R07 · 原地理毛",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-073/result.blend",
+        "note": "动作预览待验收。"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 074　灰熊",
+    "variant": "暖红棕 · R07 · 低头饮水",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-074/result.blend",
+        "video": "/bear-fur-review/media/599de8a48faa82413d9aa40883b6adf8f3fec0e45d177b267736bc8db465a1d6.mp4",
+        "image": "assets/to-be-reviewed/599de8a48faa82413d9aa40883b6adf8f3fec0e45d177b267736bc8db465a1d6.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 075　灰熊",
+    "variant": "深黑 · R08 · 原地进食",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-075/result.blend",
+        "note": "动作预览待验收。"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 076　灰熊",
+    "variant": "浅色 · R08 · 原地理毛",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-076/result.blend",
+        "video": "/bear-fur-review/media/46fbd2a125ecaed8eddf1ae0d40dffdb27c95d17c33f8b6440fe3b5e6695a86b.mp4",
+        "image": "assets/to-be-reviewed/46fbd2a125ecaed8eddf1ae0d40dffdb27c95d17c33f8b6440fe3b5e6695a86b.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 077　灰熊",
+    "variant": "暖红棕 · R09 · 低头饮水",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-077/result.blend",
+        "video": "/bear-fur-review/media/8ed2eccade121746345c39bd1d219fe65ec6e9491c419509a9253d0f9e28730e.mp4",
+        "image": "assets/to-be-reviewed/8ed2eccade121746345c39bd1d219fe65ec6e9491c419509a9253d0f9e28730e.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 078　灰熊",
+    "variant": "眼圈斑 · R09 · 原地进食",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-078/result.blend",
+        "note": "动作预览待验收。"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 079　灰熊",
+    "variant": "浅色 · R10 · 低头饮水",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-079/result.blend",
+        "video": "/bear-fur-review/media/0382ca7e3180532ef03ac4efd94a16707700e94fbb9987c3bbaeaef4bcc75e66.mp4",
+        "image": "assets/to-be-reviewed/0382ca7e3180532ef03ac4efd94a16707700e94fbb9987c3bbaeaef4bcc75e66.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 080　灰熊",
+    "variant": "花斑 · R10 · 原地进食",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-080/result.blend",
+        "note": "动作预览待验收。"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 081　眼镜熊",
+    "variant": "花斑 · R01 · 向前奔跑",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-081/result.blend",
+        "video": "/bear-fur-review/media/2af35f44acc1a659bc04e0daa0d457841e5301e903bb0058038677fa70d09979.mp4",
+        "image": "assets/to-be-reviewed/2af35f44acc1a659bc04e0daa0d457841e5301e903bb0058038677fa70d09979.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 082　眼镜熊",
+    "variant": "深黑 · R01 · 向左转九十度",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-082/result.blend",
+        "video": "/bear-fur-review/media/0b79efeab8f07b6b84c2db9eb4e7b1565da24a23be97c0b8968ce165b8395009.mp4",
+        "image": "assets/to-be-reviewed/0b79efeab8f07b6b84c2db9eb4e7b1565da24a23be97c0b8968ce165b8395009.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 083　眼镜熊",
+    "variant": "深黑 · R02 · 向前步行",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-083/result.blend",
+        "video": "/bear-fur-review/media/159fae009a29aa207613b633725f8aec760f53a7f04a1e316018dfb6153d0229.mp4",
+        "image": "assets/to-be-reviewed/159fae009a29aa207613b633725f8aec760f53a7f04a1e316018dfb6153d0229.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 084　眼镜熊",
+    "variant": "暖红棕 · R02 · 由休息姿态起身",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-084/result.blend",
+        "note": "动作预览待验收。"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 085　眼镜熊",
+    "variant": "暖红棕 · R03 · 驻足嗅闻",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-085/result.blend",
+        "note": "动作预览待验收。"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 086　眼镜熊",
+    "variant": "浅色 · R03 · 警觉吠叫",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-086/result.blend",
+        "note": "动作预览待验收。"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 087　眼镜熊",
+    "variant": "浅色 · R04 · 向前奔跑",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-087/result.blend",
+        "video": "/bear-fur-review/media/44a127b802664727b8c3b50a886d810c0f6a2e0275ab08163d3b220b6f51c549.mp4",
+        "image": "assets/to-be-reviewed/44a127b802664727b8c3b50a886d810c0f6a2e0275ab08163d3b220b6f51c549.jpg"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 088　眼镜熊",
+    "variant": "眼圈斑 · R04 · 向前慢跑",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-088/result.blend",
+        "note": "动作预览待验收。"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 089　眼镜熊",
+    "variant": "眼圈斑 · R05 · 向前慢跑",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-089/result.blend",
+        "note": "动作预览待验收。"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 090　眼镜熊",
+    "variant": "花斑 · R05 · 警觉吠叫",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-090/result.blend",
+        "note": "动作预览待验收。"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 091　眼镜熊",
+    "variant": "花斑 · R06 · 向前步行",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-091/result.blend",
+        "note": "动作预览待验收。"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 092　眼镜熊",
+    "variant": "暖红棕 · R06 · 驻足嗅闻",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-092/result.blend",
+        "note": "动作预览待验收。"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 093　眼镜熊",
+    "variant": "深黑 · R07 · 向左转九十度",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-093/result.blend",
+        "note": "动作预览待验收。"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 094　眼镜熊",
+    "variant": "浅色 · R07 · 由休息姿态起身",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-094/result.blend",
+        "note": "动作预览待验收。"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 095　眼镜熊",
+    "variant": "暖红棕 · R08 · 由休息姿态起身",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-095/result.blend",
+        "note": "动作预览待验收。"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 096　眼镜熊",
+    "variant": "眼圈斑 · R08 · 向前慢跑",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-096/result.blend",
+        "note": "动作预览待验收。"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 097　眼镜熊",
+    "variant": "浅色 · R09 · 向前奔跑",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-097/result.blend",
+        "note": "动作预览待验收。"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 098　眼镜熊",
+    "variant": "花斑 · R09 · 向前步行",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-098/result.blend",
+        "note": "动作预览待验收。"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 099　眼镜熊",
+    "variant": "眼圈斑 · R10 · 向左转九十度",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-099/result.blend",
+        "note": "动作预览待验收。"
+      }
+    ]
+  },
+  {
+    "name": "V4-T2 · 100　眼镜熊",
+    "variant": "深黑 · R10 · 向前步行",
+    "sources": [
+      {
+        "path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-100/result.blend",
+        "note": "动作预览待验收。"
+      }
+    ]
+  }
+]
