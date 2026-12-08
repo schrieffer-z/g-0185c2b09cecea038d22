@@ -6,9 +6,9 @@
   <meta name="robots" content="noindex,nofollow,noimageindex">
   <meta name="referrer" content="no-referrer">
   <title>动物审核 · Ultra 3D</title>
-  <link rel="stylesheet" href="review.css?v=f449cc35">
+  <link rel="stylesheet" href="review.css?v=c9926521">
   <script defer src="api.js?v=1"></script>
-  <script defer src="review.js?v=a5b4cba6"></script>
+  <script defer src="review.js?v=46f431c4"></script>
 </head>
 <body>
 <main class="shell">
@@ -20,10 +20,7 @@
     <div class="layout">
       <div class="review-stage">
         <div class="review-actions" role="group" aria-label="审核操作">
-          <fieldset class="submit-group" aria-label="提交审核结果">
-            <button type="button" id="submit-review">提交这条</button>
-            <button type="button" id="normal">这条资产没问题</button>
-          </fieldset>
+          <button type="button" id="normal">这条资产没问题</button>
           <button type="button" id="previous">上一条</button>
         </div>
         <section class="asset" aria-labelledby="name">
@@ -37,7 +34,8 @@
       </div>
       <section class="notes">
         <label for="note">存在的问题</label>
-        <textarea id="note" rows="9" maxlength="5000" placeholder="请描述需要修改的问题"></textarea>
+        <textarea id="note" rows="3" maxlength="5000" placeholder="请描述需要修改的问题"></textarea>
+        <button type="button" id="submit-review">提交这条意见</button>
         <p id="save-status" class="status" aria-live="polite"></p>
       </section>
     </div>

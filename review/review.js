@@ -102,7 +102,7 @@ async function openReview() {
     const hint = offline ? '后台暂未连接，请重新提交。' :
       submitted && submitted.note === note.value
         ? (submitted.note.trim() ? '已提交问题。' : '已提交：这条资产没问题。')
-        : '填写问题后点“提交这条”，或点“这条资产没问题”。';
+        : '填写问题后点“提交这条意见”，或点“这条资产没问题”。';
     const finished = index === rows.length - 1 && submitted && submitted.note === note.value && rows.every(item => answers[item.key]);
     status.textContent = (assignment ? session.name + ' · ' : '') + hint + (finished ? ' 本组审核已完成。' : '');
     controls();
@@ -116,7 +116,7 @@ async function openReview() {
   note.addEventListener('input', () => {
     write(noteKey(rows[index]), note.value);
     status.classList.toggle('error', !storageAvailable);
-    status.textContent = storageAvailable ? '草稿已保存在此设备，点“提交这条”保存。' : '草稿仅保留在此页，点“提交这条”保存。';
+    status.textContent = storageAvailable ? '草稿已保存在此设备，点“提交这条意见”保存。' : '草稿仅保留在此页，点“提交这条意见”保存。';
     controls();
   });
   element('previous').addEventListener('click', () => {
