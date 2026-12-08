@@ -1,16 +1,37 @@
 "use strict";
 
 const byId = id => document.getElementById(id);
-const { clean, unclean, to_be_reviewed: pending = [], cotw } = window.ULTRA_ASSETS;
+const { clean, unclean: registeredUnclean, to_be_reviewed: pending = [], cotw: cotwCatalog } = window.ULTRA_ASSETS;
 const sourceKey = source => JSON.stringify([source.path, source.member || "", source.number || null]);
 const labels = new Map((window.UNCLEAN_TAGS || []).map(row => [JSON.stringify(row.slice(0, 3)), row[3]]));
 const numberedLabels = new Map((window.UNCLEAN_TAGS || []).filter(row => row[2]).map(row => [row[2], row[3]]));
-for (const asset of unclean) {
+for (const asset of registeredUnclean) {
   for (const source of asset.sources) {
     const linked = numberedLabels.get(source.sameProjectAs);
     source.tags = labels.get(sourceKey(source)) || (linked?.sha256 && linked.sha256 === source.sourceSha256 ? linked : undefined);
   }
 }
+const cotwRoot = "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/unclean/cotw/";
+function cotwLocation(path) {
+  return path.replace(/^\/(?:nas|mnt\/nas_beijing\/users)\/minghao\/cotw\/animals\//, cotwRoot);
+}
+const registeredCoats = new Map();
+for (const asset of registeredUnclean) {
+  for (const source of asset.sources) {
+    const coat = source.renderInfo?.coatVariant;
+    if (coat) registeredCoats.set(JSON.stringify([coat, cotwLocation(source.path)]), asset);
+  }
+}
+const cotw = cotwCatalog.map(asset => {
+  const sources = asset.sources.map(source => ({...source, path:cotwLocation(source.path)}));
+  const existing = sources.map(source => registeredCoats.get(JSON.stringify([asset.variant, source.path]))).find(Boolean);
+  if (!existing) return {...asset, sources};
+  existing.variant ||= asset.variant;
+  const paths = new Set(existing.sources.map(source => cotwLocation(source.path)));
+  existing.sources.push(...sources.filter(source => !paths.has(source.path)));
+  return existing;
+});
+const unclean = [...new Set([...registeredUnclean, ...cotw])];
 function hairName(count) {
   return count >= 10 ? "高质量毛发" : count > 0 ? "有毛发" : "无毛发系统";
 }
