@@ -109,7 +109,9 @@ function showPreviewSource() {
   note.hidden = !note.textContent;
   const renderInfo = byId("preview-render-info");
   const info = source.renderInfo;
-  renderInfo.hidden = !info;
+  const original = !info && source.number && (source.image || source.video);
+  renderInfo.hidden = !info && !original;
+  if (original) renderInfo.textContent = source.video ? "来源视频 · 等待新渲染" : "来源图片 · 等待新渲染";
   if (info) {
     const label = info.mode === "still" ? "静帧" : (info.action || "原工程时间线");
     const frames = info.mode === "still" ? "第 " + info.range[0] + " 帧" : info.frames + " 帧";
