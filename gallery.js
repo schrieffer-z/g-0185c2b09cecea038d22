@@ -262,3 +262,32 @@ preview.addEventListener("click", event => {
   if (event.target === preview) preview.close();
 });
 showGroupFromUrl();
+
+// Registered projects keep their Blender version when a new camera render is selected.
+async function refreshPendingPreviews() {
+  const sources = pending.flatMap(asset => asset.sources).filter(source => source.review);
+  const catalogs = [...new Set(sources.map(source => source.review.catalog))];
+  for (const path of catalogs) {
+    const url = new URL(path, location.href);
+    const response = await fetch(url, {cache: 'no-store'});
+    if (!response.ok) throw new Error('暂时无法读取审核预览清单');
+    const catalog = await response.json();
+    const rows = new Map(catalog.items.map(row => [row.id, row]));
+    let changed = false;
+    for (const source of sources.filter(s => s.review.catalog === path)) {
+      const row = rows.get(source.review.id);
+      const movie = row && row.candidate_sha256 === source.review.candidate_sha256
+        && /^[0-9a-f]{64}$/.test(row.sha256) && row.published_video === 'media/' + row.sha256 + '.mp4'
+        ? new URL(row.published_video, url).pathname : undefined;
+      if (source.video === movie) continue;
+      source.video = movie;
+      delete source.image;
+      changed = true;
+    }
+    if (changed && (group === 'to_be_reviewed' || group === 'benchmark')) {
+      render();
+      if (preview.open && previewAsset.sources.some(source => source.review)) showPreviewSource();
+    }
+  }
+}
+if (location.protocol !== 'file:') refreshPendingPreviews().catch(error => console.warn(error.message));
