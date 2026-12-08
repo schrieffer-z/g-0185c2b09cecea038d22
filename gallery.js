@@ -92,6 +92,7 @@ const cardTemplate = byId("asset-card");
 const filters = document.querySelectorAll("[data-group]");
 const previous = byId("previous");
 const next = byId("next");
+const targetPage = byId("target-page");
 const preview = byId("preview");
 const previewSelector = byId("preview-source");
 const previewImage = byId("preview-image");
@@ -362,13 +363,15 @@ function render() {
   byId("count").textContent = `${number.format(assets.length)} 个资产`;
   byId("empty").hidden = assets.length > 0;
   byId("pagination").hidden = pages < 2;
-  byId("page-number").textContent = `${page + 1} / ${pages}`;
+  targetPage.max = String(pages);
+  targetPage.value = String(page + 1);
+  byId("page-number").textContent = `/ ${pages} 页`;
   previous.disabled = page === 0;
   next.disabled = page + 1 >= pages;
 }
 
-function changePage(direction) {
-  page += direction;
+function goToPage(index) {
+  page = index;
   render();
   byId("gallery").scrollIntoView({ block: "start" });
   grid.querySelector(".picture").focus({ preventScroll: true });
@@ -396,8 +399,12 @@ search.addEventListener("input", () => {
   render();
 });
 for (const select of [categoryFilter, hairFilter]) select.addEventListener("change", () => { page = 0; render(); });
-previous.addEventListener("click", () => changePage(-1));
-next.addEventListener("click", () => changePage(1));
+previous.addEventListener("click", () => goToPage(page - 1));
+next.addEventListener("click", () => goToPage(page + 1));
+byId("page-jump").addEventListener("submit", event => {
+  event.preventDefault();
+  goToPage(targetPage.valueAsNumber - 1);
+});
 previewSelector.addEventListener("change", showPreviewSource);
 byId("copy-preview").addEventListener("click", event => copyPath(previewPath.textContent, event.currentTarget));
 preview.addEventListener("click", event => {

@@ -57,7 +57,9 @@ main { padding-bottom: 56px; }
 .copy:hover, .copy[data-copied="true"] { border-color: #89b6a5; background: #e1f0e8; }
 .other-sources { margin-top: 8px; padding: 0; border: 0; background: none; color: var(--accent); font-size: .8125rem; text-decoration: underline; text-underline-offset: 3px; }
 .empty { border-block: 1px solid var(--line); margin: 0; padding-block: 60px; text-align: center; color: var(--muted); }
-.pagination { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 24px; }
+.pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px; margin-top: 24px; }
+.page-jump { display: flex; align-items: center; gap: 7px; }
+.page-jump input { box-sizing: border-box; width: 4em; padding: 6px; border: 1px solid #c6d4cc; border-radius: 6px; color: inherit; background: #fff; font: inherit; font-size: .875rem; text-align: center; }
 .pagination button { border-color: #c6d4cc; background: #fff; }
 .pagination button:disabled { opacity: .45; }
 .pagination span { color: var(--muted); font-variant-numeric: tabular-nums; font-size: .875rem; }
