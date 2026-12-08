@@ -1,8 +1,11 @@
 "use strict";
 
 const byId = id => document.getElementById(id);
-const { clean, unclean, cotw } = window.ULTRA_ASSETS;
-const groups = { benchmark: [...clean, ...unclean], clean, unclean, cotw };
+const { clean, unclean, to_be_reviewed: pending = [], cotw } = window.ULTRA_ASSETS;
+const groups = {
+  benchmark: [...clean, ...unclean, ...pending],
+  clean, unclean, to_be_reviewed: pending, cotw
+};
 const pageSize = 32;
 const number = new Intl.NumberFormat("zh-CN");
 const normalize = text => text.normalize("NFKC").toLowerCase().replace(/[_-]/g, " ");
