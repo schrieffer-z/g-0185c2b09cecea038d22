@@ -55,9 +55,14 @@ async function openReview() {
   }
   if (!rows.length) { element('loading').textContent = '暂无已发布的审核任务。'; return; }
   const answers = session.answers;
+  const pendingRevisions = session.pending_revisions || {};
   const lastBatch = read('current-batch') || rows[0].batch;
   const saved = read(lastBatch + ':position');
   let index = assignment ? rows.findIndex(row => !answers[row.key]) : rows.findIndex(row => row.batch === lastBatch && row.id === saved);
+  if (!assignment) {
+    const withdrawn = rows.findIndex(row => pendingRevisions[row.key]);
+    if (withdrawn >= 0) index = withdrawn;
+  }
   if (index < 0) index = assignment ? rows.length - 1 : 0;
   let busy = false;
   const video = element('video');
@@ -132,8 +137,10 @@ async function openReview() {
     status.textContent = '正在提交…';
     controls();
     try {
-      const result = await reviewAPI('submit', token, {key: row.key, media_sha256: row.sha256, note: noteToSave, rev: answers[row.key]?.rev || 0});
+      const rev = answers[row.key]?.rev ?? pendingRevisions[row.key] ?? 0;
+      const result = await reviewAPI('submit', token, {key: row.key, media_sha256: row.sha256, note: noteToSave, rev});
       answers[row.key] = result;
+      delete pendingRevisions[row.key];
       offline = false;
       write(noteKey(row), null);
       if (index < rows.length - 1) index++;

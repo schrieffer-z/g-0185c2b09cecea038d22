@@ -12,7 +12,7 @@ function notice(text, error=false) {
 const keyFromLink = new URLSearchParams(location.hash.slice(1)).get('key');
 let key = keyFromLink || sessionStorage.getItem('review-admin') || '';
 if (keyFromLink) history.replaceState(null,'',location.pathname);
-let capacity = 0, request, loading = false;
+let capacity = 0, request, refreshSequence = 0;
 function instructions() {
   const count = byId('count').valueAsNumber, people = byId('people').valueAsNumber;
   const start = byId('start').valueAsNumber;
@@ -24,11 +24,43 @@ function instructions() {
   byId('generate').disabled = !valid;
   return {title:byId('title').value.trim(), start,count,names:names.length?names:Array.from({length:valid?people:0},(_,i)=>'审核员 '+(i+1))};
 }
-function issueDetails(issues) {
+async function withdraw(record, button) {
+  const label = record.person+' · '+record.id;
+  const note = record.note.trim() || '这条资产没问题';
+  if (!window.confirm('撤回 '+label+' 的审核？\n\n'+note+'\n\n确认后，该资产将回到待审核。')) return;
+  const status = byId('review-action');
+  button.disabled = true;
+  try {
+    const {store, slot, key: assetKey, rev} = record;
+    await reviewAPI('withdraw', key, {store, slot, key: assetKey, rev});
+  } catch (error) {
+    status.textContent = error.message;
+    button.disabled = false;
+    return;
+  }
+  status.textContent = '已撤回 '+label+' 的审核。';
+  try { await refresh(); }
+  catch { status.textContent += ' 请点“刷新统计”重新加载列表。'; }
+}
+function reviewDetails(records, title, id) {
   const details=node('details'), list=node('ul');
-  details.append(node('summary','问题明细（'+issues.length+'）'),list);
-  issues.forEach(i=>list.append(node('li',[i.person,i.id,i.body].filter(Boolean).join(' · ')+'\n'+i.note)));
+  details.dataset.detail=id;
+  details.append(node('summary',title+'（'+records.length+'）'),list);
+  list.className='review-records';
+  for (const record of records) {
+    const li=node('li'), text=node('div'), button=node('button','撤回审核');
+    text.append(node('strong',[record.person,record.id,record.body].filter(Boolean).join(' · ')));
+    if (record.note.trim()) text.append(node('p',record.note.trim()));
+    button.type='button';button.className='withdraw';
+    button.setAttribute('aria-label','撤回审核 · '+record.person+' · '+record.id);
+    button.onclick=()=>withdraw(record,button);
+    li.append(text,button);list.append(li);
+  }
   return details;
+}
+function addReviewDetails(panel, group, id) {
+  if (group.issues.length) panel.append(reviewDetails(group.issues,'问题明细',id+'/issues'));
+  if (group.normal?.length) panel.append(reviewDetails(group.normal,'一切正常明细',id+'/normal'));
 }
 function roundPanel(p) {
   const panel=node('section'), wrap=node('div'), table=node('table');
@@ -46,21 +78,21 @@ function roundPanel(p) {
     copy.onclick=async()=>{try{await navigator.clipboard.writeText(url.href);copy.textContent='已复制'}catch{window.prompt('复制个人任务链接',url.href)}};
     tr.insertCell().append(copy);
   }
-  if(p.issues.length)panel.append(issueDetails(p.issues));
+  addReviewDetails(panel,p,p.id);
   return panel;
 }
 async function refresh() {
-  if (loading) return;
-  loading=true;
-  try {
+    const sequence=++refreshSequence;
     const data=await reviewAPI('report',key);
+    if (sequence!==refreshSequence) return;
+    const expanded=new Set(Array.from(byId('reports').querySelectorAll('details[open]'),d=>d.dataset.detail));
     const panels=data.rounds.map(roundPanel);
     const solo=node('section');
     solo.append(node('h2','独立审核'),node('p','已提交 '+data.solo.done+' 条审核记录 · 一切正常 '+(data.solo.done-data.solo.issues.length)+' 条 · 有问题 '+data.solo.issues.length+' 条'));
-    if(data.solo.issues.length)solo.append(issueDetails(data.solo.issues));
+    addReviewDetails(solo,data.solo,'solo');
     byId('reports').replaceChildren(...panels,solo);
+    for (const d of byId('reports').querySelectorAll('details')) d.open=expanded.has(d.dataset.detail);
     byId('updated').textContent='更新于 '+new Date().toLocaleTimeString('zh-CN')+'，每 30 秒刷新。';
-  } finally {loading=false}
 }
 async function login() {
   try {
