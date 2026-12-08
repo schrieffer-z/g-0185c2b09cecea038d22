@@ -1,5 +1,13 @@
 'use strict';
 
+const gtByBatch = {
+  'cotw-bear-v4': [
+    {name: '大熊猫', file: 'giant-panda-de276f7a'},
+    {name: '北极熊', file: 'polar-bear-67e8fa54'},
+    {name: '棕熊', file: 'brown-bear-4001afa8'}
+  ]
+};
+
 async function loadProducts({ batch, catalog }) {
   const catalogURL = new URL(catalog, location.href);
   const response = await fetch(catalogURL, { cache: 'no-store' });
@@ -69,6 +77,31 @@ async function openReview() {
   const note = element('note');
   const normal = element('normal');
   const status = element('save-status');
+  let referenceBatch;
+  function showReferences(batch) {
+    if (referenceBatch === batch) return;
+    referenceBatch = batch;
+    const references = gtByBatch[batch] || [];
+    const list = element('gt-list');
+    list.replaceChildren(...references.map(({name, file}) => {
+      const figure = document.createElement('figure');
+      const clip = document.createElement('video');
+      const caption = document.createElement('figcaption');
+      clip.controls = true;
+      clip.muted = clip.defaultMuted = true;
+      clip.loop = clip.playsInline = true;
+      clip.autoplay = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      clip.preload = 'metadata';
+      clip.poster = 'gt/' + file + '.jpg';
+      clip.src = 'gt/' + file + '.mp4';
+      clip.setAttribute('aria-label', name + ' GT 参考渲染');
+      caption.textContent = name;
+      figure.append(clip, caption);
+      return figure;
+    }));
+    element('gt-references').hidden = !references.length;
+    element('review-layout').classList.toggle('with-gt', references.length > 0);
+  }
   function noteKey(row) {
     const base = row.batch + ':note:' + row.id + ':' + (row.candidate_sha256 || row.sha256);
     return assignment ? 'assignment:' + token + ':' + base : base;
@@ -85,6 +118,7 @@ async function openReview() {
   }
   function show() {
     const row = rows[index];
+    showReferences(row.batch);
     if (!assignment) {
       write(row.batch + ':position', row.id);
       write('current-batch', row.batch);

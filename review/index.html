@@ -6,18 +6,23 @@
   <meta name="robots" content="noindex,nofollow,noimageindex">
   <meta name="referrer" content="no-referrer">
   <title>动物审核 · Ultra 3D</title>
-  <link rel="stylesheet" href="review.css?v=699bf4a7">
+  <link rel="stylesheet" href="review.css?v=e8967d89">
   <script defer src="api.js?v=1"></script>
-  <script defer src="review.js?v=18ed64fd"></script>
+  <script defer src="review.js?v=7acd6572"></script>
 </head>
 <body>
-<main class="shell">
+<main class="shell review-shell">
   <header><span>Ultra 3D</span><h1>动物审核</h1></header>
   <p id="loading" class="status" role="status">正在读取资产…</p>
   <div id="review" hidden>
     <div class="progress" aria-live="polite"><span id="position"></span><span id="percent"></span></div>
     <div class="track" role="progressbar" aria-label="审阅位置" aria-valuemin="1" id="progress"><div id="progress-fill"></div></div>
-    <div class="layout">
+    <div class="layout" id="review-layout">
+      <aside class="gt-references" id="gt-references" aria-labelledby="gt-heading" hidden>
+        <h2 id="gt-heading">GT 参考</h2>
+        <div class="gt-list" id="gt-list"></div>
+        <p class="gt-caption">以上参考均为 <strong>100 分</strong>的资产。</p>
+      </aside>
       <section class="asset" aria-labelledby="name">
         <div class="media">
           <video id="video" autoplay muted loop playsinline controls hidden></video>
