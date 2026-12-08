@@ -8,7 +8,8 @@
   <title>Ultra 3D · 资产图库</title>
   <link rel="stylesheet" href="gallery.css">
   <script defer src="catalog.js?v=selected-render-v1"></script>
-  <script defer src="gallery.js?v=selected-render-v1"></script>
+  <script defer src="vfx-grace.js?v=20261208"></script>
+  <script defer src="gallery.js?v=vfx-catalog-1"></script>
 </head>
 <body>
   <header class="masthead">
@@ -27,6 +28,7 @@
         <button type="button" data-group="clean" aria-pressed="false">Clean</button>
         <button type="button" data-group="unclean" aria-pressed="false">Unclean</button>
         <button type="button" data-group="to_be_reviewed" aria-pressed="false">待审核</button>
+        <button type="button" data-group="vfx-grace" aria-pressed="false">VFX Grace</button>
         <button type="button" data-group="cotw" aria-pressed="false">COTW</button>
       </nav>
       <p id="count" class="count" aria-live="polite"></p>
@@ -71,6 +73,7 @@
       <code id="preview-member" class="nas-path archive-member" hidden></code>
       <p id="preview-origin" class="variant" hidden></p>
       <p id="preview-note" class="variant" hidden></p>
+      <div id="preview-offers" hidden></div>
       <p id="preview-render-info" class="variant" hidden></p>
       <p id="preview-dependencies" class="variant" hidden></p>
     </div>

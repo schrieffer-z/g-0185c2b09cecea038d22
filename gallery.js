@@ -2,16 +2,31 @@
 
 const byId = id => document.getElementById(id);
 const { clean, unclean, to_be_reviewed: pending = [], cotw } = window.ULTRA_ASSETS;
+const benchmark = [...clean, ...unclean, ...pending];
+const byPath = new Map(benchmark.flatMap(asset => asset.sources.map(source => [source.path, {asset, source}])));
+const vfxGrace = window.VFX_GRACE_ASSETS || [];
+const catalogAliases = new Map();
+const additions = [];
+for (const asset of vfxGrace) {
+  const existing = asset.post && byPath.get(asset.sources[0].path);
+  if (existing) {
+    asset.sources = [{...existing.source, ...asset.sources[0]}];
+    catalogAliases.set(existing.asset, [asset.name, asset.variant].join(" "));
+  } else {
+    additions.push(asset);
+  }
+}
 const groups = {
-  benchmark: [...clean, ...unclean, ...pending],
+  "vfx-grace": vfxGrace,
+  benchmark: [...benchmark, ...additions],
   clean, unclean, to_be_reviewed: pending, cotw
 };
 const pageSize = 32;
 const number = new Intl.NumberFormat("zh-CN");
 const normalize = text => text.normalize("NFKC").toLowerCase().replace(/[_-]/g, " ");
-const searchText = new Map([...groups.benchmark, ...cotw].map(asset => [
+const searchText = new Map([...groups.benchmark, ...vfxGrace, ...cotw].map(asset => [
   asset,
-  normalize([asset.name, asset.variant, ...asset.sources.flatMap(source => [source.name, source.path, source.member, source.origin, source.number, source.projectSubject])].join(" ")),
+  normalize([asset.name, asset.variant, catalogAliases.get(asset), ...(asset.offers || []).flat(), ...asset.sources.flatMap(source => [source.name, source.path, source.member, source.origin, source.number, source.projectSubject])].join(" ")),
 ]));
 
 const search = byId("search");
@@ -118,12 +133,13 @@ function showPreviewSource() {
   const source = previewAsset.sources[Number(previewSelector.value)];
   const name = source.name || previewAsset.name;
   byId("preview-title").textContent = name;
-  previewImage.alt = `${name}渲染图`;
+  const image = source.image || previewAsset.reference;
+  previewImage.alt = previewAsset.referenceLabel || `${name}渲染图`;
   release(previewVideo);
   previewVideo.hidden = !source.video;
-  previewImage.hidden = Boolean(source.video) || !source.image;
-  byId("preview-pending").hidden = Boolean(source.image || source.video);
-  if (source.image) previewImage.src = source.image;
+  previewImage.hidden = Boolean(source.video) || !image;
+  byId("preview-pending").hidden = Boolean(image || source.video);
+  if (image) previewImage.src = image;
   else previewImage.removeAttribute("src");
   if (source.video) {
     previewVideo.poster = source.image || "";
@@ -131,6 +147,8 @@ function showPreviewSource() {
     previewVideo.play().catch(() => {});
   }
   previewPath.textContent = source.path;
+  byId("copy-preview").hidden = !source.path;
+  document.querySelector(".preview-location span").textContent = source.path ? "NAS 位置" : "NAS 待定位";
   const member = byId("preview-member");
   member.textContent = source.member || "";
   member.hidden = !source.member;
@@ -138,7 +156,7 @@ function showPreviewSource() {
   origin.textContent = source.origin || "";
   origin.hidden = !source.origin;
   const note = byId("preview-note");
-  note.textContent = source.note || "";
+  note.textContent = [source.note, previewAsset.referenceLabel].filter(Boolean).join(" · ");
   note.hidden = !note.textContent;
   const renderInfo = byId("preview-render-info");
   const info = source.renderInfo;
@@ -187,6 +205,18 @@ function openPreview(asset) {
   )));
   previewSelector.setAttribute("aria-label",choices.some(s => s.choiceLabel) ? "选择资产预览" : "选择 NAS 位置");
   previewSelector.hidden = choices.length === 1;
+  const offers = byId("preview-offers");
+  offers.replaceChildren(...(asset.offers || []).map(([title, url]) => {
+    const link = document.createElement("a");
+    link.textContent = title + " ↗";
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noreferrer";
+    const line = document.createElement("p");
+    line.append(link);
+    return line;
+  }));
+  offers.hidden = !offers.childElementCount;
   preview.showModal();
   for (const video of visibleCards) pauseCard(video);
   showPreviewSource();
@@ -199,9 +229,11 @@ function makeCard(asset, index) {
   const img = picture.querySelector("img");
   img.loading = index < 6 ? "eager" : "lazy";
   img.decoding = "async";
-  if (source.image) img.src = source.image;
+  const image = source.image || asset.reference;
+  if (image) img.src = image;
   else img.hidden = true;
-  picture.querySelector(".picture-empty").hidden = Boolean(source.image || source.video);
+  picture.querySelector(".picture-empty").hidden = Boolean(image || source.video);
+  if (asset.referenceLabel) img.alt = asset.referenceLabel;
   if (source.video) {
     const video = document.createElement("video");
     video.muted = true; video.defaultMuted = true; video.loop = true; video.playsInline = true;
@@ -215,7 +247,7 @@ function makeCard(asset, index) {
     autoplay.observe(video);
   }
   const title = [asset.name, asset.variant].filter(Boolean).join(" · ");
-  picture.setAttribute("aria-label", `查看 ${title} 的渲染图`);
+  picture.setAttribute("aria-label", `查看 ${title} 的预览`);
   picture.addEventListener("click", () => openPreview(asset));
   card.querySelector(".asset-name").textContent = asset.name;
   const variant = card.querySelector(".variant");
@@ -226,14 +258,15 @@ function makeCard(asset, index) {
   }
   card.querySelector(".nas-path").textContent = source.path;
   const origin = card.querySelector(".origin");
-  origin.textContent = source.origin || "";
-  origin.hidden = !source.origin;
+  origin.textContent = [source.origin, asset.referenceLabel].filter(Boolean).join(" · ");
+  origin.hidden = !origin.textContent;
   if (source.member) {
     const member = card.querySelector(".archive-member");
     member.textContent = source.member;
     member.hidden = false;
   }
   const copy = card.querySelector(".copy");
+  copy.hidden = !source.path;
   copy.setAttribute("aria-label", `复制 ${title} 的 NAS 路径`);
   copy.addEventListener("click", () => copyPath(source.path, copy));
   const otherSources = card.querySelector(".other-sources");
