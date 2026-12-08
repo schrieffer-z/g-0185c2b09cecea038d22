@@ -18,51 +18,70 @@ async function loadProducts({ batch, catalog }) {
 
 async function openReview() {
   const element = id => document.getElementById(id);
-  const response = await fetch('catalogs.json', { cache: 'no-store' });
-  if (!response.ok) throw new Error('Batch list unavailable');
-  const sources = await response.json();
-  const rows = (await Promise.all(sources.map(loadProducts))).flat();
-
-  if (!rows.length) {
-    element('loading').textContent = '这批合成资产还没有已发布的成品。';
-    return;
-  }
-
+  const assignment = new URLSearchParams(location.hash.slice(1)).get('assignment');
   const prefix = 'ultra-animal-review:';
   let storageAvailable = true;
   function read(key) {
-    try {
-      return localStorage.getItem(prefix + key);
-    } catch {
-      storageAvailable = false;
-      return null;
-    }
+    try { return localStorage.getItem(prefix + key); }
+    catch { storageAvailable = false; return null; }
   }
-
   function write(key, value) {
     try {
-      localStorage.setItem(prefix + key, value);
-      return true;
-    } catch {
-      storageAvailable = false;
-      return false;
-    }
+      if (value === null) localStorage.removeItem(prefix + key);
+      else localStorage.setItem(prefix + key, value);
+    } catch { storageAvailable = false; }
   }
 
-  const lastBatch = read('current-batch') || sources[0].batch;
+  let token = assignment || read('solo-token');
+  if (!token) {
+    token = 'solo.' + Array.from(crypto.getRandomValues(new Uint8Array(32)), n => n.toString(16).padStart(2,'0')).join('');
+    write('solo-token', token);
+  }
+  let session;
+  let offline = false;
+  try { session = await reviewAPI('open', token); }
+  catch (error) {
+    if (assignment) throw error;
+    offline = true;
+    session = {answers: {}};
+  }
+  let rows = session.rows;
+  if (!assignment) {
+    const response = await fetch('catalogs.json', {cache:'no-store'});
+    if (!response.ok) throw new Error('暂时无法读取资产清单');
+    const sources = await response.json();
+    rows = (await Promise.all(sources.map(loadProducts))).flat();
+    for (const row of rows) row.key = [row.batch, row.id, row.candidate_sha256 || row.sha256].join('/');
+  }
+  if (!rows.length) { element('loading').textContent = '暂无已发布的审核任务。'; return; }
+  const answers = session.answers;
+  const lastBatch = read('current-batch') || rows[0].batch;
   const saved = read(lastBatch + ':position');
-  let index = Math.max(0, rows.findIndex(row => row.batch === lastBatch && row.id === saved));
+  let index = assignment ? rows.findIndex(row => !answers[row.key]) : rows.findIndex(row => row.batch === lastBatch && row.id === saved);
+  if (index < 0) index = assignment ? rows.length - 1 : 0;
+  let busy = false;
   const video = element('video');
   const note = element('note');
   const status = element('save-status');
   function noteKey(row) {
-    return row.batch + ':note:' + row.id + ':' + (row.candidate_sha256 || row.sha256);
+    const base = row.batch + ':note:' + row.id + ':' + (row.candidate_sha256 || row.sha256);
+    return assignment ? 'assignment:' + token + ':' + base : base;
   }
-
+  function controls() {
+    const previous = element('previous'), next = element('next');
+    const last = index === rows.length - 1;
+    const submitted = answers[rows[index].key];
+    previous.disabled = busy || index === 0;
+    note.disabled = busy;
+    next.disabled = busy || (last && submitted && note.value === submitted.note);
+    next.textContent = busy ? '正在提交…' : !last ? '下一条 →' : next.disabled ? '已完成' : '完成审核 ✓';
+  }
   function show() {
     const row = rows[index];
-    write(row.batch + ':position', row.id);
-    write('current-batch', row.batch);
+    if (!assignment) {
+      write(row.batch + ':position', row.id);
+      write('current-batch', row.batch);
+    }
     element('pending').hidden = true;
     video.hidden = false;
     video.src = row.videoURL;
@@ -75,11 +94,14 @@ async function openReview() {
     element('progress').setAttribute('aria-valuemax', rows.length);
     element('progress').setAttribute('aria-valuenow', index + 1);
     element('progress-fill').style.width = percent + '%';
-    element('previous').disabled = index === 0;
-    element('next').disabled = index === rows.length - 1;
-    note.value = read(noteKey(row)) || '';
-    status.classList.toggle('error', !storageAvailable);
-    status.textContent = storageAvailable ? '问题自动保存在当前浏览器。' : '浏览器无法保存，请检查存储设置。';
+    const draft = read(noteKey(row));
+    const submitted = answers[row.key];
+    note.value = draft ?? submitted?.note ?? '';
+    status.classList.toggle('error', offline);
+    const hint = offline ? '后台暂未连接，点击下一条时重试。' :
+      submitted && submitted.note === note.value ? '已提交到后台。' : '点击下一条提交本条，最后一条点完成审核。无问题可留空。';
+    status.textContent = (assignment ? session.name + ' · ' : '') + hint;
+    controls();
   }
 
   video.addEventListener('error', () => {
@@ -88,21 +110,36 @@ async function openReview() {
     element('pending').hidden = false;
   });
   note.addEventListener('input', () => {
-    const ok = write(noteKey(rows[index]), note.value);
-    status.classList.toggle('error', !ok);
-    status.textContent = ok ? '问题已保存在当前浏览器。' : '无法保存，请检查浏览器存储设置。';
+    write(noteKey(rows[index]), note.value);
+    status.classList.toggle('error', !storageAvailable);
+    status.textContent = storageAvailable ? '草稿已保存在此设备，翻到下一条时提交。' : '草稿仅保留在此页，翻到下一条时提交。';
+    controls();
   });
   element('previous').addEventListener('click', () => {
-    if (index > 0) { index--; show(); }
+    if (!busy && index > 0) { index--; show(); }
   });
-  element('next').addEventListener('click', () => {
-    if (index < rows.length - 1) { index++; show(); }
+  element('next').addEventListener('click', async () => {
+    if (busy) return;
+    const row = rows[index];
+    busy = true;
+    controls();
+    try {
+      const result = await reviewAPI('submit', token, {key: row.key, note: note.value, rev: answers[row.key]?.rev || 0});
+      answers[row.key] = result;
+      offline = false;
+      write(noteKey(row), null);
+      if (index < rows.length - 1) index++;
+      show();
+    } catch (error) {
+      status.classList.add('error');
+      status.textContent = error.message;
+    } finally { busy = false; controls(); }
   });
   show();
   element('loading').hidden = true;
   element('review').hidden = false;
 }
 
-openReview().catch(() => {
-  document.getElementById('loading').textContent = '暂时无法读取成品清单，请稍后刷新。';
+openReview().catch(error => {
+  document.getElementById('loading').textContent = error.message + '。请稍后刷新。';
 });
