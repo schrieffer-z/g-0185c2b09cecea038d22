@@ -76,12 +76,12 @@ for (const asset of vfxGrace) {
 const groups = {
   "vfx-grace": vfxGrace,
   benchmark: [...benchmark, ...additions],
-  clean, unclean, to_be_reviewed: pending, cotw
+  clean, unclean, to_be_reviewed: pending
 };
 const pageSize = 32;
 const number = new Intl.NumberFormat("zh-CN");
 const normalize = text => text.normalize("NFKC").toLowerCase().replace(/[_-]/g, " ");
-const searchText = new Map([...groups.benchmark, ...vfxGrace, ...cotw].map(asset => [
+const searchText = new Map([...groups.benchmark, ...vfxGrace].map(asset => [
   asset,
   normalize([asset.name, asset.variant, catalogAliases.get(asset), ...(asset.offers || []).flat(), ...asset.sources.flatMap(source => [source.name, source.path, source.member, source.origin, source.number, source.projectSubject, tagText(source), source.tags?.latin, source.tags?.count > 0 ? "有毛发" : ""])].join(" ")),
 ]));
@@ -375,6 +375,7 @@ function changePage(direction) {
 }
 
 function showGroupFromUrl() {
+  if (location.hash === "#cotw") history.replaceState(history.state, "", "#unclean");
   const requested = location.hash.slice(1);
   group = Object.hasOwn(groups, requested) ? requested : "benchmark";
   page = 0;
