@@ -2,6 +2,15 @@
 
 const byId = id => document.getElementById(id);
 const { clean, unclean: registeredUnclean, to_be_reviewed: pending = [], cotw: cotwCatalog } = window.ULTRA_ASSETS;
+const sourceLabels = new Map([
+  ["cotw", "minghao-cotw"], ["2:cotw", "minghao-cotw"],
+  ["1:hejia", "hejia"], ["2:minghao", "minghao"], ["3:minglan", "minglan"]
+]);
+for (const asset of [...clean, ...registeredUnclean, ...pending, ...(window.VFX_GRACE_ASSETS || [])]) {
+  for (const source of asset.sources) {
+    if (sourceLabels.has(source.origin)) source.origin = sourceLabels.get(source.origin);
+  }
+}
 const sourceKey = source => JSON.stringify([source.path, source.member || "", source.number || null]);
 const labels = new Map((window.UNCLEAN_TAGS || []).map(row => [JSON.stringify(row.slice(0, 3)), row[3]]));
 const numberedLabels = new Map((window.UNCLEAN_TAGS || []).filter(row => row[2]).map(row => [row[2], row[3]]));
@@ -23,7 +32,7 @@ for (const asset of registeredUnclean) {
   }
 }
 const cotw = cotwCatalog.map(asset => {
-  const sources = asset.sources.map(source => ({...source, path:cotwLocation(source.path)}));
+  const sources = asset.sources.map(source => ({...source, path:cotwLocation(source.path), origin:"minghao-cotw"}));
   const existing = sources.map(source => registeredCoats.get(JSON.stringify([asset.variant, source.path]))).find(Boolean);
   if (!existing) return {...asset, sources};
   existing.variant ||= asset.variant;
