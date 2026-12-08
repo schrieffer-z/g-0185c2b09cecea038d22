@@ -62,6 +62,7 @@ function matchesUncleanFilter(source) {
 const benchmark = [...clean, ...unclean, ...pending];
 const byPath = new Map(benchmark.flatMap(asset => asset.sources.map(source => [source.path, {asset, source}])));
 const vfxGrace = window.VFX_GRACE_ASSETS || [];
+const vfxFiles = window.VFX_BLEND_FILES || [];
 const catalogAliases = new Map();
 const additions = [];
 for (const asset of vfxGrace) {
@@ -81,9 +82,9 @@ const groups = {
 const pageSize = 32;
 const number = new Intl.NumberFormat("zh-CN");
 const normalize = text => text.normalize("NFKC").toLowerCase().replace(/[_-]/g, " ");
-const searchText = new Map([...groups.benchmark, ...vfxGrace].map(asset => [
+const searchText = new Map([...groups.benchmark, ...vfxGrace, ...vfxFiles].map(asset => [
   asset,
-  normalize([asset.name, asset.variant, catalogAliases.get(asset), ...(asset.offers || []).flat(), ...asset.sources.flatMap(source => [source.name, source.path, source.member, source.origin, source.number, source.projectSubject, tagText(source), source.tags?.latin, source.tags?.count > 0 ? "有毛发" : ""])].join(" ")),
+  normalize([asset.name, asset.variant, ...(asset.names || []), asset.digest, catalogAliases.get(asset), ...(asset.offers || []).flat(), ...asset.sources.flatMap(source => [source.name, source.path, source.member, source.origin, source.number, source.projectSubject, tagText(source), source.tags?.latin, source.tags?.count > 0 ? "有毛发" : ""])].join(" ")),
 ]));
 
 const search = byId("search");
@@ -93,6 +94,8 @@ const filters = document.querySelectorAll("[data-group]");
 const previous = byId("previous");
 const next = byId("next");
 const targetPage = byId("target-page");
+const vfxView = byId("vfx-view");
+const vfxKind = byId("vfx-kind");
 const preview = byId("preview");
 const previewSelector = byId("preview-source");
 const previewImage = byId("preview-image");
@@ -313,7 +316,7 @@ function makeCard(asset, index) {
   picture.addEventListener("click", () => openPreview(asset));
   card.querySelector(".asset-name").textContent = asset.name;
   const variant = card.querySelector(".variant");
-  const subtitle = [asset.variant, source.projectSubject && "包内工程 · " + source.projectSubject].filter(Boolean).join(" · ");
+  const subtitle = [asset.fileKind && (asset.fileKind === "post" ? "后处理" : "原始工程"), asset.archiveOnly && "压缩包内", asset.variant, source.projectSubject && "包内工程 · " + source.projectSubject].filter(Boolean).join(" · ");
   if (subtitle) {
     variant.textContent = subtitle;
     variant.hidden = false;
@@ -323,7 +326,7 @@ function makeCard(asset, index) {
   tags.hidden = !source.tags;
   card.querySelector(".nas-path").textContent = source.path;
   const origin = card.querySelector(".origin");
-  origin.textContent = [source.origin, asset.referenceLabel].filter(Boolean).join(" · ");
+  origin.textContent = [source.origin, (!source.image && !source.video) ? asset.referenceLabel : ""].filter(Boolean).join(" · ");
   origin.hidden = !origin.textContent;
   if (source.member) {
     const member = card.querySelector(".archive-member");
@@ -346,8 +349,15 @@ function makeCard(asset, index) {
 function render() {
   const words = normalize(search.value).trim().split(/\s+/).filter(Boolean);
   const filteringTags = group === "unclean" && (categoryFilter.value || hairFilter.value);
+  const fileView = group === "vfx-grace" && vfxView.value === "files";
   byId("unclean-filters").hidden = group !== "unclean";
-  const assets = groups[group].filter(asset => (!filteringTags || asset.sources.some(matchesUncleanFilter)) && words.every(word =>
+  byId("vfx-controls").hidden = group !== "vfx-grace";
+  byId("vfx-kind-label").hidden = !fileView;
+  byId("vfx-export").hidden = !fileView;
+  const pool = fileView ? vfxFiles : groups[group];
+  const assets = pool.filter(asset => (!fileView || vfxKind.value === "all" ||
+      (vfxKind.value === "archive" ? asset.archiveOnly : asset.fileKind === vfxKind.value)) &&
+    (!filteringTags || asset.sources.some(matchesUncleanFilter)) && words.every(word =>
     /^#\d+$/.test(word)
       ? asset.sources.some(source => source.number === Number(word.slice(1)))
       : searchText.get(asset).includes(word)
@@ -360,7 +370,7 @@ function render() {
     release(video);
   }
   grid.replaceChildren(...assets.slice(page * pageSize, (page + 1) * pageSize).map(makeCard));
-  byId("count").textContent = `${number.format(assets.length)} 个资产`;
+  byId("count").textContent = `${number.format(assets.length)} ${fileView ? "个 Blend 工程" : "个资产"}`;
   byId("empty").hidden = assets.length > 0;
   byId("pagination").hidden = pages < 2;
   targetPage.max = String(pages);
@@ -398,7 +408,22 @@ search.addEventListener("input", () => {
   page = 0;
   render();
 });
-for (const select of [categoryFilter, hairFilter]) select.addEventListener("change", () => { page = 0; render(); });
+for (const select of [categoryFilter, hairFilter, vfxView, vfxKind]) select.addEventListener("change", () => { page = 0; render(); });
+byId("vfx-export").addEventListener("click", () => {
+  const rows = vfxFiles.filter(asset => vfxKind.value === "all" ||
+    (vfxKind.value === "archive" ? asset.archiveOnly : asset.fileKind === vfxKind.value));
+  const escape = value => '"' + String(value ?? '').replace(/"/g, '""') + '"';
+  const lines = [['动物或商品', 'Blend 文件', '工程类型', 'SHA-256', '主 NAS 位置', '包内文件', '其他位置']];
+  for (const asset of rows) {
+    const [source, ...others] = asset.sources;
+    lines.push([asset.names.join(' / '), asset.variant, asset.fileKind === 'post' ? '后处理' : '原始', asset.digest,
+      source.path, source.member || '', others.map(s => s.path + (s.member ? ' → ' + s.member : '')).join('\n')]);
+  }
+  const csv = '\ufeff' + lines.map(row => row.map(escape).join(',')).join('\r\n');
+  const url = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
+  const link = document.createElement('a');link.href = url;link.download = 'vfx-blend-files.csv';link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
 previous.addEventListener("click", () => goToPage(page - 1));
 next.addEventListener("click", () => goToPage(page + 1));
 byId("page-jump").addEventListener("submit", event => {

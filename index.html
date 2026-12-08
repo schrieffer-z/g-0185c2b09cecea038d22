@@ -9,8 +9,9 @@
   <link rel="stylesheet" href="gallery.css?v=page-jump-1">
   <script defer src="catalog.js?v=agent-1796750876"></script>
   <script defer src="vfx-grace.js?v=agent-1796750876"></script>
+  <script defer src="vfx-blends.js?v=20261209-files"></script>
   <script defer src="unclean-tags.js?v=74988aaab8bd"></script>
-  <script defer src="gallery.js?v=agent-1796750876"></script>
+  <script defer src="gallery.js?v=vfx-blend-view-1"></script>
 </head>
 <body>
   <header class="masthead">
@@ -32,6 +33,11 @@
         <button type="button" data-group="vfx-grace" aria-pressed="false">VFX Grace</button>
       </nav>
       <p id="count" class="count" aria-live="polite"></p>
+    </div>
+    <div id="vfx-controls" class="tag-filters" hidden>
+      <label>查看 <select id="vfx-view"><option value="files">Blend 文件</option><option value="products">商品图鉴</option></select></label>
+      <label id="vfx-kind-label">工程类型 <select id="vfx-kind"><option value="all">全部工程</option><option value="original">原始工程</option><option value="post">后处理工程</option><option value="archive">仅在压缩包中</option></select></label>
+      <button id="vfx-export" class="copy" type="button">下载文件清单</button>
     </div>
     <div id="unclean-filters" class="tag-filters" hidden>
       <label>类别 <select id="animal-category"><option value="">全部类别</option></select></label>
