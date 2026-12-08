@@ -21,4 +21,6 @@ summary { cursor: pointer; }
 .review-records p { white-space: pre-wrap; margin: 4px 0 0; }
 .withdraw { flex: none; color: #894139; background: white; border-color: #d9c8c5; }
 #review-action:empty { display: none; }
+.round-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.round-heading h2 { margin: 0; }
 @media (max-width: 660px) { .fields { grid-template-columns: 1fr 1fr; } .shell { padding-inline: 12px; } }
