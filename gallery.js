@@ -27,12 +27,39 @@ const previewPath = byId("preview-path");
 const copyStatus = byId("copy-status");
 const copyTimers = new WeakMap();
 const previewVideo = byId("preview-video");
+const visibleCards = new Set();
+const loadingCards = new Set();
+
+function playVisibleCards() {
+  if (preview.open) return;
+  for (const video of visibleCards) {
+    if (video.error || loadingCards.has(video)) continue;
+    if (video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) {
+      if (loadingCards.size >= 4) continue;
+      loadingCards.add(video);
+      if (!video.hasAttribute("src")) video.src = video.dataset.src;
+    }
+    if (video.paused) video.play().catch(() => {});
+  }
+}
+
+function pauseCard(video) {
+  if (loadingCards.delete(video) && video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) {
+    release(video);
+  } else {
+    video.pause();
+  }
+}
+
 const autoplay = new IntersectionObserver(entries => {
   for (const {target, isIntersecting} of entries) {
-    if (!isIntersecting) { target.pause(); continue; }
-    if (!target.hasAttribute("src")) target.src = target.dataset.src;
-    target.play().catch(() => {});
+    if (isIntersecting && target.isConnected) visibleCards.add(target);
+    else {
+      visibleCards.delete(target);
+      pauseCard(target);
+    }
   }
+  playVisibleCards();
 });
 function release(video) {
   video.pause();
@@ -40,7 +67,10 @@ function release(video) {
   video.load();
 }
 preview.addEventListener("close", () => {
-  if (!preview.open) release(previewVideo);
+  if (!preview.open) {
+    release(previewVideo);
+    requestAnimationFrame(playVisibleCards);
+  }
 });
 
 let group = "benchmark";
@@ -157,8 +187,9 @@ function openPreview(asset) {
   )));
   previewSelector.setAttribute("aria-label",choices.some(s => s.choiceLabel) ? "选择资产预览" : "选择 NAS 位置");
   previewSelector.hidden = choices.length === 1;
-  showPreviewSource();
   preview.showModal();
+  for (const video of visibleCards) pauseCard(video);
+  showPreviewSource();
 }
 
 function makeCard(asset, index) {
@@ -175,6 +206,11 @@ function makeCard(asset, index) {
     const video = document.createElement("video");
     video.muted = true; video.defaultMuted = true; video.loop = true; video.playsInline = true;
     video.preload = "none"; video.poster = source.image || ""; video.dataset.src = source.video;
+    const loaded = () => {
+      if (loadingCards.delete(video)) playVisibleCards();
+    };
+    video.addEventListener("loadeddata", loaded);
+    video.addEventListener("error", loaded);
     picture.insertBefore(video, picture.querySelector(".zoom"));
     autoplay.observe(video);
   }
@@ -217,7 +253,12 @@ function render() {
       : searchText.get(asset).includes(word)
   ));
   const pages = Math.ceil(assets.length / pageSize);
-  for (const video of grid.querySelectorAll("video")) { autoplay.unobserve(video); release(video); }
+  for (const video of grid.querySelectorAll("video")) {
+    autoplay.unobserve(video);
+    visibleCards.delete(video);
+    loadingCards.delete(video);
+    release(video);
+  }
   grid.replaceChildren(...assets.slice(page * pageSize, (page + 1) * pageSize).map(makeCard));
   byId("count").textContent = `${number.format(assets.length)} 个资产`;
   byId("empty").hidden = assets.length > 0;
