@@ -6,9 +6,9 @@
   <meta name="robots" content="noindex,nofollow,noimageindex">
   <meta name="referrer" content="no-referrer">
   <title>动物审核 · Ultra 3D</title>
-  <link rel="stylesheet" href="review.css?v=5657af6d">
+  <link rel="stylesheet" href="review.css?v=f449cc35">
   <script defer src="api.js?v=1"></script>
-  <script defer src="review.js?v=2169ec0e"></script>
+  <script defer src="review.js?v=a5b4cba6"></script>
 </head>
 <body>
 <main class="shell">
@@ -18,22 +18,29 @@
     <div class="progress" aria-live="polite"><span id="position"></span><span id="percent"></span></div>
     <div class="track" role="progressbar" aria-label="审阅位置" aria-valuemin="1" id="progress"><div id="progress-fill"></div></div>
     <div class="layout">
-      <section class="asset" aria-labelledby="name">
-        <div class="media">
-          <video id="video" autoplay muted loop playsinline controls hidden></video>
-          <p id="pending" hidden>视频暂时无法播放，请稍后刷新。</p>
+      <div class="review-stage">
+        <div class="review-actions" role="group" aria-label="审核操作">
+          <fieldset class="submit-group" aria-label="提交审核结果">
+            <button type="button" id="submit-review">提交这条</button>
+            <button type="button" id="normal">这条资产没问题</button>
+          </fieldset>
+          <button type="button" id="previous">上一条</button>
         </div>
-        <h2 id="name"></h2>
-        <p id="variant" class="variant"></p>
-      </section>
+        <section class="asset" aria-labelledby="name">
+          <div class="media">
+            <video id="video" autoplay muted loop playsinline controls hidden></video>
+            <p id="pending" hidden>视频暂时无法播放，请稍后刷新。</p>
+          </div>
+          <h2 id="name"></h2>
+          <p id="variant" class="variant"></p>
+        </section>
+      </div>
       <section class="notes">
         <label for="note">存在的问题</label>
         <textarea id="note" rows="9" maxlength="5000" placeholder="请描述需要修改的问题"></textarea>
-        <button type="button" id="normal" class="normal-result">一切正常</button>
         <p id="save-status" class="status" aria-live="polite"></p>
       </section>
     </div>
-    <nav aria-label="切换资产"><button id="previous" type="button">← 上一条</button><button id="next" type="button">下一条 →</button></nav>
   </div>
 </main>
 </body>

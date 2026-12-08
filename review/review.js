@@ -69,14 +69,13 @@ async function openReview() {
     return assignment ? 'assignment:' + token + ':' + base : base;
   }
   function controls() {
-    const previous = element('previous'), next = element('next');
+    const previous = element('previous'), send = element('submit-review');
     const last = index === rows.length - 1;
     const submitted = answers[rows[index].key];
     previous.disabled = busy || index === 0;
     note.disabled = busy;
     normal.disabled = busy || (last && submitted?.note === '' && !note.value);
-    next.disabled = busy || (last && submitted && note.value === submitted.note);
-    next.textContent = busy ? '正在提交…' : !last ? '下一条 →' : next.disabled ? '已完成' : '完成审核 ✓';
+    send.disabled = busy || (last && submitted && note.value === submitted.note);
   }
   function show() {
     const row = rows[index];
@@ -100,11 +99,12 @@ async function openReview() {
     const submitted = answers[row.key];
     note.value = draft ?? submitted?.note ?? '';
     status.classList.toggle('error', offline);
-    const hint = offline ? '后台暂未连接，点击下一条时重试。' :
+    const hint = offline ? '后台暂未连接，请重新提交。' :
       submitted && submitted.note === note.value
-        ? (submitted.note.trim() ? '已提交问题。' : '已提交：一切正常。')
-        : '有问题可填写后点下一条提交，也可点“一切正常”直接提交。';
-    status.textContent = (assignment ? session.name + ' · ' : '') + hint;
+        ? (submitted.note.trim() ? '已提交问题。' : '已提交：这条资产没问题。')
+        : '填写问题后点“提交这条”，或点“这条资产没问题”。';
+    const finished = index === rows.length - 1 && submitted && submitted.note === note.value && rows.every(item => answers[item.key]);
+    status.textContent = (assignment ? session.name + ' · ' : '') + hint + (finished ? ' 本组审核已完成。' : '');
     controls();
   }
 
@@ -116,7 +116,7 @@ async function openReview() {
   note.addEventListener('input', () => {
     write(noteKey(rows[index]), note.value);
     status.classList.toggle('error', !storageAvailable);
-    status.textContent = storageAvailable ? '草稿已保存在此设备，翻到下一条时提交。' : '草稿仅保留在此页，翻到下一条时提交。';
+    status.textContent = storageAvailable ? '草稿已保存在此设备，点“提交这条”保存。' : '草稿仅保留在此页，点“提交这条”保存。';
     controls();
   });
   element('previous').addEventListener('click', () => {
@@ -126,6 +126,8 @@ async function openReview() {
     if (busy) return;
     const row = rows[index];
     busy = true;
+    status.classList.remove('error');
+    status.textContent = '正在提交…';
     controls();
     try {
       const result = await reviewAPI('submit', token, {key: row.key, note: noteToSave, rev: answers[row.key]?.rev || 0});
@@ -139,12 +141,16 @@ async function openReview() {
       status.textContent = error.message;
     } finally { busy = false; controls(); }
   }
-  element('next').addEventListener('click', () => submit(note.value));
+  element('submit-review').addEventListener('click', () => {
+    if (note.value.trim()) return submit(note.value);
+    status.textContent = '请填写问题，或点“这条资产没问题”。';
+    note.focus();
+  });
   normal.addEventListener('click', () => {
     if (busy) return;
     const previousNote = answers[rows[index].key]?.note;
     if ((note.value.trim() || previousNote?.trim()) &&
-        !window.confirm('此条已有问题记录。确定清除问题并提交为“一切正常”吗？')) return;
+        !window.confirm('此条已有问题记录。确定清除问题并标记为“这条资产没问题”吗？')) return;
     submit('');
   });
   show();
