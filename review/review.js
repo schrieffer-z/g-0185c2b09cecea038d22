@@ -1,27 +1,34 @@
 'use strict';
 
-async function openReview() {
-  const element = id => document.getElementById(id);
-  const { catalog, batch } = document.querySelector('main').dataset;
+async function loadProducts({ batch, catalog }) {
   const catalogURL = new URL(catalog, location.href);
   const response = await fetch(catalogURL, { cache: 'no-store' });
   if (!response.ok) throw new Error('Catalog unavailable');
-
   const { items } = await response.json();
-  const rows = items.filter(row =>
-    ['T1', 'T2'].includes(row.group) &&
-    /^\d+$/.test(row.number) &&
-    row.id === batch + '-' + row.group.toLowerCase() + '-' + row.number &&
+
+  // Each registered catalog identifies its synthetic products, regardless of species or task ID format.
+  return items.filter(row =>
+    typeof row.id === 'string' && row.id &&
     /^[0-9a-f]{64}$/.test(row.sha256) &&
     row.published_video === 'media/' + row.sha256 + '.mp4'
-  ).sort((a, b) => a.group.localeCompare(b.group) || Number(a.number) - Number(b.number));
+  ).sort((a, b) =>
+    String(a.group || '').localeCompare(String(b.group || '')) || Number(a.number) - Number(b.number)
+  ).map(row => ({ ...row, batch, videoURL: new URL(row.published_video, catalogURL).href }));
+}
+
+async function openReview() {
+  const element = id => document.getElementById(id);
+  const response = await fetch('catalogs.json', { cache: 'no-store' });
+  if (!response.ok) throw new Error('Batch list unavailable');
+  const sources = await response.json();
+  const rows = (await Promise.all(sources.map(loadProducts))).flat();
 
   if (!rows.length) {
     element('loading').textContent = '这批合成资产还没有已发布的成品。';
     return;
   }
 
-  const prefix = 'ultra-animal-review:' + batch + ':';
+  const prefix = 'ultra-animal-review:';
   let storageAvailable = true;
   function read(key) {
     try {
@@ -42,23 +49,25 @@ async function openReview() {
     }
   }
 
-  const saved = read('position');
-  let index = Math.max(0, rows.findIndex(row => row.id === saved));
+  const lastBatch = read('current-batch') || sources[0].batch;
+  const saved = read(lastBatch + ':position');
+  let index = Math.max(0, rows.findIndex(row => row.batch === lastBatch && row.id === saved));
   const video = element('video');
   const note = element('note');
   const status = element('save-status');
   function noteKey(row) {
-    return 'note:' + row.id + ':' + (row.candidate_sha256 || row.sha256);
+    return row.batch + ':note:' + row.id + ':' + (row.candidate_sha256 || row.sha256);
   }
 
   function show() {
     const row = rows[index];
-    write('position', row.id);
+    write(row.batch + ':position', row.id);
+    write('current-batch', row.batch);
     element('pending').hidden = true;
     video.hidden = false;
-    video.src = new URL(row.published_video, catalogURL).href;
+    video.src = row.videoURL;
     video.play().catch(() => {});
-    element('name').textContent = [row.group + ' · ' + row.number, row.body].filter(Boolean).join('　');
+    element('name').textContent = [[row.group, row.number].filter(Boolean).join(' · '), row.body || row.name].filter(Boolean).join('　') || row.id;
     element('variant').textContent = [row.coat, row.groom, row.action].filter(Boolean).join(' · ');
     const percent = (index + 1) / rows.length * 100;
     element('position').textContent = (index + 1) + ' / ' + rows.length;
