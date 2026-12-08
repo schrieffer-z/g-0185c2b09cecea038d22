@@ -218,7 +218,7 @@ function showPreviewSource() {
   origin.textContent = source.origin || "";
   origin.hidden = !source.origin;
   const note = byId("preview-note");
-  note.textContent = [source.note, previewAsset.referenceLabel].filter(Boolean).join(" · ");
+  note.textContent = [source.note, (!source.image && !source.video) ? previewAsset.referenceLabel : ""].filter(Boolean).join(" · ");
   note.hidden = !note.textContent;
   const renderInfo = byId("preview-render-info");
   const info = source.renderInfo;
