@@ -62,6 +62,7 @@ async function openReview() {
   let busy = false;
   const video = element('video');
   const note = element('note');
+  const normal = element('normal');
   const status = element('save-status');
   function noteKey(row) {
     const base = row.batch + ':note:' + row.id + ':' + (row.candidate_sha256 || row.sha256);
@@ -73,6 +74,7 @@ async function openReview() {
     const submitted = answers[rows[index].key];
     previous.disabled = busy || index === 0;
     note.disabled = busy;
+    normal.disabled = busy || (last && submitted?.note === '' && !note.value);
     next.disabled = busy || (last && submitted && note.value === submitted.note);
     next.textContent = busy ? '正在提交…' : !last ? '下一条 →' : next.disabled ? '已完成' : '完成审核 ✓';
   }
@@ -99,7 +101,9 @@ async function openReview() {
     note.value = draft ?? submitted?.note ?? '';
     status.classList.toggle('error', offline);
     const hint = offline ? '后台暂未连接，点击下一条时重试。' :
-      submitted && submitted.note === note.value ? '已提交到后台。' : '点击下一条提交本条，最后一条点完成审核。无问题可留空。';
+      submitted && submitted.note === note.value
+        ? (submitted.note.trim() ? '已提交问题。' : '已提交：一切正常。')
+        : '有问题可填写后点下一条提交，也可点“一切正常”直接提交。';
     status.textContent = (assignment ? session.name + ' · ' : '') + hint;
     controls();
   }
@@ -118,13 +122,13 @@ async function openReview() {
   element('previous').addEventListener('click', () => {
     if (!busy && index > 0) { index--; show(); }
   });
-  element('next').addEventListener('click', async () => {
+  async function submit(noteToSave) {
     if (busy) return;
     const row = rows[index];
     busy = true;
     controls();
     try {
-      const result = await reviewAPI('submit', token, {key: row.key, note: note.value, rev: answers[row.key]?.rev || 0});
+      const result = await reviewAPI('submit', token, {key: row.key, note: noteToSave, rev: answers[row.key]?.rev || 0});
       answers[row.key] = result;
       offline = false;
       write(noteKey(row), null);
@@ -134,6 +138,14 @@ async function openReview() {
       status.classList.add('error');
       status.textContent = error.message;
     } finally { busy = false; controls(); }
+  }
+  element('next').addEventListener('click', () => submit(note.value));
+  normal.addEventListener('click', () => {
+    if (busy) return;
+    const previousNote = answers[rows[index].key]?.note;
+    if ((note.value.trim() || previousNote?.trim()) &&
+        !window.confirm('此条已有问题记录。确定清除问题并提交为“一切正常”吗？')) return;
+    submit('');
   });
   show();
   element('loading').hidden = true;

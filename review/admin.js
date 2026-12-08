@@ -33,14 +33,14 @@ function issueDetails(issues) {
 function roundPanel(p) {
   const panel=node('section'), wrap=node('div'), table=node('table');
   const done=p.workers.reduce((n,w)=>n+w.done,0), total=p.workers.reduce((n,w)=>n+w.total,0);
-  panel.append(node('h2',p.title),node('p','第 '+p.start+'–'+(p.start+total-1)+' 条 · 已审核 '+done+' / '+total+' · 有问题 '+p.issues.length+' 条'));
+  panel.append(node('h2',p.title),node('p','第 '+p.start+'–'+(p.start+total-1)+' 条 · 已审核 '+done+' / '+total+' · 一切正常 '+(done-p.issues.length)+' 条 · 有问题 '+p.issues.length+' 条'));
   wrap.className='table-wrap';panel.append(wrap);wrap.append(table);
   const head=table.createTHead().insertRow();
-  for(const s of ['审核人','已分配','已完成','待审核','有问题','个人链接'])head.append(node('th',s));
+  for(const s of ['审核人','已分配','已完成','待审核','一切正常','有问题','个人链接'])head.append(node('th',s));
   const body=table.createTBody();
   for (const w of p.workers) {
     const tr=body.insertRow();
-    for (const v of [w.name,w.total,w.done,w.total-w.done,w.issues])tr.insertCell().textContent=v;
+    for (const v of [w.name,w.total,w.done,w.total-w.done,w.done-w.issues,w.issues])tr.insertCell().textContent=v;
     const url=new URL('./',location.href);url.hash='assignment='+w.token;
     const copy=node('button','复制链接');copy.type='button';
     copy.onclick=async()=>{try{await navigator.clipboard.writeText(url.href);copy.textContent='已复制'}catch{window.prompt('复制个人任务链接',url.href)}};
@@ -56,7 +56,7 @@ async function refresh() {
     const data=await reviewAPI('report',key);
     const panels=data.rounds.map(roundPanel);
     const solo=node('section');
-    solo.append(node('h2','独立审核'),node('p','已提交 '+data.solo.done+' 条审核记录 · 有问题 '+data.solo.issues.length+' 条'));
+    solo.append(node('h2','独立审核'),node('p','已提交 '+data.solo.done+' 条审核记录 · 一切正常 '+(data.solo.done-data.solo.issues.length)+' 条 · 有问题 '+data.solo.issues.length+' 条'));
     if(data.solo.issues.length)solo.append(issueDetails(data.solo.issues));
     byId('reports').replaceChildren(...panels,solo);
     byId('updated').textContent='更新于 '+new Date().toLocaleTimeString('zh-CN')+'，每 30 秒刷新。';
