@@ -39,7 +39,7 @@ async function openReview() {
   }
   let session;
   let offline = false;
-  try { session = await reviewAPI('open', token); }
+  try { session = await reviewAPI('open', token, {current_media: true}); }
   catch (error) {
     if (assignment) throw error;
     offline = true;
@@ -71,7 +71,8 @@ async function openReview() {
   function controls() {
     const previous = element('previous'), send = element('submit-review');
     const last = index === rows.length - 1;
-    const submitted = answers[rows[index].key];
+    const answer = answers[rows[index].key];
+    const submitted = answer?.media_sha256 === rows[index].sha256 && answer;
     previous.disabled = busy || index === 0;
     note.disabled = busy;
     normal.disabled = busy || (last && submitted?.note === '' && !note.value);
@@ -100,6 +101,7 @@ async function openReview() {
     note.value = draft ?? submitted?.note ?? '';
     status.classList.toggle('error', offline);
     const hint = offline ? '后台暂未连接，请重新提交。' :
+      submitted && submitted.media_sha256 !== row.sha256 ? '已有意见对应此前的预览，可核对当前画面后重新提交。' :
       submitted && submitted.note === note.value
         ? (submitted.note.trim() ? '已提交问题。' : '已提交：这条资产没问题。')
         : '填写问题后点“提交这条意见”，或点“这条资产没问题”。';
@@ -130,7 +132,7 @@ async function openReview() {
     status.textContent = '正在提交…';
     controls();
     try {
-      const result = await reviewAPI('submit', token, {key: row.key, note: noteToSave, rev: answers[row.key]?.rev || 0});
+      const result = await reviewAPI('submit', token, {key: row.key, media_sha256: row.sha256, note: noteToSave, rev: answers[row.key]?.rev || 0});
       answers[row.key] = result;
       offline = false;
       write(noteKey(row), null);
