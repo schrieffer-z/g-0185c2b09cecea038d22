@@ -9,7 +9,8 @@
   <link rel="stylesheet" href="gallery.css">
   <script defer src="catalog.js?v=selected-render-v1"></script>
   <script defer src="vfx-grace.js?v=20261208"></script>
-  <script defer src="gallery.js?v=vfx-catalog-1"></script>
+  <script defer src="unclean-tags.js?v=20261208"></script>
+  <script defer src="gallery.js?v=unclean-tags-1"></script>
 </head>
 <body>
   <header class="masthead">
@@ -33,6 +34,15 @@
       </nav>
       <p id="count" class="count" aria-live="polite"></p>
     </div>
+    <div id="unclean-filters" class="tag-filters" hidden>
+      <label>类别 <select id="animal-category"><option value="">全部类别</option></select></label>
+      <label>毛发 <select id="hair-level">
+        <option value="">全部毛发状态</option>
+        <option value="high">高质量毛发（10 套及以上）</option>
+        <option value="any">有毛发（1 套及以上）</option>
+        <option value="none">无毛发系统（0 套）</option>
+      </select></label>
+    </div>
     <div id="grid" class="grid"></div>
     <p id="empty" class="empty" hidden>没有匹配的资产</p>
     <nav id="pagination" class="pagination" aria-label="图库分页" hidden>
@@ -52,6 +62,7 @@
           <button class="copy" type="button">复制 NAS</button>
         </div>
         <p class="variant" hidden></p>
+        <p class="asset-tags" hidden></p>
         <p class="origin variant" hidden></p>
         <code class="nas-path"></code>
         <code class="nas-path archive-member" hidden></code>
@@ -71,6 +82,7 @@
       <select id="preview-source" aria-label="选择 NAS 位置" hidden></select>
       <code id="preview-path" class="nas-path"></code>
       <code id="preview-member" class="nas-path archive-member" hidden></code>
+      <p id="preview-tags" class="asset-tags" hidden></p>
       <p id="preview-origin" class="variant" hidden></p>
       <p id="preview-note" class="variant" hidden></p>
       <div id="preview-offers" hidden></div>

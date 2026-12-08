@@ -2,6 +2,33 @@
 
 const byId = id => document.getElementById(id);
 const { clean, unclean, to_be_reviewed: pending = [], cotw } = window.ULTRA_ASSETS;
+const sourceKey = source => JSON.stringify([source.path, source.member || "", source.number || null]);
+const labels = new Map((window.UNCLEAN_TAGS || []).map(row => [JSON.stringify(row.slice(0, 3)), row[3]]));
+const numberedLabels = new Map((window.UNCLEAN_TAGS || []).filter(row => row[2]).map(row => [row[2], row[3]]));
+for (const asset of unclean) {
+  for (const source of asset.sources) {
+    const linked = numberedLabels.get(source.sameProjectAs);
+    source.tags = labels.get(sourceKey(source)) || (linked?.sha256 && linked.sha256 === source.sourceSha256 ? linked : undefined);
+  }
+}
+function hairName(count) {
+  return count >= 10 ? "高质量毛发" : count > 0 ? "有毛发" : "无毛发系统";
+}
+function tagText(source) {
+  const t = source.tags;
+  return t ? t.category + " · " + (Number.isInteger(t.count) ? hairName(t.count) + "（" + t.count + " 套）" : "毛发统计中") : "";
+}
+const categoryFilter = byId("animal-category");
+const hairFilter = byId("hair-level");
+for (const category of [...new Set([...labels.values()].map(t => t.category))].sort((a,b) => a.localeCompare(b, "zh-CN"))) {
+  categoryFilter.add(new Option(category, category));
+}
+function matchesUncleanFilter(source) {
+  const t = source.tags;
+  if (!t) return !categoryFilter.value && !hairFilter.value;
+  return (!categoryFilter.value || categoryFilter.value === t.category) &&
+    (!hairFilter.value || Number.isInteger(t.count) && (hairFilter.value === "any" ? t.count > 0 : hairFilter.value === "high" ? t.count >= 10 : t.count === 0));
+}
 const benchmark = [...clean, ...unclean, ...pending];
 const byPath = new Map(benchmark.flatMap(asset => asset.sources.map(source => [source.path, {asset, source}])));
 const vfxGrace = window.VFX_GRACE_ASSETS || [];
@@ -26,7 +53,7 @@ const number = new Intl.NumberFormat("zh-CN");
 const normalize = text => text.normalize("NFKC").toLowerCase().replace(/[_-]/g, " ");
 const searchText = new Map([...groups.benchmark, ...vfxGrace, ...cotw].map(asset => [
   asset,
-  normalize([asset.name, asset.variant, catalogAliases.get(asset), ...(asset.offers || []).flat(), ...asset.sources.flatMap(source => [source.name, source.path, source.member, source.origin, source.number, source.projectSubject])].join(" ")),
+  normalize([asset.name, asset.variant, catalogAliases.get(asset), ...(asset.offers || []).flat(), ...asset.sources.flatMap(source => [source.name, source.path, source.member, source.origin, source.number, source.projectSubject, tagText(source), source.tags?.latin, source.tags?.count > 0 ? "有毛发" : ""])].join(" ")),
 ]));
 
 const search = byId("search");
@@ -146,6 +173,10 @@ function showPreviewSource() {
     previewVideo.src = source.video;
     previewVideo.play().catch(() => {});
   }
+  const previewTags = byId("preview-tags");
+  previewTags.textContent = tagText(source);
+  if (Number.isInteger(source.tags?.count)) previewTags.textContent += " · 粒子毛发系统 " + source.tags.particle + " 套，原生毛发曲线 " + source.tags.curves + " 组";
+  previewTags.hidden = !source.tags;
   previewPath.textContent = source.path;
   byId("copy-preview").hidden = !source.path;
   document.querySelector(".preview-location span").textContent = source.path ? "NAS 位置" : "NAS 待定位";
@@ -256,6 +287,9 @@ function makeCard(asset, index) {
     variant.textContent = subtitle;
     variant.hidden = false;
   }
+  const tags = card.querySelector(".asset-tags");
+  tags.textContent = tagText(source);
+  tags.hidden = !source.tags;
   card.querySelector(".nas-path").textContent = source.path;
   const origin = card.querySelector(".origin");
   origin.textContent = [source.origin, asset.referenceLabel].filter(Boolean).join(" · ");
@@ -280,7 +314,9 @@ function makeCard(asset, index) {
 
 function render() {
   const words = normalize(search.value).trim().split(/\s+/).filter(Boolean);
-  const assets = groups[group].filter(asset => words.every(word =>
+  const filteringTags = group === "unclean" && (categoryFilter.value || hairFilter.value);
+  byId("unclean-filters").hidden = group !== "unclean";
+  const assets = groups[group].filter(asset => (!filteringTags || asset.sources.some(matchesUncleanFilter)) && words.every(word =>
     /^#\d+$/.test(word)
       ? asset.sources.some(source => source.number === Number(word.slice(1)))
       : searchText.get(asset).includes(word)
@@ -328,6 +364,7 @@ search.addEventListener("input", () => {
   page = 0;
   render();
 });
+for (const select of [categoryFilter, hairFilter]) select.addEventListener("change", () => { page = 0; render(); });
 previous.addEventListener("click", () => changePage(-1));
 next.addEventListener("click", () => changePage(1));
 previewSelector.addEventListener("change", showPreviewSource);
