@@ -63,6 +63,7 @@ const benchmark = [...clean, ...unclean, ...pending];
 const byPath = new Map(benchmark.flatMap(asset => asset.sources.map(source => [source.path, {asset, source}])));
 const vfxGrace = window.VFX_GRACE_ASSETS || [];
 const vfxFiles = window.VFX_BLEND_FILES || [];
+const archiveProducts = window.ARCHIVE_PRODUCTS || [];
 const catalogAliases = new Map();
 const additions = [];
 for (const asset of vfxGrace) {
@@ -76,13 +77,14 @@ for (const asset of vfxGrace) {
 }
 const groups = {
   "vfx-grace": vfxGrace,
+  "archive-products": archiveProducts,
   benchmark: [...benchmark, ...additions],
   clean, unclean, to_be_reviewed: pending
 };
 const pageSize = 32;
 const number = new Intl.NumberFormat("zh-CN");
 const normalize = text => text.normalize("NFKC").toLowerCase().replace(/[_-]/g, " ");
-const searchText = new Map([...groups.benchmark, ...vfxGrace, ...vfxFiles].map(asset => [
+const searchText = new Map([...groups.benchmark, ...vfxGrace, ...vfxFiles, ...archiveProducts].map(asset => [
   asset,
   normalize([asset.name, asset.variant, ...(asset.names || []), asset.digest, catalogAliases.get(asset), ...(asset.offers || []).flat(), ...asset.sources.flatMap(source => [source.name, source.path, source.member, source.origin, source.number, source.projectSubject, tagText(source), source.tags?.latin, source.tags?.count > 0 ? "有毛发" : ""])].join(" ")),
 ]));
@@ -316,7 +318,7 @@ function makeCard(asset, index) {
   picture.addEventListener("click", () => openPreview(asset));
   card.querySelector(".asset-name").textContent = asset.name;
   const variant = card.querySelector(".variant");
-  const subtitle = [asset.fileKind && (asset.fileKind === "post" ? "后处理" : "原始工程"), asset.archiveOnly && "压缩包内", asset.variant, source.projectSubject && "包内工程 · " + source.projectSubject].filter(Boolean).join(" · ");
+  const subtitle = [asset.archiveMatch || (asset.fileKind && (asset.fileKind === "post" ? "后处理" : "原始工程")), asset.archiveOnly && "压缩包内", asset.variant, source.projectSubject && "包内工程 · " + source.projectSubject].filter(Boolean).join(" · ");
   if (subtitle) {
     variant.textContent = subtitle;
     variant.hidden = false;
