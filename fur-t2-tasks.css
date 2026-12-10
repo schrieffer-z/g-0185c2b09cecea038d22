@@ -17,3 +17,5 @@
 .fur-task-dialog video{display:block;max-height:52vh;width:100%;background:#111}.fur-linked{margin-top:8px;font-size:12px}
 
 .fur-held{color:#8a4818;font-weight:600}
+#directory button:has(>.fur-family-count){display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:2px}
+#directory .fur-family-count{grid-column:1/-1;font-size:11px;font-weight:450;line-height:1.45;color:#46624b}
