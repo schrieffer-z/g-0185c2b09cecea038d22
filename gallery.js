@@ -225,6 +225,11 @@ function showPreviewSource() {
   const note = byId("preview-note");
   note.textContent = [source.note, (!source.image && !source.video) ? previewAsset.referenceLabel : ""].filter(Boolean).join(" · ");
   note.hidden = !note.textContent;
+  const frontLink = byId("preview-front-image");
+  frontLink.hidden = !source.frontImage;
+  frontLink.textContent = source.renderInfo?.mode === "still" ? "查看附件静帧 ↗" : "查看正面图 ↗";
+  if (source.frontImage) frontLink.href = source.frontImage;
+  else frontLink.removeAttribute("href");
   const renderInfo = byId("preview-render-info");
   const info = source.renderInfo;
   const original = !info && source.number && (source.image || source.video);
