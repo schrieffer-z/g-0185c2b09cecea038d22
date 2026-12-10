@@ -15,3 +15,5 @@
 .fur-task-dialog::backdrop{background:#17271db3}.fur-task-dialog>button{float:right}.fur-task-dialog h3{padding-right:55px}
 .fur-task-dialog p,.fur-task-dialog h3,.fur-task-dialog code{overflow-wrap:anywhere;margin:10px 0}.fur-task-dialog code{display:block;font-size:12px;user-select:all}
 .fur-task-dialog video{display:block;max-height:52vh;width:100%;background:#111}.fur-linked{margin-top:8px;font-size:12px}
+
+.fur-held{color:#8a4818;font-weight:600}
