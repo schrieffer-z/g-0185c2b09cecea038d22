@@ -79,7 +79,7 @@ const groups = {
   "vfx-grace": vfxGrace,
   "archive-products": archiveProducts,
   benchmark: [...benchmark, ...additions],
-  clean, unclean, to_be_reviewed: pending
+  clean, unclean, to_be_reviewed: pending.filter(asset => !window.FUR_T2_SECTIONS?.has(asset))
 };
 const pageSize = 32;
 const number = new Intl.NumberFormat("zh-CN");
@@ -379,6 +379,16 @@ function render() {
   grid.replaceChildren(...assets.slice(page * pageSize, (page + 1) * pageSize).map(makeCard));
   byId("count").textContent = `${number.format(assets.length)} ${fileView ? "个 Blend 工程" : "个资产"}`;
   byId("empty").hidden = assets.length > 0;
+  const sections = window.FUR_T2_SECTIONS;
+  if (sections) {
+    const synthetic = group === "to_be_reviewed";
+    sections.other.hidden = !synthetic || !assets.length;
+    if (synthetic) {
+      const records = sections.count(search.value);
+      byId("count").textContent = number.format(records) + " 条 T2 记录 · " + number.format(assets.length) + " 个其他资产";
+      byId("empty").hidden = true;
+    }
+  }
   byId("pagination").hidden = pages < 2;
   targetPage.max = String(pages);
   targetPage.value = String(page + 1);
