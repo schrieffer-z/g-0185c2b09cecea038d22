@@ -1,0 +1,357 @@
+{
+  "schema_version": "fur-completed-product-v1",
+  "kind": "source-composition",
+  "description": "保留原始合成任务配方；本仓库使用固定指纹复制已有成品",
+  "original_specification": {
+    "id": "fur-t2-cervidae-071",
+    "family": "Cervidae",
+    "species": "whitetail_female",
+    "action": "deer_turn_rgt_90_01",
+    "action_curve_sha256": "ecb7b29a2f3c98e5cdc651f5b9f7a0f9b234cf129069f0bdfe3161548378faf6",
+    "family_action_sha256": "cotw/deer_turn_rgt_90_01",
+    "body_id": "1c8523868f68d0262ce75f4ca5512fd833ba389ddbe13d5a4b84122bd56f5dcc",
+    "body_object": "whitetail_deer_female_piebald__whitetail_deer_female",
+    "body_path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/runs/fur-t2-five-families-20261209/inputs/cervidae/whitetail_female/whitetail_deer_female_piebald.blend",
+    "source_body_path": "/mnt/nas_beijing/users/minghao/cotw/animals/whitetail/whitetail_female/whitetail_female.blend",
+    "source_body_sha256": "f05b7c7ba9188ab6f535fc9b071409ed82470b705ddb369b748ea0a988d89dc8",
+    "rig_object": "whitetail_female_armature",
+    "variant_collection": "whitetail_deer_female_piebald",
+    "coat": "whitetail_deer_female_piebald",
+    "reference_path": "/mnt/nas_beijing/users/minghao/cotw/animals/whitetail/whitetail_female/models/models/hp_characters/animals/whitetail_deer/fur_variations/whitetail_deer_uncommon_piebald_dif.ddsc.png",
+    "reference_datablock": "whitetail_deer_uncommon_piebald_dif.ddsc.png",
+    "body_vertex_count": 7757,
+    "inventory_mesh_count": 6909,
+    "body_sha256": "acf883093bbd5d9df861cae04428b05df050d9ec769e82421928f24e0ef8a9eb",
+    "reference_sha256": "be1d1321b4b31779598d17b88502c1016754a1f58f74852c93fe1301acfe28f5",
+    "reference_kind": "original selected variant UV diffuse texture",
+    "action_probe": {
+      "range": [
+        0.0,
+        49.599998474121094
+      ],
+      "peak_sampled_vertex_displacement": 1.789259067409047,
+      "pose_samples": 5
+    },
+    "donors": [
+      {
+        "id": "moose",
+        "path": "/mnt/nas_beijing/users/zhanghejia/blender_assets/atlas/.staging/67545/67545/电影级VFX动画高精度雄性公麋鹿/电影级VFX动画高精度雄性公麋鹿/Moose_Male_Blender/Moose_Male_Walk_2.83.5.blend",
+        "sha256": "1f598e3f76390dc449abb449b00320b6af81e769300ef6dbae9975138eeaea1a",
+        "groom_id": "e23e201eb690f46cc8963dd2236c98b0d6f7a275c5bcebb30defe0bee6dd01c7"
+      },
+      {
+        "id": "elk",
+        "path": "/mnt/nas_beijing/users/zhanghejia/blender_assets/atlas/yunqiaonet/maleelk_blender/MaleElk_Blender/JF0L811A4_MaleElk_Walk_2.83.5.blend",
+        "sha256": "7c0ce8bc4077822d2354bf6b104183f81eff91d87c4c0af7a0b57903cd864cd8",
+        "groom_id": "e4e2ca16e288a7a289306a52fd4e94a77d0e110e43d30b9bb8007dafd594d5a8"
+      }
+    ],
+    "parts": [
+      {
+        "part": "head coat",
+        "primary": "elk/MaleElk_Hair_Head03.2",
+        "support": [
+          "elk/MaleElk_Hair_Head01.2"
+        ],
+        "coverage_targets": {
+          "elk/MaleElk_Hair_Head03.2": [
+            "forehead and poll"
+          ],
+          "elk/MaleElk_Hair_Head01.2": [
+            "forehead and poll",
+            "hair-bearing muzzle bridge",
+            "left cheek and jaw",
+            "right cheek and jaw"
+          ]
+        },
+        "transfer_targets": {
+          "elk/MaleElk_Hair_Head03.2": [
+            "forehead and poll"
+          ],
+          "elk/MaleElk_Hair_Head01.2": [
+            "hair-bearing muzzle bridge",
+            "left cheek and jaw",
+            "right cheek and jaw"
+          ]
+        }
+      },
+      {
+        "part": "ear coat",
+        "primary": "moose/Moose_Male_Ear_A_Hair",
+        "support": [],
+        "coverage_targets": {
+          "moose/Moose_Male_Ear_A_Hair": [
+            "left ear base",
+            "left pinna blade",
+            "right ear base",
+            "right pinna blade"
+          ]
+        },
+        "transfer_targets": {
+          "moose/Moose_Male_Ear_A_Hair": [
+            "left ear base",
+            "left pinna blade",
+            "right ear base",
+            "right pinna blade"
+          ]
+        }
+      },
+      {
+        "part": "periocular short coat",
+        "primary": "elk/MaleElk_Hair_Eye",
+        "support": [],
+        "coverage_targets": {
+          "elk/MaleElk_Hair_Eye": [
+            "left outer orbital skin",
+            "right outer orbital skin"
+          ]
+        },
+        "transfer_targets": {
+          "elk/MaleElk_Hair_Eye": [
+            "left outer orbital skin",
+            "right outer orbital skin"
+          ]
+        }
+      },
+      {
+        "part": "lashes",
+        "primary": "elk/MaleElk_Hair_Eyelash",
+        "support": [],
+        "coverage_targets": {
+          "elk/MaleElk_Hair_Eyelash": [
+            "left upper lid margin",
+            "right upper lid margin"
+          ]
+        },
+        "transfer_targets": {
+          "elk/MaleElk_Hair_Eyelash": [
+            "left upper lid margin",
+            "right upper lid margin"
+          ]
+        }
+      },
+      {
+        "part": "neck coat",
+        "primary": "moose/Moose_Male_Body_A_Hair",
+        "support": [],
+        "coverage_targets": {
+          "moose/Moose_Male_Body_A_Hair": [
+            "left lateral neck",
+            "neck to withers",
+            "right lateral neck"
+          ]
+        },
+        "transfer_targets": {
+          "moose/Moose_Male_Body_A_Hair": [
+            "left lateral neck",
+            "neck to withers",
+            "right lateral neck"
+          ]
+        }
+      },
+      {
+        "part": "throat coat",
+        "primary": "elk/MaleElk_Hair_Neck02.1",
+        "support": [],
+        "coverage_targets": {
+          "elk/MaleElk_Hair_Neck02.1": [
+            "ventral throat skin"
+          ]
+        },
+        "transfer_targets": {
+          "elk/MaleElk_Hair_Neck02.1": [
+            "ventral throat skin"
+          ]
+        }
+      },
+      {
+        "part": "trunk coat",
+        "primary": "elk/MaleElk_Hair_Body01.1",
+        "support": [],
+        "coverage_targets": {
+          "elk/MaleElk_Hair_Body01.1": [
+            "back",
+            "brisket",
+            "left shoulder and flank",
+            "right shoulder and flank"
+          ]
+        },
+        "transfer_targets": {
+          "elk/MaleElk_Hair_Body01.1": [
+            "back",
+            "brisket",
+            "left shoulder and flank",
+            "right shoulder and flank"
+          ]
+        }
+      },
+      {
+        "part": "belly coat",
+        "primary": "moose/Moose_Male_Abdomen_Hair",
+        "support": [
+          "moose/Moose_Male_Body_A_Hair"
+        ],
+        "coverage_targets": {
+          "moose/Moose_Male_Abdomen_Hair": [
+            "caudal abdominal skin"
+          ],
+          "moose/Moose_Male_Body_A_Hair": [
+            "caudal abdominal skin",
+            "ventral abdominal skin"
+          ]
+        },
+        "transfer_targets": {
+          "moose/Moose_Male_Abdomen_Hair": [
+            "caudal abdominal skin"
+          ],
+          "moose/Moose_Male_Body_A_Hair": [
+            "ventral abdominal skin"
+          ]
+        }
+      },
+      {
+        "part": "rump coat",
+        "primary": "elk/MaleElk_Hair_Body02.3",
+        "support": [
+          "elk/MaleElk_Hair_Body01.1"
+        ],
+        "coverage_targets": {
+          "elk/MaleElk_Hair_Body02.3": [
+            "left hip and buttock",
+            "right hip and buttock"
+          ],
+          "elk/MaleElk_Hair_Body01.1": [
+            "dorsal croup",
+            "left hip and buttock",
+            "right hip and buttock"
+          ]
+        },
+        "transfer_targets": {
+          "elk/MaleElk_Hair_Body02.3": [
+            "left hip and buttock",
+            "right hip and buttock"
+          ],
+          "elk/MaleElk_Hair_Body01.1": [
+            "dorsal croup"
+          ]
+        }
+      },
+      {
+        "part": "forelimb coat",
+        "primary": "moose/Moose_Male_Leg_Hair",
+        "support": [],
+        "coverage_targets": {
+          "moose/Moose_Male_Leg_Hair": [
+            "left fore lower limb skin",
+            "left fore pastern skin at coronary band",
+            "left fore upper limb skin",
+            "right fore lower limb skin",
+            "right fore pastern skin at coronary band",
+            "right fore upper limb skin"
+          ]
+        },
+        "transfer_targets": {
+          "moose/Moose_Male_Leg_Hair": [
+            "left fore lower limb skin",
+            "left fore pastern skin at coronary band",
+            "left fore upper limb skin",
+            "right fore lower limb skin",
+            "right fore pastern skin at coronary band",
+            "right fore upper limb skin"
+          ]
+        }
+      },
+      {
+        "part": "hindlimb coat",
+        "primary": "elk/MaleElk_Hair_Leg02",
+        "support": [
+          "moose/Moose_Male_Body_A_Hair"
+        ],
+        "coverage_targets": {
+          "elk/MaleElk_Hair_Leg02": [
+            "left hind lower limb skin",
+            "left hind pastern skin at coronary band",
+            "right hind lower limb skin",
+            "right hind pastern skin at coronary band"
+          ],
+          "moose/Moose_Male_Body_A_Hair": [
+            "left hind upper limb skin",
+            "right hind upper limb skin"
+          ]
+        },
+        "transfer_targets": {
+          "elk/MaleElk_Hair_Leg02": [
+            "left hind lower limb skin",
+            "left hind pastern skin at coronary band",
+            "right hind lower limb skin",
+            "right hind pastern skin at coronary band"
+          ],
+          "moose/Moose_Male_Body_A_Hair": [
+            "left hind upper limb skin",
+            "right hind upper limb skin"
+          ]
+        }
+      },
+      {
+        "part": "tail coat",
+        "primary": "elk/MaleElk_Hair_Body02.1",
+        "support": [
+          "elk/MaleElk_Hair_Tail"
+        ],
+        "coverage_targets": {
+          "elk/MaleElk_Hair_Body02.1": [
+            "tail base at croup"
+          ],
+          "elk/MaleElk_Hair_Tail": [
+            "distal tail",
+            "tail shaft"
+          ]
+        },
+        "transfer_targets": {
+          "elk/MaleElk_Hair_Body02.1": [
+            "tail base at croup"
+          ],
+          "elk/MaleElk_Hair_Tail": [
+            "distal tail",
+            "tail shaft"
+          ]
+        }
+      }
+    ],
+    "system_ids": [
+      "elk/MaleElk_Hair_Body01.1",
+      "elk/MaleElk_Hair_Body02.1",
+      "elk/MaleElk_Hair_Body02.3",
+      "elk/MaleElk_Hair_Eye",
+      "elk/MaleElk_Hair_Eyelash",
+      "elk/MaleElk_Hair_Head01.2",
+      "elk/MaleElk_Hair_Head03.2",
+      "elk/MaleElk_Hair_Leg02",
+      "elk/MaleElk_Hair_Neck02.1",
+      "elk/MaleElk_Hair_Tail",
+      "moose/Moose_Male_Abdomen_Hair",
+      "moose/Moose_Male_Body_A_Hair",
+      "moose/Moose_Male_Ear_A_Hair",
+      "moose/Moose_Male_Leg_Hair"
+    ],
+    "prompt": "Build a short-tailed cervid groom on the supplied white-tailed doe in the whitetail_deer_female_piebald coat variant. Lock the skinned body whitetail_deer_female_piebald__whitetail_deer_female, its UV and materials, the rig whitetail_female_armature, and its single assigned action deer_turn_rgt_90_01. Follow each part's primary and support assignments. Map the native root masks and guide flow to the corresponding skin patches. Limit support to the missing subregions listed under transfer_targets. Combine repeated selections of the same native system in a single transfer and blend its boundaries over the connected skin. Match the root pigment to the supplied diffuse texture. Leave the wet nose, eye surface, mouth interior, ear openings, hoof walls, soles and any exposed antlers clear. Verify both ears, all four pasterns, the underside and the base and tip of the tail. Check the most extended poses of the supplied action for slipping or visible bare seams. Supply the groomed Blender project, a full-body preview and local inspection frames."
+  },
+  "source_recipe": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/fur-t2-five-families-20261209/cervidae/records.json",
+  "source_recipe_sha256": "5cdcd73af1484fbd9fb9dbe3488c8ad7f7ae8f7d39aaf4772fd8a2b679271da4",
+  "source_asset_metadata": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/fur-t2-five-families-20261209/cervidae/zsy-fur-t2-five-20261209-cervidae-071/asset.json",
+  "source_asset_metadata_sha256": "c91fe51d85a3d6382aab03ddbee5930a19203f34a893d14f362905eb6488ec6f",
+  "source_verifier_reward": 1.0,
+  "runner": "recipes/copy_historical.sh",
+  "git_commit": "27ee140e0663683538d9b3443ed28e177a38a414",
+  "import_plan": "recipes/reviewed-products.json",
+  "source": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/fur-t2-five-families-20261209/cervidae/zsy-fur-t2-five-20261209-cervidae-071/result.blend",
+  "output_sha256": "9d58541a015c61fde549cf10ca2fa3c0985f999b535ab7d4703d74a403ffbcd7",
+  "preview_proof": {
+    "kind": "motion",
+    "video": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/fur-t2-five-families-20261209/cervidae/zsy-fur-t2-five-20261209-cervidae-071/code-render/motion.mp4",
+    "video_sha256": "60d39d4086a9277d4f2e462a3abd528c23ffb3737732d8dd48972d5073749cce",
+    "proof": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/fur-t2-five-families-20261209/cervidae/zsy-fur-t2-five-20261209-cervidae-071/code-render/measurements.json",
+    "proof_sha256": "f3243e4e6285f0acd81ca8a92efb1813b29da59f189bb2c982b54ca54c877f47",
+    "proof_type": "measurements"
+  }
+}

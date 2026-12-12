@@ -1,0 +1,403 @@
+{
+  "schema_version": "fur-completed-product-v1",
+  "kind": "source-composition",
+  "description": "保留原始合成任务配方；本仓库使用固定指纹复制已有成品",
+  "original_specification": {
+    "id": "canidae-t2-070",
+    "family": "canidae",
+    "body_id": "wildmesh-fox-0234",
+    "body_path": "/mnt/nas_beijing/users/zhanghejia/blender_assets/fur/animals/fur_0234/source/fur_0234_clean.blend",
+    "body_object": "Object_0104",
+    "rig": "Object_0103",
+    "body_sha256": "c8661762b38783d5490387f89a300216753aacdc02264861437a34c0ac0a5561",
+    "body_geometry_fingerprint": "3c019dad232511f24a05c4608ca8562c0cbec9f9f18d5fa556db476d8fdfc41f",
+    "coat": "Rust-colored fox coat with a pale throat and dark lower legs",
+    "reference_path": "/mnt/nas_beijing/users/zhanghejia/blender_assets/fur/animals/fur_0234/renders/preview.png",
+    "reference_sha256": "ea471601327d9d03b1522746f43d0f9daebf066b86a3384c536079d6794208b8",
+    "body_rig": "Object_0103",
+    "action": "Action_0161",
+    "action_sha256": "3134a71dd6255a1109c10f2bd6bebd40dc009fb36078ed880606bcc0fbe0a7fb",
+    "frame_range": [
+      1.0,
+      65.0
+    ],
+    "donors": [
+      {
+        "id": "eurasian-wolf",
+        "path": "/mnt/nas_beijing/users/zhanghejia/blender_assets/atlas/animals/atlas_0027/source/JF0O0P00_Wolf_Blender/JF0O0P00_Wolf_Walk_4.3.2.blend",
+        "sha256": "2e78e79f25a03666d80d7554907162be9ccdf17b6abd633b4127d3fe29cb3eb0",
+        "emitter": "Wolf_Body",
+        "layout_id": "f8fc9bc3c374e78cbe5f9facf980dc810f6ebad830ff114719b0693c7730a1ff"
+      },
+      {
+        "id": "gray-wolf",
+        "path": "/mnt/nas_beijing/users/zhanghejia/blender_assets/atlas/.staging/67320/67320/电影级VFX动画高精度狼/电影级VFX动画高精度狼/Wolf_Blender/JF0N2N0G_Wolf_Blender/JF0N2N0G_Wolf_Walk_3.4.0.blend",
+        "sha256": "b5e068971a4920f311e32edb7e1e156d4770057ceb067ee60ed80ae78292e5a2",
+        "emitter": "Wolf_Body",
+        "layout_id": "a41ce3ce281b24d8cf33bcaf0f0f91181e19dfbaae6189ceb3e4c6af5f902d11"
+      },
+      {
+        "id": "shepherd",
+        "path": "/mnt/nas_beijing/users/zhanghejia/blender_assets/atlas/animals/atlas_0052/source/German Shepherd Animation/GermanShepherd_Yelp_2.83.5.blend",
+        "sha256": "d2236f1331247696cdb09bdfbe1955ceb1dc68858ba6f3a934ca6a58a79732b0",
+        "emitter": "GermanShepherd_Body",
+        "layout_id": "745e3fc338a6e485dcd2ce905e4a8abc22974185187a471a36152cdd80f65941"
+      }
+    ],
+    "recipe": {
+      "seed": 20261209051,
+      "profile": "long-tailed-canid",
+      "parts": [
+        {
+          "part": "abdomen",
+          "primary": "shepherd/GermanShepherd_Hair_Body",
+          "support": [
+            "eurasian-wolf/Wolf_Hair_Body_E"
+          ],
+          "coverage_targets": {
+            "shepherd/GermanShepherd_Hair_Body": [
+              "cranial"
+            ],
+            "eurasian-wolf/Wolf_Hair_Body_E": [
+              "caudal",
+              "cranial"
+            ]
+          }
+        },
+        {
+          "part": "chest",
+          "primary": "eurasian-wolf/Wolf_Hair_Body_A",
+          "support": [],
+          "coverage_targets": {
+            "eurasian-wolf/Wolf_Hair_Body_A": [
+              "left",
+              "right"
+            ]
+          }
+        },
+        {
+          "part": "forelegs",
+          "primary": "gray-wolf/Wolf_Hair_Leg_A",
+          "support": [
+            "shepherd/GermanShepherd_Hair_Leg_A"
+          ],
+          "coverage_targets": {
+            "gray-wolf/Wolf_Hair_Leg_A": [
+              "left-distal",
+              "right-distal"
+            ],
+            "shepherd/GermanShepherd_Hair_Leg_A": [
+              "left-distal",
+              "left-proximal",
+              "right-distal",
+              "right-proximal"
+            ]
+          }
+        },
+        {
+          "part": "head",
+          "primary": "shepherd/GermanShepherd_Hair_Head_A",
+          "support": [
+            "eurasian-wolf/Wolf_Hair_Head_A"
+          ],
+          "coverage_targets": {
+            "shepherd/GermanShepherd_Hair_Head_A": [
+              "crown"
+            ],
+            "eurasian-wolf/Wolf_Hair_Head_A": [
+              "cheek",
+              "crown",
+              "muzzle"
+            ]
+          }
+        },
+        {
+          "part": "hindlegs",
+          "primary": "shepherd/GermanShepherd_Hair_Leg_A",
+          "support": [
+            "shepherd/GermanShepherd_Hair_Leg_C"
+          ],
+          "coverage_targets": {
+            "shepherd/GermanShepherd_Hair_Leg_A": [
+              "left-distal",
+              "right-distal"
+            ],
+            "shepherd/GermanShepherd_Hair_Leg_C": [
+              "left-proximal",
+              "right-proximal"
+            ]
+          }
+        },
+        {
+          "part": "neck",
+          "primary": "shepherd/GermanShepherd_Hair_Neck_D",
+          "support": [],
+          "coverage_targets": {
+            "shepherd/GermanShepherd_Hair_Neck_D": [
+              "ruff-dorsal",
+              "ruff-ventral"
+            ]
+          }
+        },
+        {
+          "part": "paws",
+          "primary": "shepherd/GermanShepherd_Hair_Foot",
+          "support": [],
+          "coverage_targets": {
+            "shepherd/GermanShepherd_Hair_Foot": [
+              "front-left",
+              "front-right",
+              "hind-left",
+              "hind-right"
+            ]
+          }
+        },
+        {
+          "part": "pinna",
+          "primary": "gray-wolf/Wolf_Hair_Ear_A",
+          "support": [],
+          "coverage_targets": {
+            "gray-wolf/Wolf_Hair_Ear_A": [
+              "left-base",
+              "left-upper",
+              "right-base",
+              "right-upper"
+            ]
+          }
+        },
+        {
+          "part": "tail",
+          "primary": "shepherd/GermanShepherd_Hair_Body",
+          "support": [
+            "shepherd/GermanShepherd_Hair_Tail"
+          ],
+          "coverage_targets": {
+            "shepherd/GermanShepherd_Hair_Body": [
+              "root"
+            ],
+            "shepherd/GermanShepherd_Hair_Tail": [
+              "shaft",
+              "tip"
+            ]
+          }
+        },
+        {
+          "part": "trunk",
+          "primary": "gray-wolf/Wolf_Hair_Body_B",
+          "support": [],
+          "coverage_targets": {
+            "gray-wolf/Wolf_Hair_Body_B": [
+              "left-flank",
+              "right-flank",
+              "rump",
+              "saddle",
+              "withers"
+            ]
+          }
+        }
+      ],
+      "required_parts": [
+        "abdomen",
+        "chest",
+        "forelegs",
+        "head",
+        "hindlegs",
+        "neck",
+        "paws",
+        "pinna",
+        "tail",
+        "trunk"
+      ],
+      "selected_system_ids": [
+        "eurasian-wolf/Wolf_Hair_Body_A",
+        "eurasian-wolf/Wolf_Hair_Body_E",
+        "eurasian-wolf/Wolf_Hair_Head_A",
+        "gray-wolf/Wolf_Hair_Body_B",
+        "gray-wolf/Wolf_Hair_Ear_A",
+        "gray-wolf/Wolf_Hair_Leg_A",
+        "shepherd/GermanShepherd_Hair_Body",
+        "shepherd/GermanShepherd_Hair_Foot",
+        "shepherd/GermanShepherd_Hair_Head_A",
+        "shepherd/GermanShepherd_Hair_Leg_A",
+        "shepherd/GermanShepherd_Hair_Leg_C",
+        "shepherd/GermanShepherd_Hair_Neck_D",
+        "shepherd/GermanShepherd_Hair_Tail"
+      ],
+      "system_registry": {
+        "eurasian-wolf/Wolf_Hair_Body_A": {
+          "id": "eurasian-wolf/Wolf_Hair_Body_A",
+          "donor": "eurasian-wolf",
+          "native_system": "Wolf_Hair_Body_A",
+          "native_settings": "Wolf_Hair_Body_A",
+          "emitter": "Wolf_Body",
+          "density_group": "Hair_Body_A",
+          "native_parent_roots": 28770,
+          "native_emitter_faces_with_guide_roots": 14881
+        },
+        "eurasian-wolf/Wolf_Hair_Body_E": {
+          "id": "eurasian-wolf/Wolf_Hair_Body_E",
+          "donor": "eurasian-wolf",
+          "native_system": "Wolf_Hair_Body_E",
+          "native_settings": "Wolf_Hair_Body_E",
+          "emitter": "Wolf_Body",
+          "density_group": "Hair_Body_B.1",
+          "native_parent_roots": 7062,
+          "native_emitter_faces_with_guide_roots": 4032
+        },
+        "eurasian-wolf/Wolf_Hair_Head_A": {
+          "id": "eurasian-wolf/Wolf_Hair_Head_A",
+          "donor": "eurasian-wolf",
+          "native_system": "Wolf_Hair_Head_A",
+          "native_settings": "Wolf_Hair_Head_A",
+          "emitter": "Wolf_Body",
+          "density_group": "Hair_Head_A",
+          "native_parent_roots": 29187,
+          "native_emitter_faces_with_guide_roots": 14173
+        },
+        "gray-wolf/Wolf_Hair_Body_B": {
+          "id": "gray-wolf/Wolf_Hair_Body_B",
+          "donor": "gray-wolf",
+          "native_system": "Wolf_Hair_Body_B",
+          "native_settings": "Wolf_Hair_Body_B",
+          "emitter": "Wolf_Body",
+          "density_group": "Hair_Body_B_Density",
+          "native_parent_roots": 2732,
+          "native_emitter_faces_with_guide_roots": 1094
+        },
+        "gray-wolf/Wolf_Hair_Ear_A": {
+          "id": "gray-wolf/Wolf_Hair_Ear_A",
+          "donor": "gray-wolf",
+          "native_system": "Wolf_Hair_Ear_A",
+          "native_settings": "Wolf_Hair_Ear_A",
+          "emitter": "Wolf_Body",
+          "density_group": "Hair_Ear_A_Density",
+          "native_parent_roots": 4093,
+          "native_emitter_faces_with_guide_roots": 1251
+        },
+        "gray-wolf/Wolf_Hair_Leg_A": {
+          "id": "gray-wolf/Wolf_Hair_Leg_A",
+          "donor": "gray-wolf",
+          "native_system": "Wolf_Hair_Leg_A",
+          "native_settings": "Wolf_Hair_Leg_A",
+          "emitter": "Wolf_Body",
+          "density_group": "Hair_Leg_A_Density",
+          "native_parent_roots": 4966,
+          "native_emitter_faces_with_guide_roots": 1751
+        },
+        "shepherd/GermanShepherd_Hair_Body": {
+          "id": "shepherd/GermanShepherd_Hair_Body",
+          "donor": "shepherd",
+          "native_system": "GermanShepherd_Hair_Body",
+          "native_settings": "GermanShepherd_Hair.004",
+          "emitter": "GermanShepherd_Body",
+          "density_group": "Hair_Body_Density",
+          "native_parent_roots": 14468,
+          "native_emitter_faces_with_guide_roots": 5436
+        },
+        "shepherd/GermanShepherd_Hair_Foot": {
+          "id": "shepherd/GermanShepherd_Hair_Foot",
+          "donor": "shepherd",
+          "native_system": "GermanShepherd_Hair_Foot ",
+          "native_settings": "GermanShepherd_Hair.008",
+          "emitter": "GermanShepherd_Body",
+          "density_group": "Hair_Foot_Density",
+          "native_parent_roots": 27735,
+          "native_emitter_faces_with_guide_roots": 8136
+        },
+        "shepherd/GermanShepherd_Hair_Head_A": {
+          "id": "shepherd/GermanShepherd_Hair_Head_A",
+          "donor": "shepherd",
+          "native_system": "GermanShepherd_Hair_Head_A",
+          "native_settings": "GermanShepherd_Hair.009",
+          "emitter": "GermanShepherd_Body",
+          "density_group": "Hair_Head_A_Density",
+          "native_parent_roots": 9609,
+          "native_emitter_faces_with_guide_roots": 5644
+        },
+        "shepherd/GermanShepherd_Hair_Leg_A": {
+          "id": "shepherd/GermanShepherd_Hair_Leg_A",
+          "donor": "shepherd",
+          "native_system": "GermanShepherd_Hair_Leg_A",
+          "native_settings": "GermanShepherd_Hair.015",
+          "emitter": "GermanShepherd_Body",
+          "density_group": "Hair_Leg_A_Density",
+          "native_parent_roots": 33892,
+          "native_emitter_faces_with_guide_roots": 10284
+        },
+        "shepherd/GermanShepherd_Hair_Leg_C": {
+          "id": "shepherd/GermanShepherd_Hair_Leg_C",
+          "donor": "shepherd",
+          "native_system": "GermanShepherd_Hair_Leg_C",
+          "native_settings": "GermanShepherd_Hair.016",
+          "emitter": "GermanShepherd_Body",
+          "density_group": "Hair_Leg_C_Density",
+          "native_parent_roots": 8834,
+          "native_emitter_faces_with_guide_roots": 3405
+        },
+        "shepherd/GermanShepherd_Hair_Neck_D": {
+          "id": "shepherd/GermanShepherd_Hair_Neck_D",
+          "donor": "shepherd",
+          "native_system": "GermanShepherd_Hair_Neck_D",
+          "native_settings": "GermanShepherd_Hair.022",
+          "emitter": "GermanShepherd_Body",
+          "density_group": "Hair_Neck_D_Density",
+          "native_parent_roots": 5095,
+          "native_emitter_faces_with_guide_roots": 3747
+        },
+        "shepherd/GermanShepherd_Hair_Tail": {
+          "id": "shepherd/GermanShepherd_Hair_Tail",
+          "donor": "shepherd",
+          "native_system": "GermanShepherd_Hair_Tail",
+          "native_settings": "GermanShepherd_Hair.000",
+          "emitter": "GermanShepherd_Body",
+          "density_group": "Hair_Tail_Density",
+          "native_parent_roots": 2067,
+          "native_emitter_faces_with_guide_roots": 667
+        }
+      },
+      "shared_layers": [],
+      "reference_seams": [
+        "head/pinna",
+        "head/neck",
+        "chest/neck",
+        "neck/trunk",
+        "chest/forelegs",
+        "abdomen/chest",
+        "abdomen/trunk",
+        "abdomen/hindlegs",
+        "hindlegs/trunk",
+        "forelegs/paws",
+        "hindlegs/paws",
+        "tail/trunk"
+      ],
+      "anatomy_exclusions": [
+        "nose pad",
+        "eyelid and lip margins",
+        "ear canal",
+        "paw pads",
+        "claws",
+        "oral cavity"
+      ]
+    },
+    "recipe_sha256": "01e15de8cf3cae8b7f386a8a17b1cbaf43d635c2366cdc8676c71b6ffc945413",
+    "instruction": "# canidae-t2-070 — regional canid coat\n\nBuild an editable mixed coat on the supplied fox body Object_0104 with the single native action Action_0161 on Object_0103. Use the same body's coat reference image. Sample the locked skin's base color at every root UV. Preserve topology, material nodes, weights and timing.\n\nApply the following native layers only to their assigned anatomical patches. When primary and support overlap, use the primary in their common interior and feather their edges. For a source system chosen more than once, merge its target masks before planting. Preserve native root-to-tip shape and lie.\n\n* abdomen — primary shepherd/GermanShepherd_Hair_Body (native \"GermanShepherd_Hair_Body\" on GermanShepherd_Body, cranial), support eurasian-wolf/Wolf_Hair_Body_E (native \"Wolf_Hair_Body_E\" on Wolf_Body, caudal, cranial).\n* chest — primary eurasian-wolf/Wolf_Hair_Body_A (native \"Wolf_Hair_Body_A\" on Wolf_Body, left, right).\n* forelegs — primary gray-wolf/Wolf_Hair_Leg_A (native \"Wolf_Hair_Leg_A\" on Wolf_Body, left-distal, right-distal), support shepherd/GermanShepherd_Hair_Leg_A (native \"GermanShepherd_Hair_Leg_A\" on GermanShepherd_Body, left-distal, left-proximal, right-distal, right-proximal).\n* head — primary shepherd/GermanShepherd_Hair_Head_A (native \"GermanShepherd_Hair_Head_A\" on GermanShepherd_Body, crown), support eurasian-wolf/Wolf_Hair_Head_A (native \"Wolf_Hair_Head_A\" on Wolf_Body, cheek, crown, muzzle).\n* hindlegs — primary shepherd/GermanShepherd_Hair_Leg_A (native \"GermanShepherd_Hair_Leg_A\" on GermanShepherd_Body, left-distal, right-distal), support shepherd/GermanShepherd_Hair_Leg_C (native \"GermanShepherd_Hair_Leg_C\" on GermanShepherd_Body, left-proximal, right-proximal).\n* neck — primary shepherd/GermanShepherd_Hair_Neck_D (native \"GermanShepherd_Hair_Neck_D\" on GermanShepherd_Body, ruff-dorsal, ruff-ventral).\n* paws — primary shepherd/GermanShepherd_Hair_Foot (native \"GermanShepherd_Hair_Foot \" on GermanShepherd_Body, front-left, front-right, hind-left, hind-right).\n* pinna — primary gray-wolf/Wolf_Hair_Ear_A (native \"Wolf_Hair_Ear_A\" on Wolf_Body, left-base, left-upper, right-base, right-upper).\n* tail — primary shepherd/GermanShepherd_Hair_Body (native \"GermanShepherd_Hair_Body\" on GermanShepherd_Body, root), support shepherd/GermanShepherd_Hair_Tail (native \"GermanShepherd_Hair_Tail\" on GermanShepherd_Body, shaft, tip).\n* trunk — primary gray-wolf/Wolf_Hair_Body_B (native \"Wolf_Hair_Body_B\" on Wolf_Body, left-flank, right-flank, rump, saddle, withers).\n\nLeave the nose pad, eyelid and lip margins, ear canal, paw pads, claws and the oral cavity exposed. Preserve existing facial details. Restrict paw cover to hairy dorsal and interdigital skin. Use the jawline under the muzzle and the skin surface for foreleg, belly and thigh assignments.\n\nAt rest and at the assigned action’s most extended pose, inspect both ears, four limbs and each paw separately. Inspect the tail root, shaft and tip. Follow connected skin on either side of every listed seam. Record root density per sampled area, largest continuous bald-patch area, longest exposed edge and widest gap against the corresponding native GT patch. Record your sampling distance. Include full-body and close-up evidence.\n"
+  },
+  "source_recipe": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/fur-t2-five-families-20261209/canidae/records.json",
+  "source_recipe_sha256": "7555a86047c7ec8c101b39998af9fe06e0a69093f501b5ff27f791e8bce40f73",
+  "source_asset_metadata": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/fur-t2-five-families-20261209/canidae/zsy-fur-t2-five-20261209-canidae-070/asset.json",
+  "source_asset_metadata_sha256": "4b1c6512f1a3b79734f1fb49d83054b2f5477ebc1c8957fd4b8cf8f7f9a4bafa",
+  "source_verifier_reward": 1.0,
+  "runner": "recipes/copy_historical.sh",
+  "git_commit": "27ee140e0663683538d9b3443ed28e177a38a414",
+  "import_plan": "recipes/reviewed-products.json",
+  "source": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/fur-t2-five-families-20261209/canidae/zsy-fur-t2-five-20261209-canidae-070/result.blend",
+  "output_sha256": "8de76fdd85d341c459c1da2cac0183f2ed1262de0e0ca05938ef6bb8d1ec7014",
+  "preview_proof": {
+    "kind": "motion",
+    "video": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/fur-t2-five-families-20261209/canidae/zsy-fur-t2-five-20261209-canidae-070/code-render/motion.mp4",
+    "video_sha256": "dc3e447ff4d9e8c1828b64c64bc58de6098d322c0943b565f804f8c021ac133f",
+    "proof": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/fur-t2-five-families-20261209/canidae/zsy-fur-t2-five-20261209-canidae-070/code-render/measurements.json",
+    "proof_sha256": "62d337109a55ccbdac305bf76467e1579834b0fa23530c0ceab113cf85e197dc",
+    "proof_type": "measurements"
+  }
+}

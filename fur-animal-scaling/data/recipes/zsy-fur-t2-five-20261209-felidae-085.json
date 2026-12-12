@@ -1,0 +1,479 @@
+{
+  "schema_version": "fur-completed-product-v1",
+  "kind": "source-composition",
+  "description": "保留原始合成任务配方；本仓库使用固定指纹复制已有成品",
+  "original_specification": {
+    "id": "felidae-t2-085",
+    "family": "felidae",
+    "body_id": "d4b4a0a675d51735bb86091b8addcc5d160d682e400af394fcceb4d36dbb443d",
+    "body_path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/fur-t2-five-families-20261209/felidae-starters/jaguar_female_leucistic/start.blend",
+    "body_sha256": "b98f1fdc1750fb4cacf5c8ecb6d8414e9b34e3a7b57744988b713b6a6c807efb",
+    "body_object": "jaguar_female_leucistic__Jaguar_Body",
+    "rig": "jaguar_female_armature",
+    "coat": "leucistic jaguar",
+    "coat_variant": "jaguar_female_leucistic",
+    "reference_path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/fur-t2-five-families-20261209/felidae-starters/jaguar_female_leucistic/coat-reference.png",
+    "reference_sha256": "ccbaeeb557536fbfd1e3cc79ac3308186bd1bf720a600a9a42e96c887749bcbd",
+    "source_body_path": "/mnt/nas_beijing/users/minghao/cotw/animals/jaguar/jaguar_female/jaguar_female.blend",
+    "source_body_sha256": "19a774b00faecaf76e53745e9ec68b254aa07b76e1ae54dde99efcd5c19e4c9b",
+    "reference_datablock": "jaguar_female_leucistic_dif.ddsc.png",
+    "action": "bengal_tiger_sneak_fwd_to_idle_aggressive_pose_01",
+    "action_sha256": "f60ca631cb6722e0c6ac8f58f1422a0fff055c02656580e335251da931ea9d3a",
+    "frame_range": [
+      0.0,
+      40.0
+    ],
+    "action_probe": {
+      "curve_sha256": "f60ca631cb6722e0c6ac8f58f1422a0fff055c02656580e335251da931ea9d3a",
+      "frame_range": [
+        0.0,
+        40.0
+      ],
+      "sample_frames": [
+        0,
+        10,
+        20,
+        30,
+        40
+      ],
+      "normalized_max_vertex_delta": 0.7439377
+    },
+    "donors": [
+      {
+        "id": "jaguar-gt",
+        "path": "/mnt/nas_beijing/users/zhanghejia/blender_assets/atlas/yunqiaonet/panthera_onca/Panthera Onca/JW0N8300_PantheraOnca_Walk_3.6.9.blend",
+        "sha256": "2cb87bdc40a9a98cf357140603655d03a7a8cefaad8207ce889c08ecb07ee14f",
+        "emitter": "PantheraOnca_Body",
+        "layout_id": "f3ee2bbb64d841751138ef61235e9af9748a278d8666dcf1be3aaf8add58e38a"
+      },
+      {
+        "id": "lioness-gt",
+        "path": "/mnt/nas_beijing/users/zhanghejia/blender_assets/atlas/yunqiaonet/female_lion_rigged/Female Lion Rigged/JF0L918B2_Lioness_Rigged_2.83.blend",
+        "sha256": "3e130648a4628026b0a4328a690310572db0a7613c2c399be22770b1185da609",
+        "emitter": "Lioness_Body",
+        "layout_id": "5c15a052cce61795b0d69d74c8575544433567b225e3c4205d2d8364bd939c8c"
+      },
+      {
+        "id": "tiger-gt",
+        "path": "/mnt/nas_beijing/users/zhanghejia/blender_assets/atlas/yunqiaonet/siberian_tiger_animated/Siberian Tiger Animated/JF0LA12A0_SiberianTiger_Walk_2.83.5.blend",
+        "sha256": "2f12ecb1bd233efb6b4c31ceeaf9ee656a5d9c386c8fd23fbf46c8aadb872174",
+        "emitter": "SiberianTiger_Body",
+        "layout_id": "c4be89c07ffb04bbb3b8a75a9c64ea82aa091e787196899aa2da3cf87b26f228"
+      }
+    ],
+    "parts": [
+      {
+        "part": "face",
+        "primary": "tiger-gt/SiberianTiger_Hair_Head_B",
+        "support": [],
+        "coverage_targets": {
+          "tiger-gt/SiberianTiger_Hair_Head_B": [
+            "crown",
+            "left-cheek",
+            "nasal-bridge",
+            "right-cheek"
+          ]
+        }
+      },
+      {
+        "part": "chin",
+        "primary": "tiger-gt/SiberianTiger_Hair_Chin_A",
+        "support": [],
+        "coverage_targets": {
+          "tiger-gt/SiberianTiger_Hair_Chin_A": [
+            "underjaw"
+          ]
+        }
+      },
+      {
+        "part": "ears",
+        "primary": "tiger-gt/SiberianTiger_Hair_Ear_A",
+        "support": [],
+        "coverage_targets": {
+          "tiger-gt/SiberianTiger_Hair_Ear_A": [
+            "left",
+            "right"
+          ]
+        }
+      },
+      {
+        "part": "neck",
+        "primary": "lioness-gt/Lioness_Hair_body_04",
+        "support": [
+          "tiger-gt/SiberianTiger_Hair_Head_A"
+        ],
+        "coverage_targets": {
+          "lioness-gt/Lioness_Hair_body_04": [
+            "caudal"
+          ],
+          "tiger-gt/SiberianTiger_Hair_Head_A": [
+            "caudal",
+            "cranial"
+          ]
+        }
+      },
+      {
+        "part": "back-and-flanks",
+        "primary": "jaguar-gt/PantheraOnca_Body_Hair",
+        "support": [],
+        "coverage_targets": {
+          "jaguar-gt/PantheraOnca_Body_Hair": [
+            "caudal-back",
+            "cranial-back",
+            "left-flank",
+            "right-flank"
+          ]
+        }
+      },
+      {
+        "part": "chest",
+        "primary": "jaguar-gt/PantheraOnca_Thorax2_Hair",
+        "support": [],
+        "coverage_targets": {
+          "jaguar-gt/PantheraOnca_Thorax2_Hair": [
+            "left",
+            "right"
+          ]
+        }
+      },
+      {
+        "part": "belly",
+        "primary": "lioness-gt/Lioness_Hair_belly_01",
+        "support": [],
+        "coverage_targets": {
+          "lioness-gt/Lioness_Hair_belly_01": [
+            "caudal",
+            "cranial"
+          ]
+        }
+      },
+      {
+        "part": "forelegs",
+        "primary": "lioness-gt/Lioness_Hair_leg",
+        "support": [],
+        "coverage_targets": {
+          "lioness-gt/Lioness_Hair_leg": [
+            "left-lower",
+            "left-upper",
+            "right-lower",
+            "right-upper"
+          ]
+        }
+      },
+      {
+        "part": "hindlegs",
+        "primary": "lioness-gt/Lioness_Hair_leg",
+        "support": [],
+        "coverage_targets": {
+          "lioness-gt/Lioness_Hair_leg": [
+            "left-lower",
+            "left-upper",
+            "right-lower",
+            "right-upper"
+          ]
+        }
+      },
+      {
+        "part": "paws",
+        "primary": "lioness-gt/Lioness_Hair_foot_01",
+        "support": [],
+        "coverage_targets": {
+          "lioness-gt/Lioness_Hair_foot_01": [
+            "left-front",
+            "left-rear",
+            "right-front",
+            "right-rear"
+          ]
+        }
+      },
+      {
+        "part": "tail",
+        "primary": "lioness-gt/Lioness_Hair_tail",
+        "support": [
+          "tiger-gt/SiberianTiger_Hair_Body"
+        ],
+        "coverage_targets": {
+          "lioness-gt/Lioness_Hair_tail": [
+            "tip"
+          ],
+          "tiger-gt/SiberianTiger_Hair_Body": [
+            "base",
+            "shaft",
+            "tip"
+          ]
+        }
+      },
+      {
+        "part": "muzzle-whiskers",
+        "primary": "tiger-gt/SiberianTiger_Hair_Beard_A",
+        "support": [],
+        "coverage_targets": {
+          "tiger-gt/SiberianTiger_Hair_Beard_A": [
+            "left-muzzle-pad",
+            "right-muzzle-pad"
+          ]
+        }
+      }
+    ],
+    "system_registry": {
+      "jaguar-gt/PantheraOnca_Body_Hair": {
+        "id": "jaguar-gt/PantheraOnca_Body_Hair",
+        "donor": "jaguar-gt",
+        "native_system": "PantheraOnca_Body_Hair",
+        "native_settings": "ParticleSettings.001",
+        "emitter": "PantheraOnca_Body",
+        "density_group": "Hair_Body",
+        "original_stored_parent_guides": 25800,
+        "stored_keys_on_first_guide": 3,
+        "evaluated_parent_roots": 25800,
+        "root_faces": 7215,
+        "guide_length_p10_p50_p90": [
+          0.005539429271581882,
+          0.007352086109894674,
+          0.012264647963093124
+        ]
+      },
+      "jaguar-gt/PantheraOnca_Thorax2_Hair": {
+        "id": "jaguar-gt/PantheraOnca_Thorax2_Hair",
+        "donor": "jaguar-gt",
+        "native_system": "PantheraOnca_Thorax2_Hair",
+        "native_settings": "ParticleSettings.022",
+        "emitter": "PantheraOnca_Body",
+        "density_group": "Hair_Chest",
+        "original_stored_parent_guides": 2342,
+        "stored_keys_on_first_guide": 3,
+        "evaluated_parent_roots": 2342,
+        "root_faces": 328,
+        "guide_length_p10_p50_p90": [
+          0.006945465228807598,
+          0.009327538404236852,
+          0.011903006583284829
+        ]
+      },
+      "lioness-gt/Lioness_Hair_belly_01": {
+        "id": "lioness-gt/Lioness_Hair_belly_01",
+        "donor": "lioness-gt",
+        "native_system": "Lioness_Hair_belly_01",
+        "native_settings": "Lioness_Hair_belly_01",
+        "emitter": "Lioness_Body",
+        "density_group": "Hair_belly",
+        "original_stored_parent_guides": 14493,
+        "stored_keys_on_first_guide": 4,
+        "evaluated_parent_roots": 14493,
+        "root_faces": 1114,
+        "guide_length_p10_p50_p90": [
+          0.014117409206539212,
+          0.022316397031492338,
+          0.03522876768099041
+        ]
+      },
+      "lioness-gt/Lioness_Hair_body_04": {
+        "id": "lioness-gt/Lioness_Hair_body_04",
+        "donor": "lioness-gt",
+        "native_system": "Lioness_Hair_body_04",
+        "native_settings": "Lioness_Hair_body_04",
+        "emitter": "Lioness_Body",
+        "density_group": "Hair_body_04",
+        "original_stored_parent_guides": 19994,
+        "stored_keys_on_first_guide": 6,
+        "evaluated_parent_roots": 19994,
+        "root_faces": 4498,
+        "guide_length_p10_p50_p90": [
+          0.01448243680175661,
+          0.01496471706881765,
+          0.015001394961890353
+        ]
+      },
+      "lioness-gt/Lioness_Hair_foot_01": {
+        "id": "lioness-gt/Lioness_Hair_foot_01",
+        "donor": "lioness-gt",
+        "native_system": "Lioness_Hair_foot_01",
+        "native_settings": "Lioness_Hair_foot_01",
+        "emitter": "Lioness_Body",
+        "density_group": "Hair_foot_01",
+        "original_stored_parent_guides": 6606,
+        "stored_keys_on_first_guide": 3,
+        "evaluated_parent_roots": 6606,
+        "root_faces": 4258,
+        "guide_length_p10_p50_p90": [
+          0.017707273730967747,
+          0.024975587392300113,
+          0.033747345444217466
+        ]
+      },
+      "lioness-gt/Lioness_Hair_leg": {
+        "id": "lioness-gt/Lioness_Hair_leg",
+        "donor": "lioness-gt",
+        "native_system": "Lioness_Hair_leg",
+        "native_settings": "Lioness_Hair_leg",
+        "emitter": "Lioness_Body",
+        "density_group": "Hair_leg",
+        "original_stored_parent_guides": 11598,
+        "stored_keys_on_first_guide": 3,
+        "evaluated_parent_roots": 11598,
+        "root_faces": 4982,
+        "guide_length_p10_p50_p90": [
+          0.0177078567029656,
+          0.020858463579556404,
+          0.02423141658670609
+        ]
+      },
+      "lioness-gt/Lioness_Hair_tail": {
+        "id": "lioness-gt/Lioness_Hair_tail",
+        "donor": "lioness-gt",
+        "native_system": "Lioness_Hair_tail",
+        "native_settings": "Lioness_Hair_tail",
+        "emitter": "Lioness_Body",
+        "density_group": "Hair_tail",
+        "original_stored_parent_guides": 1543,
+        "stored_keys_on_first_guide": 5,
+        "evaluated_parent_roots": 1543,
+        "root_faces": 433,
+        "guide_length_p10_p50_p90": [
+          0.020670836049421458,
+          0.0477030706588754,
+          0.07003179337088511
+        ]
+      },
+      "tiger-gt/SiberianTiger_Hair_Beard_A": {
+        "id": "tiger-gt/SiberianTiger_Hair_Beard_A",
+        "donor": "tiger-gt",
+        "native_system": "SiberianTiger_Hair_Beard_A",
+        "native_settings": "SiberianTiger_Hair_Beard_A",
+        "emitter": "SiberianTiger_Body",
+        "density_group": "",
+        "original_stored_parent_guides": 63,
+        "stored_keys_on_first_guide": 5,
+        "evaluated_parent_roots": 63,
+        "root_faces": 59,
+        "guide_length_p10_p50_p90": [
+          0.04097435957149407,
+          0.12060046802801848,
+          0.16916776728509036
+        ]
+      },
+      "tiger-gt/SiberianTiger_Hair_Body": {
+        "id": "tiger-gt/SiberianTiger_Hair_Body",
+        "donor": "tiger-gt",
+        "native_system": "SiberianTiger_Hair_Body",
+        "native_settings": "SiberianTiger_Hair_Body",
+        "emitter": "SiberianTiger_Body",
+        "density_group": "Hair_Body_Density",
+        "original_stored_parent_guides": 30784,
+        "stored_keys_on_first_guide": 3,
+        "evaluated_parent_roots": 30784,
+        "root_faces": 12790,
+        "guide_length_p10_p50_p90": [
+          0.01881334345061226,
+          0.028057200817003473,
+          0.03857470106349255
+        ]
+      },
+      "tiger-gt/SiberianTiger_Hair_Chin_A": {
+        "id": "tiger-gt/SiberianTiger_Hair_Chin_A",
+        "donor": "tiger-gt",
+        "native_system": "SiberianTiger_Hair_Chin_A",
+        "native_settings": "SiberianTiger_Hair_Chin_A",
+        "emitter": "SiberianTiger_Body",
+        "density_group": "Hair_Chin_A_Density",
+        "original_stored_parent_guides": 1447,
+        "stored_keys_on_first_guide": 3,
+        "evaluated_parent_roots": 1447,
+        "root_faces": 447,
+        "guide_length_p10_p50_p90": [
+          0.01483696980489409,
+          0.027309331203010663,
+          0.04122918544114211
+        ]
+      },
+      "tiger-gt/SiberianTiger_Hair_Ear_A": {
+        "id": "tiger-gt/SiberianTiger_Hair_Ear_A",
+        "donor": "tiger-gt",
+        "native_system": "SiberianTiger_Hair_Ear_A",
+        "native_settings": "SiberianTiger_Hair_Ear_A",
+        "emitter": "SiberianTiger_Body",
+        "density_group": "Hair_Ear_A_Density",
+        "original_stored_parent_guides": 4368,
+        "stored_keys_on_first_guide": 4,
+        "evaluated_parent_roots": 4368,
+        "root_faces": 1310,
+        "guide_length_p10_p50_p90": [
+          0.010201014840961073,
+          0.010944551950261476,
+          0.012202019367480095
+        ]
+      },
+      "tiger-gt/SiberianTiger_Hair_Head_A": {
+        "id": "tiger-gt/SiberianTiger_Hair_Head_A",
+        "donor": "tiger-gt",
+        "native_system": "SiberianTiger_Hair_Head_A",
+        "native_settings": "SiberianTiger_Hair_Head_A",
+        "emitter": "SiberianTiger_Body",
+        "density_group": "Hair_Head_A_Density",
+        "original_stored_parent_guides": 14736,
+        "stored_keys_on_first_guide": 4,
+        "evaluated_parent_roots": 14736,
+        "root_faces": 3512,
+        "guide_length_p10_p50_p90": [
+          0.006519763969020329,
+          0.012619088554191322,
+          0.03345518547026262
+        ]
+      },
+      "tiger-gt/SiberianTiger_Hair_Head_B": {
+        "id": "tiger-gt/SiberianTiger_Hair_Head_B",
+        "donor": "tiger-gt",
+        "native_system": "SiberianTiger_Hair_Head_B",
+        "native_settings": "SiberianTiger_Hair_Head_B",
+        "emitter": "SiberianTiger_Body",
+        "density_group": "Hair_Head_B_Density",
+        "original_stored_parent_guides": 7521,
+        "stored_keys_on_first_guide": 4,
+        "evaluated_parent_roots": 7521,
+        "root_faces": 2270,
+        "guide_length_p10_p50_p90": [
+          0.004802158558679111,
+          0.00802492808137729,
+          0.01793158421397689
+        ]
+      }
+    },
+    "seams": [
+      "left and right ear bases to crown",
+      "cheeks to ventral jaw and neck",
+      "neck base to dorsal shoulders and chest",
+      "belly to left and right flanks",
+      "each axilla between chest and upper foreleg",
+      "each inguinal fold between belly and inner thigh",
+      "each leg to the dorsal paw",
+      "rump to tail root, and both tail-section transitions"
+    ],
+    "natural_bare": [
+      "eye globes and wet lid margin",
+      "nose leather and nostril openings",
+      "inner lip, oral cavity and teeth",
+      "deep ear canal",
+      "claw plates and paw pads"
+    ],
+    "recipe_sha256": "533f976fdc781de47448e6b9ab95308e52de8cc9e31b04179b3e98dc8f9c62eb",
+    "instruction": "# felidae-t2-085 | Regional fur for a leucistic jaguar\n\nKeep the single jaguar with its original mesh sections and jaguar_female_armature rig. Use the supplied bengal_tiger_sneak_fwd_to_idle_aggressive_pose_01 action and preserve the original timing. The coat reference is the packed diffuse atlas extracted from this exact leucistic jaguar variant. Match the pattern at the root UV along the body, neck, face, limbs and tail.\n\nLocate the external skin across jaguar_female_leucistic__Jaguar_Body and its native companion meshes (jaguar_female_leucistic__Jaguar_Body.001, jaguar_female_leucistic__Jaguar_Otherparts). Plant only on the visible exterior of the animal. Inspect the rest mesh to separate each limb, each ear, the cheeks and the complete tail. Preserve the mouth, teeth, eyes and paws as modeled.\n\nUse these source layers for the named patches. The bracketed labels give the donor subregions supported by native guide roots. Use the primary in shared interiors and feather toward supporting layers across each boundary.\n\n- face — tiger-gt/SiberianTiger_Hair_Head_B [crown, left-cheek, nasal-bridge, right-cheek]\n- chin — tiger-gt/SiberianTiger_Hair_Chin_A [underjaw]\n- ears — tiger-gt/SiberianTiger_Hair_Ear_A [left, right]\n- neck — lioness-gt/Lioness_Hair_body_04 [caudal] with support from tiger-gt/SiberianTiger_Hair_Head_A [caudal, cranial]\n- back-and-flanks — jaguar-gt/PantheraOnca_Body_Hair [caudal-back, cranial-back, left-flank, right-flank]\n- chest — jaguar-gt/PantheraOnca_Thorax2_Hair [left, right]\n- belly — lioness-gt/Lioness_Hair_belly_01 [caudal, cranial]\n- forelegs — lioness-gt/Lioness_Hair_leg [left-lower, left-upper, right-lower, right-upper]\n- hindlegs — lioness-gt/Lioness_Hair_leg [left-lower, left-upper, right-lower, right-upper]\n- paws — lioness-gt/Lioness_Hair_foot_01 [left-front, left-rear, right-front, right-rear]\n- tail — lioness-gt/Lioness_Hair_tail [tip] with support from tiger-gt/SiberianTiger_Hair_Body [base, shaft, tip]\n- muzzle-whiskers — tiger-gt/SiberianTiger_Hair_Beard_A [left-muzzle-pad, right-muzzle-pad]\n\nTreat muzzle whiskers as sparse individual follicles on both whisker pads. Keep natural openings and the wet or keratinized surfaces clear. Preserve the donor root-to-tip lie and curvature. Scale length and thickness against the corresponding local body dimensions of this cat. Color ordinary fur from the target base color at the actual root UV.\n\nCheck the ear bases, jaw and neck, shoulders and flanks, four limb junctions, dorsal paws and tail-root seams. On the open frame of the assigned motion, compare each join to the matched GT patch at the same relative sampling scale. Preserve contact on stretching skin and keep roots on their own connected surface.\n"
+  },
+  "source_recipe": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/fur-t2-five-families-20261209/felidae/records.json",
+  "source_recipe_sha256": "8e2133e9c405ec1d685559879d47b72ab76c50b5b8d31e64fe44bbe1167a31cc",
+  "source_asset_metadata": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/fur-t2-five-families-20261209/felidae/zsy-fur-t2-five-20261209-felidae-085/asset.json",
+  "source_asset_metadata_sha256": "931493afbfca49cad348a450221b12bc54b92ffbf73f5c4399baf835b8d56b19",
+  "source_verifier_reward": 1.0,
+  "runner": "recipes/copy_historical.sh",
+  "git_commit": "27ee140e0663683538d9b3443ed28e177a38a414",
+  "import_plan": "recipes/reviewed-products.json",
+  "source": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/fur-t2-five-families-20261209/felidae/zsy-fur-t2-five-20261209-felidae-085/result.blend",
+  "output_sha256": "db13b1ff9bf8bbba1be5ef7f06197bd932a085f0eafb5e515626105dbe9f081e",
+  "preview_proof": {
+    "kind": "motion",
+    "video": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/fur-t2-five-families-20261209/felidae/zsy-fur-t2-five-20261209-felidae-085/code-render/motion.mp4",
+    "video_sha256": "c11df54e81f5730a800c04e9bff5078ac15cd0140cebf00ca972fada35617cb9",
+    "proof": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/fur-t2-five-families-20261209/felidae/zsy-fur-t2-five-20261209-felidae-085/code-render/measurements.json",
+    "proof_sha256": "1ce98d42402b2aa31081eae0030f11d920842d55829a19391284e57b089d81d4",
+    "proof_type": "measurements"
+  }
+}

@@ -1,0 +1,1078 @@
+{
+  "schema_version": "fur-completed-product-v1",
+  "kind": "source-composition",
+  "description": "保留原始合成任务配方；本仓库使用固定指纹复制已有成品",
+  "original_specification": {
+    "body_id": "black-standard",
+    "body": "美洲黑熊常规体",
+    "entity": "black_bear_female",
+    "variant": "black_bear_female",
+    "white": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/cotw-bear-groom-40/starters/black_bear_female/bear_canter_fwd_01.blend",
+    "action": "bear_canter_fwd_01",
+    "action_zh": "向前慢跑",
+    "frames": [
+      0.0,
+      14.40000057220459
+    ],
+    "color": "C1",
+    "color_name": "深黑",
+    "white_sha256": "dbb904d9dccce6608af82f212c91be0c4966688394a4a91b89a74865fc5c0484",
+    "starter_sha256": "998f1abeda13de46d4c041ad78e5a02978954c7fac9cfb27bd1e9052fbe15413",
+    "maps": {
+      "black_bear_female__black_bear_female": {
+        "image": "V4_COAT_m0_C1",
+        "material": "V4_COAT_m0_C1",
+        "uv": "UVMap",
+        "sha256": "137cd9e8ba4a1dd3bf4f0c8495e1ea91cf5eaf0f9592080d95c091a37978f1b5",
+        "file": "black-standard-m0-C1.png",
+        "polygons": 8140
+      },
+      "black_bear_female__black_bear_female.001": {
+        "image": "V4_COAT_m1_C1",
+        "material": "V4_COAT_m1_C1",
+        "uv": "UVMap",
+        "sha256": "07035e456771941319041827cc54eb32c73705cd4b3a3f9489274d329cbce2f1",
+        "file": "black-standard-m1-C1.png",
+        "polygons": 3094
+      }
+    },
+    "texture_variant": "spectacled_bear_female_melanistic",
+    "texture_sha256": "21ab27588d42ace4d6210c01cdf5542fd7d321f5dc0eb111d1f84557aa175e97",
+    "id": "cotw-bear-v4-t2-001",
+    "parent_task": "cotw-bear-v4-t1-03",
+    "recipe_id": "R01",
+    "variant_index": 1,
+    "parts": [
+      {
+        "part": "脸部",
+        "primary": "P-Head_B",
+        "support": [
+          "I-1203",
+          "I-1204"
+        ],
+        "coverage_targets": {
+          "P-Head_B": [
+            "右额鼻梁",
+            "左额鼻梁"
+          ],
+          "I-1203": [
+            "右下颌",
+            "右吻侧",
+            "左下颌",
+            "左吻侧"
+          ],
+          "I-1204": [
+            "右眼缘",
+            "右面颊",
+            "左眼缘",
+            "左面颊"
+          ]
+        }
+      },
+      {
+        "part": "耳廓",
+        "primary": "I-1185",
+        "support": [
+          "B-1201"
+        ],
+        "coverage_targets": {
+          "I-1185": [
+            "右耳廓外层",
+            "左耳廓外层"
+          ],
+          "B-1201": [
+            "右耳廓短层",
+            "左耳廓短层"
+          ]
+        }
+      },
+      {
+        "part": "颈胸",
+        "primary": "B-1210",
+        "support": [
+          "I-1197"
+        ],
+        "coverage_targets": {
+          "B-1210": [
+            "颈周"
+          ],
+          "I-1197": [
+            "胸前"
+          ]
+        }
+      },
+      {
+        "part": "背线",
+        "primary": "I-1196",
+        "support": [
+          "B-1214"
+        ],
+        "coverage_targets": {
+          "I-1196": [
+            "肩背"
+          ],
+          "B-1214": [
+            "中背",
+            "肩背",
+            "腰臀"
+          ]
+        }
+      },
+      {
+        "part": "胸腹侧",
+        "primary": "I-1187",
+        "support": [],
+        "coverage_targets": {
+          "I-1187": [
+            "右肋侧",
+            "右腹侧",
+            "左肋侧",
+            "左腹侧"
+          ]
+        }
+      },
+      {
+        "part": "前肢",
+        "primary": "B-1211",
+        "support": [
+          "I-1193"
+        ],
+        "coverage_targets": {
+          "B-1211": [
+            "右肩根",
+            "左肩根"
+          ],
+          "I-1193": [
+            "右前臂",
+            "左前臂"
+          ]
+        }
+      },
+      {
+        "part": "后肢",
+        "primary": "B-1213",
+        "support": [
+          "I-1198"
+        ],
+        "coverage_targets": {
+          "B-1213": [
+            "右髋根",
+            "左髋根"
+          ],
+          "I-1198": [
+            "右后小腿",
+            "左后小腿"
+          ]
+        }
+      },
+      {
+        "part": "足",
+        "primary": "B-1225",
+        "support": [],
+        "coverage_targets": {
+          "B-1225": [
+            "右前足趾背",
+            "右后足趾背",
+            "左前足趾背",
+            "左后足趾背"
+          ]
+        }
+      },
+      {
+        "part": "尾",
+        "primary": "B-1226",
+        "support": [],
+        "coverage_targets": {
+          "B-1226": [
+            "短尾"
+          ]
+        }
+      },
+      {
+        "part": "触毛",
+        "primary": "B-1199",
+        "support": [
+          "P-Beard_B"
+        ],
+        "coverage_targets": {
+          "B-1199": [
+            "右唇缘触毛",
+            "左唇缘触毛"
+          ],
+          "P-Beard_B": [
+            "右眼上触毛",
+            "左眼上触毛"
+          ]
+        }
+      }
+    ],
+    "systems": {
+      "B-1199": {
+        "native": "ParticleSystem_1199",
+        "region": "唇缘与下颌细长毛",
+        "density": "",
+        "donor": "B",
+        "source_sha256": "8c1c79d48febef35502db61f965ae32c0809ffb9f391358b54eca08465934570",
+        "emitter": "Object_1451",
+        "mask_vertices": null,
+        "source_length_p10_p50_p90": [
+          0.02172186002135277,
+          0.036659326404333115,
+          0.050273948535323146
+        ],
+        "native_neighbours": {
+          "neighbourhood_radius": 0.03152082487940788,
+          "local_system_count_p10_p50_p90": [
+            2,
+            4,
+            5
+          ],
+          "partners": {
+            "ParticleSystem_1208": 0.655,
+            "ParticleSystem_1204": 0.414,
+            "ParticleSystem_1207": 0.759,
+            "ParticleSystem_1206": 0.759
+          }
+        },
+        "real_guides": 172,
+        "x_sides": [
+          87,
+          85
+        ],
+        "bounds_q05_q95": [
+          [
+            0.4156,
+            0.0235,
+            0.5669
+          ],
+          [
+            0.5844,
+            0.069,
+            0.6117
+          ]
+        ],
+        "p90_root_spacing_per_body_length": 0.005
+      },
+      "B-1201": {
+        "native": "ParticleSystem_1201",
+        "region": "耳廓内侧",
+        "density": "Group_1143",
+        "donor": "B",
+        "source_sha256": "8c1c79d48febef35502db61f965ae32c0809ffb9f391358b54eca08465934570",
+        "emitter": "Object_1451",
+        "mask_vertices": 266,
+        "source_length_p10_p50_p90": [
+          0.004003946296870708,
+          0.019759484566748142,
+          0.04447317793965344
+        ],
+        "native_neighbours": {
+          "neighbourhood_radius": 0.03152082487940788,
+          "local_system_count_p10_p50_p90": [
+            2,
+            3,
+            6
+          ],
+          "partners": {
+            "ParticleSystem_1210": 0.218,
+            "ParticleSystem_1202": 0.286,
+            "ParticleSystem_1206": 0.256,
+            "ParticleSystem_1205": 0.413,
+            "ParticleSystem_1200": 0.917,
+            "ParticleSystem_1203": 0.236,
+            "ParticleSystem_1209": 0.272
+          }
+        },
+        "real_guides": 2600,
+        "x_sides": [
+          1260,
+          1340
+        ],
+        "bounds_q05_q95": [
+          [
+            0.2659,
+            0.1432,
+            0.813
+          ],
+          [
+            0.7373,
+            0.1715,
+            0.895
+          ]
+        ],
+        "p90_root_spacing_per_body_length": 0.0041
+      },
+      "B-1210": {
+        "native": "ParticleSystem_1210",
+        "region": "颈周",
+        "density": "Group_1164",
+        "donor": "B",
+        "source_sha256": "8c1c79d48febef35502db61f965ae32c0809ffb9f391358b54eca08465934570",
+        "emitter": "Object_1451",
+        "mask_vertices": 1133,
+        "source_length_p10_p50_p90": [
+          0.0281581724062562,
+          0.051386818289756775,
+          0.10978664532303814
+        ],
+        "native_neighbours": {
+          "neighbourhood_radius": 0.03152082487940788,
+          "local_system_count_p10_p50_p90": [
+            2,
+            3,
+            5
+          ],
+          "partners": {
+            "ParticleSystem_1211": 0.11,
+            "ParticleSystem_1205": 0.188,
+            "ParticleSystem_1200": 0.219,
+            "ParticleSystem_1203": 0.286,
+            "ParticleSystem_1209": 0.981
+          }
+        },
+        "real_guides": 2600,
+        "x_sides": [
+          1300,
+          1300
+        ],
+        "bounds_q05_q95": [
+          [
+            0.2827,
+            0.1602,
+            0.6246
+          ],
+          [
+            0.7175,
+            0.3045,
+            0.8926
+          ]
+        ],
+        "p90_root_spacing_per_body_length": 0.01291
+      },
+      "B-1211": {
+        "native": "ParticleSystem_1211",
+        "region": "肩外侧与前肢根",
+        "density": "Group_1131",
+        "donor": "B",
+        "source_sha256": "8c1c79d48febef35502db61f965ae32c0809ffb9f391358b54eca08465934570",
+        "emitter": "Object_1451",
+        "mask_vertices": 896,
+        "source_length_p10_p50_p90": [
+          0.007184405717998743,
+          0.04738110490143299,
+          0.09639027938246729
+        ],
+        "native_neighbours": {
+          "neighbourhood_radius": 0.03152082487940788,
+          "local_system_count_p10_p50_p90": [
+            1,
+            3,
+            5
+          ],
+          "partners": {
+            "ParticleSystem_1222": 0.386,
+            "ParticleSystem_1221": 0.286,
+            "ParticleSystem_1224": 0.213,
+            "ParticleSystem_1212": 0.259,
+            "ParticleSystem_1210": 0.108,
+            "ParticleSystem_1223": 0.249,
+            "ParticleSystem_1209": 0.147
+          }
+        },
+        "real_guides": 2489,
+        "x_sides": [
+          1241,
+          1248
+        ],
+        "bounds_q05_q95": [
+          [
+            0.0754,
+            0.303,
+            0.4286
+          ],
+          [
+            0.9246,
+            0.4308,
+            0.8544
+          ]
+        ],
+        "p90_root_spacing_per_body_length": 0.01533
+      },
+      "B-1213": {
+        "native": "ParticleSystem_1213",
+        "region": "髋侧与大腿根",
+        "density": "Group_1135",
+        "donor": "B",
+        "source_sha256": "8c1c79d48febef35502db61f965ae32c0809ffb9f391358b54eca08465934570",
+        "emitter": "Object_1451",
+        "mask_vertices": 1812,
+        "source_length_p10_p50_p90": [
+          0.007334799179807306,
+          0.05072797276079655,
+          0.10144261941313744
+        ],
+        "native_neighbours": {
+          "neighbourhood_radius": 0.03152082487940788,
+          "local_system_count_p10_p50_p90": [
+            4,
+            5,
+            6
+          ],
+          "partners": {
+            "ParticleSystem_1218": 0.997,
+            "ParticleSystem_1217": 0.387,
+            "ParticleSystem_1216": 0.214,
+            "ParticleSystem_1214": 0.918,
+            "ParticleSystem_1219": 0.39,
+            "ParticleSystem_1224": 0.189,
+            "ParticleSystem_1212": 0.113,
+            "ParticleSystem_1220": 0.165,
+            "ParticleSystem_1223": 0.283
+          }
+        },
+        "real_guides": 2600,
+        "x_sides": [
+          1299,
+          1301
+        ],
+        "bounds_q05_q95": [
+          [
+            0.0364,
+            0.6481,
+            0.4885
+          ],
+          [
+            0.9645,
+            0.8993,
+            0.8576
+          ]
+        ],
+        "p90_root_spacing_per_body_length": 0.01911
+      },
+      "B-1214": {
+        "native": "ParticleSystem_1214",
+        "region": "肩背至髋外侧",
+        "density": "Group_1136",
+        "donor": "B",
+        "source_sha256": "8c1c79d48febef35502db61f965ae32c0809ffb9f391358b54eca08465934570",
+        "emitter": "Object_1451",
+        "mask_vertices": 2865,
+        "source_length_p10_p50_p90": [
+          0.0069640614092350015,
+          0.048790786415338516,
+          0.0967963755130768
+        ],
+        "native_neighbours": {
+          "neighbourhood_radius": 0.03152082487940788,
+          "local_system_count_p10_p50_p90": [
+            2,
+            4,
+            5
+          ],
+          "partners": {
+            "ParticleSystem_1218": 0.608,
+            "ParticleSystem_1217": 0.424,
+            "ParticleSystem_1216": 0.437,
+            "ParticleSystem_1213": 0.605,
+            "ParticleSystem_1219": 0.162,
+            "ParticleSystem_1212": 0.146,
+            "ParticleSystem_1215": 0.157,
+            "ParticleSystem_1223": 0.135
+          }
+        },
+        "real_guides": 2600,
+        "x_sides": [
+          1297,
+          1303
+        ],
+        "bounds_q05_q95": [
+          [
+            0.0546,
+            0.3906,
+            0.5278
+          ],
+          [
+            0.9484,
+            0.8868,
+            0.9684
+          ]
+        ],
+        "p90_root_spacing_per_body_length": 0.02708
+      },
+      "B-1225": {
+        "native": "ParticleSystem_1225",
+        "region": "四足趾背",
+        "density": "Group_1144",
+        "donor": "B",
+        "source_sha256": "8c1c79d48febef35502db61f965ae32c0809ffb9f391358b54eca08465934570",
+        "emitter": "Object_1451",
+        "mask_vertices": 3717,
+        "source_length_p10_p50_p90": [
+          0.017934805154800414,
+          0.0328803975135088,
+          0.054856351017951964
+        ],
+        "native_neighbours": {
+          "neighbourhood_radius": 0.03152082487940788,
+          "local_system_count_p10_p50_p90": [
+            2,
+            2,
+            3
+          ],
+          "partners": {
+            "ParticleSystem_1222": 0.142,
+            "ParticleSystem_1224": 0.997,
+            "ParticleSystem_1223": 0.193
+          }
+        },
+        "real_guides": 2600,
+        "x_sides": [
+          1341,
+          1259
+        ],
+        "bounds_q05_q95": [
+          [
+            0.1417,
+            0.3232,
+            0.0131
+          ],
+          [
+            0.8575,
+            0.8371,
+            0.1104
+          ]
+        ],
+        "p90_root_spacing_per_body_length": 0.01334
+      },
+      "B-1226": {
+        "native": "ParticleSystem_1226",
+        "region": "短尾",
+        "density": "Group_1166",
+        "donor": "B",
+        "source_sha256": "8c1c79d48febef35502db61f965ae32c0809ffb9f391358b54eca08465934570",
+        "emitter": "Object_1451",
+        "mask_vertices": 728,
+        "source_length_p10_p50_p90": [
+          0.0049239587970078,
+          0.032962366938591,
+          0.06799842268228531
+        ],
+        "native_neighbours": {
+          "neighbourhood_radius": 0.03152082487940788,
+          "local_system_count_p10_p50_p90": [
+            1,
+            1,
+            4
+          ],
+          "partners": {
+            "ParticleSystem_1218": 0.121,
+            "ParticleSystem_1217": 0.426,
+            "ParticleSystem_1214": 0.116,
+            "ParticleSystem_1219": 0.196
+          }
+        },
+        "real_guides": 1159,
+        "x_sides": [
+          577,
+          582
+        ],
+        "bounds_q05_q95": [
+          [
+            0.4189,
+            0.9124,
+            0.6895
+          ],
+          [
+            0.5747,
+            0.9887,
+            0.7595
+          ]
+        ],
+        "p90_root_spacing_per_body_length": 0.0044
+      },
+      "I-1185": {
+        "native": "ParticleSystem_1185",
+        "region": "双耳",
+        "density": "Group_1125",
+        "donor": "I",
+        "source_sha256": "ad2b8a393a8b0c258f655b0073f1ec8fd8b486e3d32cf1d90e4cf233ebf40049",
+        "emitter": "Object_1285",
+        "mask_vertices": 195,
+        "source_length_p10_p50_p90": [
+          0.02356309499591589,
+          0.030564972199499607,
+          0.036822609603405006
+        ],
+        "native_neighbours": {
+          "neighbourhood_radius": 0.02293705940246582,
+          "local_system_count_p10_p50_p90": [
+            1,
+            2,
+            3
+          ],
+          "partners": {
+            "ParticleSystem_1182": 0.778,
+            "ParticleSystem_1194": 0.184,
+            "ParticleSystem_1202": 0.117,
+            "ParticleSystem_1204": 0.129
+          }
+        },
+        "real_guides": 2600,
+        "x_sides": [
+          1221,
+          1379
+        ],
+        "bounds_q05_q95": [
+          [
+            0.2307,
+            0.1646,
+            0.8662
+          ],
+          [
+            0.7703,
+            0.1876,
+            0.922
+          ]
+        ],
+        "p90_root_spacing_per_body_length": 0.00342
+      },
+      "I-1187": {
+        "native": "ParticleSystem_1187",
+        "region": "腹侧与肋侧",
+        "density": "Group_1133",
+        "donor": "I",
+        "source_sha256": "ad2b8a393a8b0c258f655b0073f1ec8fd8b486e3d32cf1d90e4cf233ebf40049",
+        "emitter": "Object_1285",
+        "mask_vertices": 1533,
+        "source_length_p10_p50_p90": [
+          0.028167486004531384,
+          0.05510839819908142,
+          0.08423199132084848
+        ],
+        "native_neighbours": {
+          "neighbourhood_radius": 0.02293705940246582,
+          "local_system_count_p10_p50_p90": [
+            2,
+            2,
+            3
+          ],
+          "partners": {
+            "ParticleSystem_1200": 0.995
+          }
+        },
+        "real_guides": 2600,
+        "x_sides": [
+          1300,
+          1300
+        ],
+        "bounds_q05_q95": [
+          [
+            0.0897,
+            0.4671,
+            0.4489
+          ],
+          [
+            0.9107,
+            0.7317,
+            0.7617
+          ]
+        ],
+        "p90_root_spacing_per_body_length": 0.0187
+      },
+      "I-1193": {
+        "native": "ParticleSystem_1193",
+        "region": "前肢中下段",
+        "density": "Group_1128",
+        "donor": "I",
+        "source_sha256": "ad2b8a393a8b0c258f655b0073f1ec8fd8b486e3d32cf1d90e4cf233ebf40049",
+        "emitter": "Object_1285",
+        "mask_vertices": 3404,
+        "source_length_p10_p50_p90": [
+          0.047996795177459715,
+          0.06625651940703392,
+          0.09393967166543007
+        ],
+        "native_neighbours": {
+          "neighbourhood_radius": 0.02293705940246582,
+          "local_system_count_p10_p50_p90": [
+            1,
+            2,
+            3
+          ],
+          "partners": {
+            "ParticleSystem_1191": 0.414
+          }
+        },
+        "real_guides": 2600,
+        "x_sides": [
+          1300,
+          1300
+        ],
+        "bounds_q05_q95": [
+          [
+            0.0504,
+            0.3874,
+            0.0917
+          ],
+          [
+            0.9506,
+            0.4634,
+            0.6168
+          ]
+        ],
+        "p90_root_spacing_per_body_length": 0.01698
+      },
+      "I-1196": {
+        "native": "ParticleSystem_1196",
+        "region": "肩、背前段与上臂",
+        "density": "Group_1126",
+        "donor": "I",
+        "source_sha256": "ad2b8a393a8b0c258f655b0073f1ec8fd8b486e3d32cf1d90e4cf233ebf40049",
+        "emitter": "Object_1285",
+        "mask_vertices": 2668,
+        "source_length_p10_p50_p90": [
+          0.04446266517043114,
+          0.0568372905254364,
+          0.0746744729578495
+        ],
+        "native_neighbours": {
+          "neighbourhood_radius": 0.02293705940246582,
+          "local_system_count_p10_p50_p90": [
+            3,
+            3,
+            4
+          ],
+          "partners": {
+            "ParticleSystem_1195": 1.0,
+            "ParticleSystem_1197": 0.984
+          }
+        },
+        "real_guides": 2600,
+        "x_sides": [
+          1300,
+          1300
+        ],
+        "bounds_q05_q95": [
+          [
+            0.1138,
+            0.3083,
+            0.5652
+          ],
+          [
+            0.8849,
+            0.67,
+            0.9773
+          ]
+        ],
+        "p90_root_spacing_per_body_length": 0.01943
+      },
+      "I-1197": {
+        "native": "ParticleSystem_1197",
+        "region": "肩背与前胸外侧",
+        "density": "Group_1139",
+        "donor": "I",
+        "source_sha256": "ad2b8a393a8b0c258f655b0073f1ec8fd8b486e3d32cf1d90e4cf233ebf40049",
+        "emitter": "Object_1285",
+        "mask_vertices": 2670,
+        "source_length_p10_p50_p90": [
+          0.04556754417717457,
+          0.058226555585861206,
+          0.08420254811644555
+        ],
+        "native_neighbours": {
+          "neighbourhood_radius": 0.02293705940246582,
+          "local_system_count_p10_p50_p90": [
+            3,
+            3,
+            4
+          ],
+          "partners": {
+            "ParticleSystem_1195": 0.992,
+            "ParticleSystem_1196": 0.99
+          }
+        },
+        "real_guides": 2600,
+        "x_sides": [
+          1300,
+          1300
+        ],
+        "bounds_q05_q95": [
+          [
+            0.1343,
+            0.3241,
+            0.5986
+          ],
+          [
+            0.865,
+            0.6981,
+            0.9821
+          ]
+        ],
+        "p90_root_spacing_per_body_length": 0.01986
+      },
+      "I-1198": {
+        "native": "ParticleSystem_1198",
+        "region": "后小腿后缘",
+        "density": "Group_1144",
+        "donor": "I",
+        "source_sha256": "ad2b8a393a8b0c258f655b0073f1ec8fd8b486e3d32cf1d90e4cf233ebf40049",
+        "emitter": "Object_1285",
+        "mask_vertices": 1014,
+        "source_length_p10_p50_p90": [
+          0.08334785476326942,
+          0.10671722888946533,
+          0.13117011040449142
+        ],
+        "native_neighbours": {
+          "neighbourhood_radius": 0.02293705940246582,
+          "local_system_count_p10_p50_p90": [
+            2,
+            3,
+            3
+          ],
+          "partners": {
+            "ParticleSystem_1190": 0.905,
+            "ParticleSystem_1192": 0.906
+          }
+        },
+        "real_guides": 2600,
+        "x_sides": [
+          1300,
+          1300
+        ],
+        "bounds_q05_q95": [
+          [
+            0.0957,
+            0.8921,
+            0.1245
+          ],
+          [
+            0.9048,
+            0.9522,
+            0.6029
+          ]
+        ],
+        "p90_root_spacing_per_body_length": 0.01126
+      },
+      "I-1203": {
+        "native": "ParticleSystem_1203",
+        "region": "唇缘与吻部",
+        "density": "Group_1150",
+        "donor": "I",
+        "source_sha256": "ad2b8a393a8b0c258f655b0073f1ec8fd8b486e3d32cf1d90e4cf233ebf40049",
+        "emitter": "Object_1285",
+        "mask_vertices": 662,
+        "source_length_p10_p50_p90": [
+          0.0023132739355787636,
+          0.0038721709279343486,
+          0.006890949420630933
+        ],
+        "native_neighbours": {
+          "neighbourhood_radius": 0.02293705940246582,
+          "local_system_count_p10_p50_p90": [
+            2,
+            3,
+            4
+          ],
+          "partners": {
+            "ParticleSystem_1189": 0.498,
+            "ParticleSystem_1201": 1.0,
+            "ParticleSystem_1202": 0.477,
+            "ParticleSystem_1204": 0.205
+          }
+        },
+        "real_guides": 2330,
+        "x_sides": [
+          1162,
+          1168
+        ],
+        "bounds_q05_q95": [
+          [
+            0.3704,
+            0.0086,
+            0.7147
+          ],
+          [
+            0.6307,
+            0.0834,
+            0.8629
+          ]
+        ],
+        "p90_root_spacing_per_body_length": 0.00432
+      },
+      "I-1204": {
+        "native": "ParticleSystem_1204",
+        "region": "眼周与面颊",
+        "density": "Group_1152",
+        "donor": "I",
+        "source_sha256": "ad2b8a393a8b0c258f655b0073f1ec8fd8b486e3d32cf1d90e4cf233ebf40049",
+        "emitter": "Object_1285",
+        "mask_vertices": 604,
+        "source_length_p10_p50_p90": [
+          0.012739253230392933,
+          0.019271815195679665,
+          0.03330743573606015
+        ],
+        "native_neighbours": {
+          "neighbourhood_radius": 0.02293705940246582,
+          "local_system_count_p10_p50_p90": [
+            2,
+            2,
+            3
+          ],
+          "partners": {
+            "ParticleSystem_1201": 0.211,
+            "ParticleSystem_1202": 1.0
+          }
+        },
+        "real_guides": 2600,
+        "x_sides": [
+          1299,
+          1301
+        ],
+        "bounds_q05_q95": [
+          [
+            0.2962,
+            0.0837,
+            0.7676
+          ],
+          [
+            0.7012,
+            0.1577,
+            0.9074
+          ]
+        ],
+        "p90_root_spacing_per_body_length": 0.00702
+      },
+      "P-Beard_B": {
+        "native": "Panda_Hair_Beard_B",
+        "region": "双侧稀疏眼上触毛",
+        "density": "Hair_Beard_B_Density",
+        "donor": "P",
+        "source_sha256": "07e3e1f787412d96b324ac4fc33addfb642745951ad64dc4d7f4c5dd4f034228",
+        "emitter": "Panda_Body",
+        "mask_vertices": 24,
+        "source_length_p10_p50_p90": [
+          0.04897883161902428,
+          0.07344444468617439,
+          0.09611822664737701
+        ],
+        "native_neighbours": {
+          "neighbourhood_radius": 0.017571061849594116,
+          "local_system_count_p10_p50_p90": [
+            5,
+            5,
+            5
+          ],
+          "partners": {
+            "Panda_Hair_Body_C": 1.0,
+            "Panda_Hair_Head_B": 1.0,
+            "Panda_Hair_Head_C": 1.0,
+            "Panda_Hair_Head_E": 1.0
+          }
+        },
+        "real_guides": 6,
+        "x_sides": [
+          3,
+          3
+        ],
+        "bounds_q05_q95": [
+          [
+            0.4275,
+            0.043,
+            0.7278
+          ],
+          [
+            0.5724,
+            0.044,
+            0.733
+          ]
+        ],
+        "p90_root_spacing_per_body_length": 0.00192
+      },
+      "P-Head_B": {
+        "native": "Panda_Hair_Head_B",
+        "region": "前额与鼻梁",
+        "density": "Hair_Head_B_Density",
+        "donor": "P",
+        "source_sha256": "07e3e1f787412d96b324ac4fc33addfb642745951ad64dc4d7f4c5dd4f034228",
+        "emitter": "Panda_Body",
+        "mask_vertices": 1314,
+        "source_length_p10_p50_p90": [
+          0.0010680810315534472,
+          0.007288559572771192,
+          0.02005046829581261
+        ],
+        "native_neighbours": {
+          "neighbourhood_radius": 0.017571061849594116,
+          "local_system_count_p10_p50_p90": [
+            3,
+            4,
+            5
+          ],
+          "partners": {
+            "Panda_Hair_Body_C": 0.941,
+            "Panda_Hair_Beard_A": 0.112,
+            "Panda_Hair_Head_C": 0.993,
+            "Panda_Hair_Head_D": 0.285,
+            "Panda_Hair_Head_E": 0.234,
+            "Panda_Hair_Head_A": 0.213
+          }
+        },
+        "real_guides": 2600,
+        "x_sides": [
+          1300,
+          1300
+        ],
+        "bounds_q05_q95": [
+          [
+            0.3081,
+            0.0214,
+            0.5353
+          ],
+          [
+            0.6914,
+            0.132,
+            0.8777
+          ]
+        ],
+        "p90_root_spacing_per_body_length": 0.01024
+      }
+    },
+    "source_library": "zsy-cotw-bear-v4-t1/library-934185989fef",
+    "donors": {
+      "B": {
+        "source_sha256": "8c1c79d48febef35502db61f965ae32c0809ffb9f391358b54eca08465934570",
+        "guides_sha256": "94414d54325b4a05b189347e43afdc5f9f1b7a40367d7c850c398ef5166a24a2"
+      },
+      "I": {
+        "source_sha256": "ad2b8a393a8b0c258f655b0073f1ec8fd8b486e3d32cf1d90e4cf233ebf40049",
+        "guides_sha256": "2400bc309e33d196bcf6538b2ff77cfdf5c8238bc8cf21052c285a0d7bb3658c"
+      },
+      "P": {
+        "source_sha256": "07e3e1f787412d96b324ac4fc33addfb642745951ad64dc4d7f4c5dd4f034228",
+        "guides_sha256": "a56af20db2036eddfc3534bcfa03a17bb553bd06bbd62afd4b010968269f36ae"
+      }
+    }
+  },
+  "source_recipe": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/cotw-bear-v4-t2/tasks.json",
+  "source_recipe_sha256": "efe5edc31bfb76acb82f0200043c205aa267c4eed7f160c09ddd7944b07483c3",
+  "source_asset_metadata": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-001/asset.json",
+  "source_asset_metadata_sha256": "cf41ed1d23d04aa80b6d63d130f9d2251535e22f3bd88d040fd49ab575c40f29",
+  "source_verifier_reward": 1.0,
+  "runner": "recipes/copy_historical.sh",
+  "git_commit": "27ee140e0663683538d9b3443ed28e177a38a414",
+  "import_plan": "recipes/reviewed-products.json",
+  "source": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-001/result.blend",
+  "output_sha256": "eb748a2f4ce4b3a09fb815b1386ef3000ff2d8f01fb2ce888d58c8703d004ac6",
+  "preview_proof": {
+    "kind": "motion",
+    "video": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-001/previews/0992936ecde397a8abbc528a869b909cc94ecdb2b20a5b75790a79a78b15b029/motion.mp4",
+    "video_sha256": "0992936ecde397a8abbc528a869b909cc94ecdb2b20a5b75790a79a78b15b029",
+    "proof": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t2/cotw-bear-v4-t2-001/preview-receipt.json",
+    "proof_sha256": "e723e26b439dfbd19dc8ae39a69b02b220d074d6d3795f9baf281c2ee88dafbe",
+    "proof_type": "bear-receipt"
+  },
+  "source_delivery": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/cotw-bear-v4-t2/maker-run/products/cotw-bear-v4-t2-001/delivery.json",
+  "source_delivery_sha256": "d5d584eda351bac2dc4084a952ca826fb593afc8f905ac47edc47ba86a365cce"
+}

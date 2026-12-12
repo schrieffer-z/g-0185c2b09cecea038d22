@@ -1,0 +1,245 @@
+{
+  "schema_version": "fur-completed-product-v1",
+  "kind": "source-composition",
+  "description": "保留原始合成任务配方；本仓库使用固定指纹复制已有成品",
+  "original_specification": {
+    "id": "cotw-bear-v4-t1-52",
+    "body_id": "grizzly",
+    "body": "灰熊",
+    "entity": "grizzly_bear_male",
+    "variant": "grizzly_bear_male",
+    "white": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/cotw-bear-groom-40/starters/grizzly_bear_male/grizzly_bear_idle_grooming_01.blend",
+    "action": "grizzly_bear_idle_grooming_01",
+    "action_zh": "原地理毛",
+    "frames": [
+      0.0,
+      36.0
+    ],
+    "color": "C3",
+    "color_name": "浅色",
+    "donor": "P",
+    "white_sha256": "4745aa514dab19624e7a809e584359894c7ea51b8de93895e48e4cef8433aba9",
+    "starter_sha256": "30a7d54053e1ce31f6aac56ca3d1b24d1f62544e205b864ffbd6a08cc2d3eacf",
+    "maps": {
+      "grizzly_bear_male__Grizzly_Bear_Male": {
+        "image": "V4_COAT_m0_C3",
+        "material": "V4_COAT_m0_C3",
+        "uv": "UVMap",
+        "sha256": "e565acafd044992388981c6b340766de8bb62d4bc38bdd965f8810df94c97c9b",
+        "file": "grizzly-m0-C3.png",
+        "polygons": 9864
+      },
+      "grizzly_bear_male__Grizzly_Bear_Male.001": {
+        "image": "V4_COAT_m1_C3",
+        "material": "V4_COAT_m1_C3",
+        "uv": "UVMap",
+        "sha256": "b159ee9fef24a0f6d7e4956ab2221b0dd090bc844c22141809a782fbac17821f",
+        "file": "grizzly-m1-C3.png",
+        "polygons": 1698
+      }
+    },
+    "texture_variant": "spectacled_bear_female_leucistic",
+    "texture_sha256": "5699ad25e661856350adf9559a314bb3e22a797e2f13b6873e536703fb330990",
+    "donor_species": "大熊猫",
+    "donor_sha256": "07e3e1f787412d96b324ac4fc33addfb642745951ad64dc4d7f4c5dd4f034228",
+    "systems": {
+      "P-Beard_A": {
+        "native": "Panda_Hair_Beard_A",
+        "donor": "P",
+        "region": "唇缘与下颌",
+        "density": "Hair_Beard_A_Density",
+        "source_length_p10_p50_p90": [
+          0.016065372712910177,
+          0.028704109601676464,
+          0.03751226961612702
+        ]
+      },
+      "P-Beard_B": {
+        "native": "Panda_Hair_Beard_B",
+        "donor": "P",
+        "region": "双侧稀疏眼上触毛",
+        "density": "Hair_Beard_B_Density",
+        "source_length_p10_p50_p90": [
+          0.04897883161902428,
+          0.07344444468617439,
+          0.09611822664737701
+        ]
+      },
+      "P-Head_A": {
+        "native": "Panda_Hair_Head_A",
+        "donor": "P",
+        "region": "颊面",
+        "density": "Hair_Head_A_Density",
+        "source_length_p10_p50_p90": [
+          0.0034027095185592774,
+          0.02166810631752014,
+          0.05149634890258313
+        ]
+      },
+      "P-Head_B": {
+        "native": "Panda_Hair_Head_B",
+        "donor": "P",
+        "region": "前额与鼻梁",
+        "density": "Hair_Head_B_Density",
+        "source_length_p10_p50_p90": [
+          0.0010680810315534472,
+          0.007288559572771192,
+          0.02005046829581261
+        ]
+      },
+      "P-Head_C": {
+        "native": "Panda_Hair_Head_C",
+        "donor": "P",
+        "region": "脸颊与头部短底毛",
+        "density": "Hair_Head_A_Density",
+        "source_length_p10_p50_p90": [
+          0.0009344159218017012,
+          0.006241803057491779,
+          0.03287121057510376
+        ]
+      },
+      "P-Head_D": {
+        "native": "Panda_Hair_Head_D",
+        "donor": "P",
+        "region": "吻部",
+        "density": "Hair_Head_D_Density",
+        "source_length_p10_p50_p90": [
+          0.0014261933392845094,
+          0.008029385935515165,
+          0.016651540435850622
+        ]
+      },
+      "P-Head_E": {
+        "native": "Panda_Hair_Head_E",
+        "donor": "P",
+        "region": "眼周短毛",
+        "density": "Hair_Head_E_Density",
+        "source_length_p10_p50_p90": [
+          0.0006244062504265458,
+          0.004830025602132082,
+          0.010865687951445581
+        ]
+      },
+      "P-Ear_A": {
+        "native": "Panda_Hair_Ear_A",
+        "donor": "P",
+        "region": "双耳短层",
+        "density": "Hair_Ear_A_Density",
+        "source_length_p10_p50_p90": [
+          0.0012598743429407479,
+          0.008714436553418636,
+          0.01723445802927017
+        ]
+      },
+      "P-Ear_B": {
+        "native": "Panda_Hair_Ear_B",
+        "donor": "P",
+        "region": "双耳外层",
+        "density": "Hair_Ear_B_Density",
+        "source_length_p10_p50_p90": [
+          0.01216573417186737,
+          0.01896737329661846,
+          0.02959796190261841
+        ]
+      },
+      "P-Neck": {
+        "native": "Panda_Hair_Neck",
+        "donor": "P",
+        "region": "颈周",
+        "density": "Hair_Neck_Denstiy",
+        "source_length_p10_p50_p90": [
+          0.016060642339289187,
+          0.027646508067846298,
+          0.045218176767230035
+        ]
+      },
+      "P-Body_A": {
+        "native": "Panda_Hair_Body_A",
+        "donor": "P",
+        "region": "躯干上侧",
+        "density": "Hair_Body_A_Denstiy",
+        "source_length_p10_p50_p90": [
+          0.0033864691620692612,
+          0.02635170705616474,
+          0.05054041221737862
+        ]
+      },
+      "P-Body_B": {
+        "native": "Panda_Hair_Body_B",
+        "donor": "P",
+        "region": "腹部及两胁",
+        "density": "Hair_Body_B_Denstiy",
+        "source_length_p10_p50_p90": [
+          0.0061244117096066475,
+          0.03901601582765579,
+          0.08905680328607563
+        ]
+      },
+      "P-Body_C": {
+        "native": "Panda_Hair_Body_C",
+        "donor": "P",
+        "region": "多区散布的短底毛",
+        "density": "Hair_Body_C_Denstiy",
+        "source_length_p10_p50_p90": [
+          0.0013805563212372363,
+          0.013443008530884981,
+          0.04760099276900294
+        ]
+      },
+      "P-Leg_A": {
+        "native": "Panda_Hair_Leg_A",
+        "donor": "P",
+        "region": "前肢与肩根",
+        "density": "Hair_Leg_A_Density",
+        "source_length_p10_p50_p90": [
+          0.0032453104620799424,
+          0.024009522050619125,
+          0.053788715973496444
+        ]
+      },
+      "P-Leg_B": {
+        "native": "Panda_Hair_Leg_B",
+        "donor": "P",
+        "region": "后肢与髋部",
+        "density": "Hair_Leg_B_Density",
+        "source_length_p10_p50_p90": [
+          0.022613155469298363,
+          0.044661080464720726,
+          0.06983352899551393
+        ]
+      },
+      "P-Tail": {
+        "native": "Panda_Hair_Tail",
+        "donor": "P",
+        "region": "短尾",
+        "density": "Hair_Tail_Density",
+        "source_length_p10_p50_p90": [
+          0.030845877528190613,
+          0.04556040279567242,
+          0.06023518182337285
+        ]
+      }
+    },
+    "guide_sha256": "a56af20db2036eddfc3534bcfa03a17bb553bd06bbd62afd4b010968269f36ae"
+  },
+  "source_recipe": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/cotw-bear-v4-t1/tasks.json",
+  "source_recipe_sha256": "3ac7d89243e17f3e2afc297e7b4ef5dd48901fc2d47b0ca59e3d693f1e0a1016",
+  "source_asset_metadata": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-52/asset.json",
+  "source_asset_metadata_sha256": "702392e59c51b9e93eb807cfc962a9639933a08276c310537a0423f6cc8b0b3c",
+  "source_verifier_reward": 0.0,
+  "runner": "recipes/copy_historical.sh",
+  "git_commit": "27ee140e0663683538d9b3443ed28e177a38a414",
+  "import_plan": "recipes/reviewed-products.json",
+  "source": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-52/result.blend",
+  "output_sha256": "7e7458b436b6cfc732963b620fee5e4d8124eec0db0600838e99e68a03c71277",
+  "preview_proof": {
+    "kind": "motion",
+    "video": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-52/previews/ac7a7b11c5505ac0d75b3bbd8c9406df6d828aff9d0bf8bf0e188a0b5e551c29/motion.mp4",
+    "video_sha256": "ac7a7b11c5505ac0d75b3bbd8c9406df6d828aff9d0bf8bf0e188a0b5e551c29",
+    "proof": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-52/preview-receipt.json",
+    "proof_sha256": "921af61fe68f5b27c793c0aa250efadb4629b7f907bb59fe94dc35df686f8411",
+    "proof_type": "bear-receipt"
+  },
+  "source_delivery": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/cotw-bear-v4-t1/maker-run/products/cotw-bear-v4-t1-52/delivery.json",
+  "source_delivery_sha256": "81ab4f7ff023b44934405a5483d35ae2c17a7424a59986b859730b8041de82dd"
+}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Part 1 · 三变体配方 | Fur Animal Scaling</title>
+<link rel="stylesheet" href="part1.css">
+<script defer src="part1.js"></script>
+</head>
+<body>
+<header><a href="index.html" class="brand"><b>F</b><span>FUR ANIMAL SCALING<small>动物资产库</small></span></a>
+<nav><a href="index.html">返回资产库</a></nav></header>
+<main>
+<section class="title">
+<div><span class="kicker">PART 1　/　毛发种子 ≥ 2</span><h1>三变体配方</h1>
+<div class="steps">add_skin_color　→　add_fur　→　add_varience</div></div>
+<div class="stats" id="stats"></div>
+</section>
+<div class="bar"><div role="group" aria-label="切换视图"><button id="plans" aria-pressed="true">体型配方</button><button id="photos" aria-pressed="false">网络参考图</button></div>
+<div class="export"><button id="skill">执行版 Skill</button></div></div>
+<div class="filter">
+<select id="family" aria-label="动物大类"><option value="">全部大类</option></select>
+<select id="status" aria-label="状态"><option value="">全部状态</option><option value="ready">动作达标</option><option value="hold">待补动作</option><option value="review">原体型待复核</option><option value="flags">所有提醒</option></select>
+<input type="search" id="q" placeholder="搜动物、花色、配方 ID" aria-label="搜索">
+<span id="count" aria-live="polite"></span><div id="pages"></div>
+</div>
+<p id="note">正在读取配方…</p>
+<section id="content"></section>
+<footer></footer>
+</main>
+<dialog><div><strong id="caption"></strong><button id="close">关闭 ×</button></div><pre></pre></dialog>
+</body></html>

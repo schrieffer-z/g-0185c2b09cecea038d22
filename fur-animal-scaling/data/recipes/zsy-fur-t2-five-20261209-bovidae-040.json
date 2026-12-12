@@ -1,0 +1,804 @@
+{
+  "schema_version": "fur-completed-product-v1",
+  "kind": "source-composition",
+  "description": "保留原始合成任务配方；本仓库使用固定指纹复制已有成品",
+  "original_specification": {
+    "id": "bovidae-t2-040",
+    "profile": "bighorn_sheep",
+    "body_path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/tasks/fur-t2-five-families-20261209/bovidae/bighorn_sheep_female_piebald01/starter.blend",
+    "body_object": "bighorn_sheep_female_piebald01__Bighorn_Sheep_Body_Female",
+    "body_id": "97667234807c4e50b396cdd86f1588c289ff5ce133d1cbf352b2f6018e82092a",
+    "body_sha256": "cfa2df6c70d570c4642adc962c56ab40b6b34651294888c94980efab405caf07",
+    "rig": "bighorn_sheep_female_armature",
+    "coat": "bighorn_sheep_female_piebald01",
+    "reference_path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/tasks/fur-t2-five-families-20261209/bovidae/bighorn_sheep_female_piebald01/coat-reference.png",
+    "reference_sha256": "4aaf4e2fe3467f9f29aafb3abcbb7d0adb2df630684627cc4ff5531c28016915",
+    "action": "beceite_ibex_walk_fwd_35_lft",
+    "donors": [
+      {
+        "id": "cattle",
+        "path": "/mnt/nas_beijing/users/zhanghejia/blender_assets/atlas/.staging/55692/55692/电影级VFX动画高精度老黄牛/电影级VFX动画高精度老黄牛/JU0L419A0-Cattle-Blender/JU0L419A0_Cattle_Blender/JU0L419A0_Cattle_Walk_2.92.blend",
+        "sha256": "43cb626abf366a4dc0d1a6666ff94cb59ce6bfcbc9a7988923d59e2a87071313"
+      },
+      {
+        "id": "dairy",
+        "path": "/mnt/nas_beijing/users/zhanghejia/blender_assets/atlas/animals/atlas_0022/source/1.blend",
+        "sha256": "9e0e18e572465f274d08fc097bfda7e44149d8ecec0dcf0f17b78ea6d4f80e42"
+      },
+      {
+        "id": "goat",
+        "path": "/mnt/nas_beijing/users/zhanghejia/blender_assets/atlas/yunqiaonet/goat/Goat/JF0L219A3_Goat01_Blender/JF0L219A3_Goat01 WALK_2.92.blend",
+        "sha256": "46baad7fb0f07a6713bf1f13651cd022ad132b0e95105108e34ee9c35267c2a7"
+      },
+      {
+        "id": "ram",
+        "path": "/mnt/nas_beijing/users/zhanghejia/blender_assets/atlas/animals/atlas_0064/source/Bighorn/JF0N2N0J_OvisAmmon_Male_See_3.4.blend",
+        "sha256": "ca91456b036c9b217b20d86c445189ec7f2a018094d4102f04211d93e7645a7e"
+      },
+      {
+        "id": "serow",
+        "path": "/mnt/nas_beijing/users/zhanghejia/blender_assets/atlas/.staging/63808/63808/电影级VFX动画高精度山羊/电影级VFX动画高精度山羊/1/Serow.blend",
+        "sha256": "73b5e35a56025e47fa2ea076570d786ae75e1dd8fd98157b12a1437b172c01a5"
+      }
+    ],
+    "system_registry": {
+      "cattle/beard": {
+        "donor": "cattle",
+        "emitter": "Cattle_Body",
+        "system": "Cattle_Hair_Beard",
+        "settings": "Cattle_Hair_Beard",
+        "type": "PARTICLE_HAIR",
+        "density_group": "",
+        "invert_density": false,
+        "native_parents": 252,
+        "sampled_roots": 252,
+        "median_first_guide_step": 0.016729
+      },
+      "cattle/eyelash": {
+        "donor": "cattle",
+        "emitter": "Cattle_Body",
+        "system": "Cattle_Hair_Eyelash",
+        "settings": "Cattle_Hair_Eyelash",
+        "type": "PARTICLE_HAIR",
+        "density_group": "Cattle_Hair_Eyelash_Density",
+        "invert_density": false,
+        "native_parents": 410,
+        "sampled_roots": 410,
+        "median_first_guide_step": 0.01322
+      },
+      "cattle/leg_back": {
+        "donor": "cattle",
+        "emitter": "Cattle_Body",
+        "system": "Cattle_Hair_Leg_Back",
+        "settings": "Cattle_Hair_Leg_Back",
+        "type": "PARTICLE_HAIR",
+        "density_group": "Cattle_Hair_Leg_Back_Density",
+        "invert_density": false,
+        "native_parents": 12114,
+        "sampled_roots": 527,
+        "median_first_guide_step": 0.010224
+      },
+      "dairy/particlesettings": {
+        "donor": "dairy",
+        "emitter": "cow_a",
+        "system": "ParticleSettings",
+        "settings": "ParticleSettings",
+        "type": "PARTICLE_HAIR",
+        "density_group": "hair short density",
+        "invert_density": true,
+        "native_parents": 3782,
+        "sampled_roots": 541,
+        "median_first_guide_step": 0.008528
+      },
+      "goat/body_e": {
+        "donor": "goat",
+        "emitter": "Goat_Body.001",
+        "system": "Goat_Hair_Body_E",
+        "settings": "Goat_Hair_Body_E",
+        "type": "PARTICLE_HAIR",
+        "density_group": "Hair_Body_E_Density",
+        "invert_density": false,
+        "native_parents": 9895,
+        "sampled_roots": 521,
+        "median_first_guide_step": 0.005627
+      },
+      "goat/ear_b": {
+        "donor": "goat",
+        "emitter": "Goat_Body.001",
+        "system": "Goat_Hair_Ear_B",
+        "settings": "Goat_Hair_Ear_B",
+        "type": "PARTICLE_HAIR",
+        "density_group": "Hair_Ear_B_Density",
+        "invert_density": false,
+        "native_parents": 34962,
+        "sampled_roots": 515,
+        "median_first_guide_step": 0.001688
+      },
+      "goat/eyelash": {
+        "donor": "goat",
+        "emitter": "Goat_Body.001",
+        "system": "Goat_Hair_Eyelash",
+        "settings": "Goat_Hair_Eyelash",
+        "type": "PARTICLE_HAIR",
+        "density_group": "Hair_Eyelash_Density",
+        "invert_density": false,
+        "native_parents": 184,
+        "sampled_roots": 184,
+        "median_first_guide_step": 0.001646
+      },
+      "goat/foot": {
+        "donor": "goat",
+        "emitter": "Goat_Body.001",
+        "system": "Goat_Hair_Foot",
+        "settings": "Goat_Hair_Foot",
+        "type": "PARTICLE_HAIR",
+        "density_group": "Hair_Foot_Density",
+        "invert_density": false,
+        "native_parents": 13172,
+        "sampled_roots": 527,
+        "median_first_guide_step": 0.004108
+      },
+      "goat/head_a": {
+        "donor": "goat",
+        "emitter": "Goat_Body.001",
+        "system": "Goat_Hair_Head_A",
+        "settings": "Goat_Hair_Head_A",
+        "type": "PARTICLE_HAIR",
+        "density_group": "Hair_Head_A_Density",
+        "invert_density": false,
+        "native_parents": 22778,
+        "sampled_roots": 518,
+        "median_first_guide_step": 0.001493
+      },
+      "goat/head_c": {
+        "donor": "goat",
+        "emitter": "Goat_Body.001",
+        "system": "Goat_Hair_Head_C",
+        "settings": "Goat_Hair_Head_C",
+        "type": "PARTICLE_HAIR",
+        "density_group": "Hair_Head_C_Density",
+        "invert_density": false,
+        "native_parents": 1974,
+        "sampled_roots": 658,
+        "median_first_guide_step": 0.002752
+      },
+      "ram/body_b": {
+        "donor": "ram",
+        "emitter": "OvisAmmon_Male_Body",
+        "system": "OvisAmmon_Male_Hair_Body_B",
+        "settings": "OvisAmmon_Male_Hair_Body_B",
+        "type": "PARTICLE_HAIR",
+        "density_group": "OvisAmmon_Male_Hair_Body_B_Density",
+        "invert_density": false,
+        "native_parents": 26065,
+        "sampled_roots": 522,
+        "median_first_guide_step": 0.004358
+      },
+      "ram/body_c": {
+        "donor": "ram",
+        "emitter": "OvisAmmon_Male_Body",
+        "system": "OvisAmmon_Male_Hair_Body_C",
+        "settings": "OvisAmmon_Male_Hair_Body_C",
+        "type": "PARTICLE_HAIR",
+        "density_group": "OvisAmmon_Male_Hair_Body_C_Density",
+        "invert_density": false,
+        "native_parents": 13073,
+        "sampled_roots": 523,
+        "median_first_guide_step": 0.005082
+      },
+      "ram/body_d": {
+        "donor": "ram",
+        "emitter": "OvisAmmon_Male_Body",
+        "system": "OvisAmmon_Male_Hair_Body_D",
+        "settings": "OvisAmmon_Male_Hair_Body_D",
+        "type": "PARTICLE_HAIR",
+        "density_group": "OvisAmmon_Male_Hair_Body_D_Density",
+        "invert_density": false,
+        "native_parents": 13990,
+        "sampled_roots": 519,
+        "median_first_guide_step": 0.0028
+      },
+      "ram/ear": {
+        "donor": "ram",
+        "emitter": "OvisAmmon_Male_Body",
+        "system": "OvisAmmon_Male_Hair_Ear",
+        "settings": "OvisAmmon_Male_Hair_Ear",
+        "type": "PARTICLE_HAIR",
+        "density_group": "OvisAmmon_Male_Hair_Ear_Density",
+        "invert_density": false,
+        "native_parents": 2338,
+        "sampled_roots": 585,
+        "median_first_guide_step": 0.001862
+      },
+      "ram/leg_a": {
+        "donor": "ram",
+        "emitter": "OvisAmmon_Male_Body",
+        "system": "OvisAmmon_Male_Hair_Leg_A",
+        "settings": "OvisAmmon_Male_Hair_Leg_A",
+        "type": "PARTICLE_HAIR",
+        "density_group": "OvisAmmon_Male_Hair_Leg_A_Density",
+        "invert_density": false,
+        "native_parents": 26028,
+        "sampled_roots": 521,
+        "median_first_guide_step": 0.003867
+      },
+      "ram/neck_a": {
+        "donor": "ram",
+        "emitter": "OvisAmmon_Male_Body",
+        "system": "OvisAmmon_Male_Hair_Neck_A",
+        "settings": "OvisAmmon_Male_Hair_Neck_A",
+        "type": "PARTICLE_HAIR",
+        "density_group": "OvisAmmon_Male_Hair_Neck_A_Density",
+        "invert_density": false,
+        "native_parents": 33814,
+        "sampled_roots": 513,
+        "median_first_guide_step": 0.001804
+      },
+      "ram/neck_b": {
+        "donor": "ram",
+        "emitter": "OvisAmmon_Male_Body",
+        "system": "OvisAmmon_Male_Hair_Neck_B",
+        "settings": "OvisAmmon_Male_Hair_Neck_B",
+        "type": "PARTICLE_HAIR",
+        "density_group": "OvisAmmon_Male_Hair_Neck_B_Density",
+        "invert_density": false,
+        "native_parents": 4456,
+        "sampled_roots": 557,
+        "median_first_guide_step": 0.007761
+      },
+      "ram/neck_d": {
+        "donor": "ram",
+        "emitter": "OvisAmmon_Male_Body",
+        "system": "OvisAmmon_Male_Hair_Neck_D",
+        "settings": "OvisAmmon_Male_Hair_Neck_D",
+        "type": "PARTICLE_HAIR",
+        "density_group": "OvisAmmon_Male_Hair_Neck_D_Density",
+        "invert_density": false,
+        "native_parents": 24217,
+        "sampled_roots": 516,
+        "median_first_guide_step": 0.001491
+      },
+      "ram/tail": {
+        "donor": "ram",
+        "emitter": "OvisAmmon_Male_Body",
+        "system": "OvisAmmon_Male_Hair_Tail",
+        "settings": "OvisAmmon_Male_Hair_Tail",
+        "type": "PARTICLE_HAIR",
+        "density_group": "OvisAmmon_Male_Hair_Tail_Density",
+        "invert_density": false,
+        "native_parents": 552,
+        "sampled_roots": 552,
+        "median_first_guide_step": 0.004185
+      },
+      "serow/ear": {
+        "donor": "serow",
+        "emitter": "Serow",
+        "system": "Ear",
+        "type": "CURVES",
+        "native_parents": 46,
+        "sampled_roots": 46,
+        "native_points": 92
+      },
+      "serow/whiskers": {
+        "donor": "serow",
+        "emitter": "Serow",
+        "system": "Whiskers",
+        "type": "CURVES",
+        "native_parents": 126,
+        "sampled_roots": 126,
+        "native_points": 1890
+      }
+    },
+    "parts": [
+      {
+        "part": "poll_forehead",
+        "primary": "dairy/particlesettings",
+        "support": [],
+        "coverage_targets": {
+          "dairy/particlesettings": [
+            "forehead",
+            "poll"
+          ]
+        }
+      },
+      {
+        "part": "face_jaw",
+        "primary": "goat/head_c",
+        "support": [
+          "goat/head_a"
+        ],
+        "coverage_targets": {
+          "goat/head_c": [
+            "bridge"
+          ],
+          "goat/head_a": [
+            "bridge",
+            "cheeks",
+            "jaw"
+          ]
+        }
+      },
+      {
+        "part": "dorsal_neck_to_withers",
+        "primary": "ram/body_d",
+        "support": [
+          "ram/neck_b"
+        ],
+        "coverage_targets": {
+          "ram/body_d": [
+            "withers"
+          ],
+          "ram/neck_b": [
+            "nape",
+            "withers"
+          ]
+        }
+      },
+      {
+        "part": "throat_and_neck_sides",
+        "primary": "ram/neck_d",
+        "support": [
+          "ram/neck_a"
+        ],
+        "coverage_targets": {
+          "ram/neck_d": [
+            "throat"
+          ],
+          "ram/neck_a": [
+            "sides",
+            "throat"
+          ]
+        }
+      },
+      {
+        "part": "back_and_flanks",
+        "primary": "ram/body_b",
+        "support": [],
+        "coverage_targets": {
+          "ram/body_b": [
+            "back",
+            "flanks"
+          ]
+        }
+      },
+      {
+        "part": "sternum_belly",
+        "primary": "dairy/particlesettings",
+        "support": [],
+        "coverage_targets": {
+          "dairy/particlesettings": [
+            "sternum",
+            "ventrum"
+          ]
+        }
+      },
+      {
+        "part": "rump",
+        "primary": "goat/body_e",
+        "support": [],
+        "coverage_targets": {
+          "goat/body_e": [
+            "croup",
+            "lateral_rump"
+          ]
+        }
+      },
+      {
+        "part": "left_ear",
+        "primary": "ram/ear",
+        "support": [
+          "goat/ear_b"
+        ],
+        "coverage_targets": {
+          "ram/ear": [
+            "blade"
+          ],
+          "goat/ear_b": [
+            "base",
+            "blade"
+          ]
+        }
+      },
+      {
+        "part": "left_lid_fringe",
+        "primary": "goat/eyelash",
+        "support": [],
+        "coverage_targets": {
+          "goat/eyelash": [
+            "upper_lid"
+          ]
+        }
+      },
+      {
+        "part": "left_muzzle_vibrissae",
+        "primary": "cattle/beard",
+        "support": [],
+        "coverage_targets": {
+          "cattle/beard": [
+            "whisker_pad"
+          ]
+        }
+      },
+      {
+        "part": "left_fore_upper",
+        "primary": "ram/body_b",
+        "support": [
+          "ram/leg_a"
+        ],
+        "coverage_targets": {
+          "ram/body_b": [
+            "upper_arm"
+          ],
+          "ram/leg_a": [
+            "elbow",
+            "upper_arm"
+          ]
+        }
+      },
+      {
+        "part": "left_fore_lower",
+        "primary": "ram/leg_a",
+        "support": [],
+        "coverage_targets": {
+          "ram/leg_a": [
+            "cannon",
+            "carpus"
+          ]
+        }
+      },
+      {
+        "part": "left_fore_pastern",
+        "primary": "goat/foot",
+        "support": [],
+        "coverage_targets": {
+          "goat/foot": [
+            "coronet",
+            "fetlock"
+          ]
+        }
+      },
+      {
+        "part": "left_hind_upper",
+        "primary": "cattle/leg_back",
+        "support": [],
+        "coverage_targets": {
+          "cattle/leg_back": [
+            "stifle",
+            "thigh"
+          ]
+        }
+      },
+      {
+        "part": "left_hind_lower",
+        "primary": "cattle/leg_back",
+        "support": [],
+        "coverage_targets": {
+          "cattle/leg_back": [
+            "cannon",
+            "hock"
+          ]
+        }
+      },
+      {
+        "part": "left_hind_pastern",
+        "primary": "goat/foot",
+        "support": [],
+        "coverage_targets": {
+          "goat/foot": [
+            "coronet",
+            "fetlock"
+          ]
+        }
+      },
+      {
+        "part": "right_ear",
+        "primary": "serow/ear",
+        "support": [
+          "goat/ear_b"
+        ],
+        "coverage_targets": {
+          "serow/ear": [
+            "blade"
+          ],
+          "goat/ear_b": [
+            "base",
+            "blade"
+          ]
+        }
+      },
+      {
+        "part": "right_lid_fringe",
+        "primary": "cattle/eyelash",
+        "support": [],
+        "coverage_targets": {
+          "cattle/eyelash": [
+            "upper_lid"
+          ]
+        }
+      },
+      {
+        "part": "right_muzzle_vibrissae",
+        "primary": "serow/whiskers",
+        "support": [],
+        "coverage_targets": {
+          "serow/whiskers": [
+            "whisker_pad"
+          ]
+        }
+      },
+      {
+        "part": "right_fore_upper",
+        "primary": "ram/leg_a",
+        "support": [],
+        "coverage_targets": {
+          "ram/leg_a": [
+            "elbow",
+            "upper_arm"
+          ]
+        }
+      },
+      {
+        "part": "right_fore_lower",
+        "primary": "ram/leg_a",
+        "support": [],
+        "coverage_targets": {
+          "ram/leg_a": [
+            "cannon",
+            "carpus"
+          ]
+        }
+      },
+      {
+        "part": "right_fore_pastern",
+        "primary": "goat/foot",
+        "support": [],
+        "coverage_targets": {
+          "goat/foot": [
+            "coronet",
+            "fetlock"
+          ]
+        }
+      },
+      {
+        "part": "right_hind_upper",
+        "primary": "cattle/leg_back",
+        "support": [],
+        "coverage_targets": {
+          "cattle/leg_back": [
+            "stifle",
+            "thigh"
+          ]
+        }
+      },
+      {
+        "part": "right_hind_lower",
+        "primary": "cattle/leg_back",
+        "support": [],
+        "coverage_targets": {
+          "cattle/leg_back": [
+            "cannon",
+            "hock"
+          ]
+        }
+      },
+      {
+        "part": "right_hind_pastern",
+        "primary": "goat/foot",
+        "support": [],
+        "coverage_targets": {
+          "goat/foot": [
+            "coronet",
+            "fetlock"
+          ]
+        }
+      },
+      {
+        "part": "short_tail",
+        "primary": "ram/body_c",
+        "support": [
+          "ram/tail"
+        ],
+        "coverage_targets": {
+          "ram/body_c": [
+            "root"
+          ],
+          "ram/tail": [
+            "body",
+            "root",
+            "tip"
+          ]
+        }
+      }
+    ],
+    "required_parts": [
+      "poll_forehead",
+      "face_jaw",
+      "dorsal_neck_to_withers",
+      "throat_and_neck_sides",
+      "back_and_flanks",
+      "sternum_belly",
+      "rump",
+      "left_ear",
+      "left_lid_fringe",
+      "left_muzzle_vibrissae",
+      "left_fore_upper",
+      "left_fore_lower",
+      "left_fore_pastern",
+      "left_hind_upper",
+      "left_hind_lower",
+      "left_hind_pastern",
+      "right_ear",
+      "right_lid_fringe",
+      "right_muzzle_vibrissae",
+      "right_fore_upper",
+      "right_fore_lower",
+      "right_fore_pastern",
+      "right_hind_upper",
+      "right_hind_lower",
+      "right_hind_pastern",
+      "short_tail"
+    ],
+    "seams": [
+      [
+        "poll_forehead",
+        "face_jaw"
+      ],
+      [
+        "poll_forehead",
+        "dorsal_neck_to_withers"
+      ],
+      [
+        "face_jaw",
+        "throat_and_neck_sides"
+      ],
+      [
+        "dorsal_neck_to_withers",
+        "throat_and_neck_sides"
+      ],
+      [
+        "dorsal_neck_to_withers",
+        "back_and_flanks"
+      ],
+      [
+        "throat_and_neck_sides",
+        "sternum_belly"
+      ],
+      [
+        "back_and_flanks",
+        "sternum_belly"
+      ],
+      [
+        "back_and_flanks",
+        "rump"
+      ],
+      [
+        "rump",
+        "short_tail"
+      ],
+      [
+        "poll_forehead",
+        "left_ear"
+      ],
+      [
+        "face_jaw",
+        "left_ear"
+      ],
+      [
+        "face_jaw",
+        "left_muzzle_vibrissae"
+      ],
+      [
+        "face_jaw",
+        "left_lid_fringe"
+      ],
+      [
+        "back_and_flanks",
+        "left_fore_upper"
+      ],
+      [
+        "sternum_belly",
+        "left_fore_upper"
+      ],
+      [
+        "left_fore_upper",
+        "left_fore_lower"
+      ],
+      [
+        "left_fore_lower",
+        "left_fore_pastern"
+      ],
+      [
+        "rump",
+        "left_hind_upper"
+      ],
+      [
+        "sternum_belly",
+        "left_hind_upper"
+      ],
+      [
+        "left_hind_upper",
+        "left_hind_lower"
+      ],
+      [
+        "left_hind_lower",
+        "left_hind_pastern"
+      ],
+      [
+        "poll_forehead",
+        "right_ear"
+      ],
+      [
+        "face_jaw",
+        "right_ear"
+      ],
+      [
+        "face_jaw",
+        "right_muzzle_vibrissae"
+      ],
+      [
+        "face_jaw",
+        "right_lid_fringe"
+      ],
+      [
+        "back_and_flanks",
+        "right_fore_upper"
+      ],
+      [
+        "sternum_belly",
+        "right_fore_upper"
+      ],
+      [
+        "right_fore_upper",
+        "right_fore_lower"
+      ],
+      [
+        "right_fore_lower",
+        "right_fore_pastern"
+      ],
+      [
+        "rump",
+        "right_hind_upper"
+      ],
+      [
+        "sternum_belly",
+        "right_hind_upper"
+      ],
+      [
+        "right_hind_upper",
+        "right_hind_lower"
+      ],
+      [
+        "right_hind_lower",
+        "right_hind_pastern"
+      ]
+    ],
+    "natural_bare": [
+      "horn keratin from the skin collar outward",
+      "hoof walls, soles and cleft interiors",
+      "wet nose, nostril lumens and lip mucosa",
+      "eyeball, lid margin and ear canal opening",
+      "native bare genital, teat or perianal skin where present"
+    ],
+    "recipe_sha256": "f46c833e8ce4ed209421e6aca704ef5f25bc62d62294e6879eb1439026bbac45",
+    "instruction": "# bovidae-t2-040 | Regional fur transfer\nFit a mixed native groom to the bighorn sheep in the supplied starter. Use its bighorn_sheep_female_piebald01 coat and keep the original action beceite_ibex_walk_fwd_35_lft.\nThe compact sheep tail carries a continuous short coat to its tip. Groom the horn collar, with no roots on the horns. Keep the lip-pad tactile fringe sparse.\nClip each source to the homologous target patch listed for that layer. Use native parent guides, local flow, taper, length and clumping. Fit strand scale to the target body. Keep both sides anatomically continuous and allow the assigned donor differences. Limit support sources to missing subregions. Merge repeated uses of one native source on the receiving surface. Separate ear ornament, whiskers and lashes from the underlying short coat. Keep existing eyelash geometry where supplied. For muzzle vibrissae select long isolated cheek or lip-pad guides only. Never place roots on natural bare surfaces. Keep keratin boundaries crisp. Use the root UV to read the fitted diffuse texture shown in the reference. Keep the rest mesh, UVs, materials, rig, weights, horns and native action locked.\nRegional assignments\n- poll_forehead: dairy/particlesettings (forehead, poll)\n- face_jaw: goat/head_c (bridge), goat/head_a (bridge, cheeks, jaw)\n- dorsal_neck_to_withers: ram/body_d (withers), ram/neck_b (nape, withers)\n- throat_and_neck_sides: ram/neck_d (throat), ram/neck_a (sides, throat)\n- back_and_flanks: ram/body_b (back, flanks)\n- sternum_belly: dairy/particlesettings (sternum, ventrum)\n- rump: goat/body_e (croup, lateral_rump)\n- left_ear: ram/ear (blade), goat/ear_b (base, blade)\n- left_lid_fringe: goat/eyelash (upper_lid)\n- left_muzzle_vibrissae: cattle/beard (whisker_pad)\n- left_fore_upper: ram/body_b (upper_arm), ram/leg_a (elbow, upper_arm)\n- left_fore_lower: ram/leg_a (cannon, carpus)\n- left_fore_pastern: goat/foot (coronet, fetlock)\n- left_hind_upper: cattle/leg_back (stifle, thigh)\n- left_hind_lower: cattle/leg_back (cannon, hock)\n- left_hind_pastern: goat/foot (coronet, fetlock)\n- right_ear: serow/ear (blade), goat/ear_b (base, blade)\n- right_lid_fringe: cattle/eyelash (upper_lid)\n- right_muzzle_vibrissae: serow/whiskers (whisker_pad)\n- right_fore_upper: ram/leg_a (elbow, upper_arm)\n- right_fore_lower: ram/leg_a (cannon, carpus)\n- right_fore_pastern: goat/foot (coronet, fetlock)\n- right_hind_upper: cattle/leg_back (stifle, thigh)\n- right_hind_lower: cattle/leg_back (cannon, hock)\n- right_hind_pastern: goat/foot (coronet, fetlock)\n- short_tail: ram/body_c (root), ram/tail (body, root, tip)\nNatural bare surfaces: horn keratin from the skin collar outward, hoof walls, soles and cleft interiors, wet nose, nostril lumens and lip mucosa, eyeball, lid margin and ear canal opening, native bare genital, teat or perianal skin where present.\nInspect the stride or pose at rest and at maximum separation of the elbow, axilla, stifle, groin, hock, fetlock, ear and tail base. Calculate root density by target skin area for every region and measure its largest connected bare patch. Sample surface-connected bands on both sides of each listed seam, and measure bare-line length and seam width in both poses. Establish expected densities and seam tolerances from the selected donor homologues at the same normalized skin-area scale. Record the scale and sampled frames. Keep the opposed surfaces of the inner thigh and belly in separate geodesic sets, allowing them to meet only at the inguinal fold. Save a full-body view, a skin/hair segmentation view, close-ups of difficult borders and the packed result.",
+    "acceptance": "Inspect the stride or pose at rest and at maximum separation of the elbow, axilla, stifle, groin, hock, fetlock, ear and tail base. Calculate root density by target skin area for every region and measure its largest connected bare patch. Sample surface-connected bands on both sides of each listed seam, and measure bare-line length and seam width in both poses. Establish expected densities and seam tolerances from the selected donor homologues at the same normalized skin-area scale. Record the scale and sampled frames. Keep the opposed surfaces of the inner thigh and belly in separate geodesic sets, allowing them to meet only at the inguinal fold. Save a full-body view, a skin/hair segmentation view, close-ups of difficult borders and the packed result."
+  },
+  "source_recipe": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/fur-t2-five-families-20261209/bovidae/records.json",
+  "source_recipe_sha256": "fff60cc04379db58a42d3d744a934053997eb411248e5db11edfbb0856de88cb",
+  "source_asset_metadata": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/fur-t2-five-families-20261209/bovidae/zsy-fur-t2-five-20261209-bovidae-040/asset.json",
+  "source_asset_metadata_sha256": "d2ae64ff1ba14a5d9cc0cd9cac52917c98452afcdd5140ba000eb1052e57e4e6",
+  "source_verifier_reward": 1.0,
+  "runner": "recipes/copy_historical.sh",
+  "git_commit": "27ee140e0663683538d9b3443ed28e177a38a414",
+  "import_plan": "recipes/reviewed-products.json",
+  "source": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/fur-t2-five-families-20261209/bovidae/zsy-fur-t2-five-20261209-bovidae-040/result.blend",
+  "output_sha256": "eb4ed071570090f848cadf11e0484ca842197ecb7ff7f9602a2ff5433fc8dcf6",
+  "preview_proof": {
+    "kind": "motion",
+    "video": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/fur-t2-five-families-20261209/bovidae/zsy-fur-t2-five-20261209-bovidae-040/agent-render-gpu40-h51/motion.mp4",
+    "video_sha256": "88f9102dd6bc02d4b80c94dec2630595549f41151de0401f80b6b5e2a2d31dad",
+    "proof": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/fur-t2-five-families-20261209/bovidae/zsy-fur-t2-five-20261209-bovidae-040/agent-render-gpu40-h51/measurements.json",
+    "proof_sha256": "856bdb152a758e48318f1a687a6477b571a30838d27ae9e2bb1c68016df87ada",
+    "proof_type": "measurements"
+  }
+}

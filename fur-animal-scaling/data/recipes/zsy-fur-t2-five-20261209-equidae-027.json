@@ -1,0 +1,576 @@
+{
+  "schema_version": "fur-completed-product-v1",
+  "kind": "source-composition",
+  "description": "保留原始合成任务配方；本仓库使用固定指纹复制已有成品",
+  "original_specification": {
+    "id": "equidae-t2-027",
+    "profile": "donkey-or-zebra",
+    "body_id": "6f0591c0e2953285e90534bd985967fb53100143569236ee5ecdddb07ef6ef8e",
+    "body_path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/tasks/fur-t2-five-families-20261209/equidae/male_zebra/starter.blend",
+    "body_sha256": "4178fb9f7cb6d1d16113682ad3764d53030b9538a051890847abfeb119c1cc31",
+    "body_object": "Body Zebra Male",
+    "rig": "Zebra Male",
+    "reference_path": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/tasks/fur-t2-five-families-20261209/equidae/male_zebra/coat-reference.png",
+    "reference_sha256": "7014974076ed85f50f4f5e22d2910ef45e420bdfee5fc3eb28709360ca73964a",
+    "action": "Zebra_Walk Turn Right 1_32)",
+    "coat": "BaseColor+A_zebra male_Low Zebra___BaseColor+A.png",
+    "donors": [
+      {
+        "id": "horse",
+        "path": "/mnt/nas_beijing/users/zhanghejia/blender_assets/atlas/.staging/74497/74497/电影级VFX动画高精度白马/电影级VFX动画高精度白马/uploads_files_4541587_JW0N4600_Horse_White_Blender/JW0N4600_Horse_White_Blender/JW0N4600_Horse_White_Run_3.5.0.blend",
+        "sha256": "172ce14e76841690d86d1994e08cc238ff46e2be6c020a8c0873c76a514653ee",
+        "bytes": 332989484
+      },
+      {
+        "id": "zebra",
+        "path": "/mnt/nas_beijing/users/zhanghejia/blender_assets/atlas/.staging/78080/78080/电影级VFX动画高精度斑马Blend模型/电影级VFX动画高精度斑马Blend模型/JF0N2N0D_Zebra_Blender/JF0N2N0D_Zebra01_360_3.4.0.blend",
+        "sha256": "aa66c62c4beb226c12865d2b4cfa1a196fe87a759411b7b5c0bbacf046443d48",
+        "bytes": 105955825
+      }
+    ],
+    "parts": [
+      {
+        "part": "face",
+        "primary": "zebra/Zebra01_Head_Hair01",
+        "support": [],
+        "coverage_targets": {
+          "zebra/Zebra01_Head_Hair01": [
+            "forehead",
+            "left cheek",
+            "right cheek"
+          ]
+        }
+      },
+      {
+        "part": "dry_muzzle",
+        "primary": "zebra/Zebra01_Face_Hair",
+        "support": [],
+        "coverage_targets": {
+          "zebra/Zebra01_Face_Hair": [
+            "dry nasal bridge",
+            "left haired rim",
+            "right haired rim"
+          ]
+        }
+      },
+      {
+        "part": "muzzle_vibrissae",
+        "primary": "zebra/Zebra01_Beard_Hair01",
+        "support": [],
+        "coverage_targets": {
+          "zebra/Zebra01_Beard_Hair01": [
+            "left lip pad",
+            "right lip pad"
+          ]
+        }
+      },
+      {
+        "part": "left_ear",
+        "primary": "zebra/Zebra01_Ear_Hair02",
+        "support": [
+          "zebra/Zebra01_Ear_Hair04"
+        ],
+        "coverage_targets": {
+          "zebra/Zebra01_Ear_Hair02": [
+            "distal blade",
+            "ear base",
+            "middle blade"
+          ],
+          "zebra/Zebra01_Ear_Hair04": [
+            "distal blade",
+            "ear base",
+            "middle blade",
+            "short ear foundation"
+          ]
+        }
+      },
+      {
+        "part": "right_ear",
+        "primary": "zebra/Zebra01_Ear_Hair04",
+        "support": [],
+        "coverage_targets": {
+          "zebra/Zebra01_Ear_Hair04": [
+            "distal blade",
+            "ear base",
+            "middle blade",
+            "short ear foundation"
+          ]
+        }
+      },
+      {
+        "part": "neck_sides",
+        "primary": "zebra/Zebra01_Body_Hair",
+        "support": [],
+        "coverage_targets": {
+          "zebra/Zebra01_Body_Hair": [
+            "middle neck",
+            "poll end",
+            "shoulder end"
+          ]
+        }
+      },
+      {
+        "part": "mane_crest",
+        "primary": "zebra/Zebra01_Mane_Hair01",
+        "support": [],
+        "coverage_targets": {
+          "zebra/Zebra01_Mane_Hair01": [
+            "mid crest",
+            "poll crest",
+            "withers end"
+          ]
+        }
+      },
+      {
+        "part": "back_and_barrel",
+        "primary": "horse/Horse_White_Hair_Body_B",
+        "support": [],
+        "coverage_targets": {
+          "horse/Horse_White_Hair_Body_B": [
+            "dorsal midline",
+            "left barrel",
+            "right barrel",
+            "shoulder edge"
+          ]
+        }
+      },
+      {
+        "part": "belly",
+        "primary": "horse/Horse_White_Hair_Body_B",
+        "support": [],
+        "coverage_targets": {
+          "horse/Horse_White_Hair_Body_B": [
+            "ventral abdomen"
+          ]
+        }
+      },
+      {
+        "part": "croup",
+        "primary": "zebra/Zebra01_Body_Hair",
+        "support": [],
+        "coverage_targets": {
+          "zebra/Zebra01_Body_Hair": [
+            "pelvic flank",
+            "tail-root junction"
+          ]
+        }
+      },
+      {
+        "part": "left_fore_leg",
+        "primary": "zebra/Zebra01_Leg_Hair",
+        "support": [],
+        "coverage_targets": {
+          "zebra/Zebra01_Leg_Hair": [
+            "cannon skin",
+            "forearm and knee",
+            "pastern above coronet",
+            "upper limb"
+          ]
+        }
+      },
+      {
+        "part": "left_hind_leg",
+        "primary": "horse/Horse_White_Hair_Body_A",
+        "support": [],
+        "coverage_targets": {
+          "horse/Horse_White_Hair_Body_A": [
+            "cannon skin",
+            "gaskin and hock",
+            "pastern above coronet",
+            "upper limb"
+          ]
+        }
+      },
+      {
+        "part": "right_fore_leg",
+        "primary": "zebra/Zebra01_Leg_Hair",
+        "support": [],
+        "coverage_targets": {
+          "zebra/Zebra01_Leg_Hair": [
+            "cannon skin",
+            "forearm and knee",
+            "pastern above coronet",
+            "upper limb"
+          ]
+        }
+      },
+      {
+        "part": "right_hind_leg",
+        "primary": "horse/Horse_White_Hair_Body_B",
+        "support": [],
+        "coverage_targets": {
+          "horse/Horse_White_Hair_Body_B": [
+            "cannon skin",
+            "gaskin and hock",
+            "pastern above coronet",
+            "upper limb"
+          ]
+        }
+      },
+      {
+        "part": "short_tail_shaft",
+        "primary": "zebra/Zebra01_Body_Hair",
+        "support": [],
+        "coverage_targets": {
+          "zebra/Zebra01_Body_Hair": [
+            "distal shaft",
+            "middle shaft",
+            "proximal dock"
+          ]
+        }
+      },
+      {
+        "part": "tail_furnishing",
+        "primary": "horse/Horse_White_Hair_Tail_A",
+        "support": [],
+        "coverage_targets": {
+          "horse/Horse_White_Hair_Tail_A": [
+            "long terminal switch"
+          ]
+        }
+      }
+    ],
+    "required_parts": [
+      "face",
+      "dry_muzzle",
+      "muzzle_vibrissae",
+      "left_ear",
+      "right_ear",
+      "neck_sides",
+      "mane_crest",
+      "back_and_barrel",
+      "belly",
+      "croup",
+      "left_fore_leg",
+      "left_hind_leg",
+      "right_fore_leg",
+      "right_hind_leg",
+      "short_tail_shaft",
+      "tail_furnishing"
+    ],
+    "seams": [
+      [
+        "face",
+        "dry_muzzle"
+      ],
+      [
+        "dry_muzzle",
+        "muzzle_vibrissae"
+      ],
+      [
+        "face",
+        "left_ear"
+      ],
+      [
+        "face",
+        "right_ear"
+      ],
+      [
+        "face",
+        "neck_sides"
+      ],
+      [
+        "face",
+        "mane_crest"
+      ],
+      [
+        "neck_sides",
+        "mane_crest"
+      ],
+      [
+        "neck_sides",
+        "back_and_barrel"
+      ],
+      [
+        "mane_crest",
+        "back_and_barrel"
+      ],
+      [
+        "back_and_barrel",
+        "belly"
+      ],
+      [
+        "back_and_barrel",
+        "croup"
+      ],
+      [
+        "croup",
+        "short_tail_shaft"
+      ],
+      [
+        "short_tail_shaft",
+        "tail_furnishing"
+      ],
+      [
+        "back_and_barrel",
+        "left_fore_leg"
+      ],
+      [
+        "belly",
+        "left_fore_leg"
+      ],
+      [
+        "croup",
+        "left_hind_leg"
+      ],
+      [
+        "belly",
+        "left_hind_leg"
+      ],
+      [
+        "back_and_barrel",
+        "right_fore_leg"
+      ],
+      [
+        "belly",
+        "right_fore_leg"
+      ],
+      [
+        "croup",
+        "right_hind_leg"
+      ],
+      [
+        "belly",
+        "right_hind_leg"
+      ]
+    ],
+    "natural_bare": [
+      "hoof horn and soles below each coronary band",
+      "eyeballs, eyelid margins and inner ear canal openings",
+      "nostril cavities, wet nostril rims and lip mucosa",
+      "anogenital mucosa and naturally exposed skin"
+    ],
+    "recipe_sha256": "373961b78e16c44b763fd034a02d57d1b425a191da02961d946b2e05dc31cc0b",
+    "system_registry": {
+      "horse/Horse_White_Hair_Body_A": {
+        "donor": "horse",
+        "emitter": "Horse_White_Body",
+        "system": "Horse_White_Hair_Body_A",
+        "settings": "Horse_White_Hair_Body_A",
+        "type": "PARTICLE_HAIR",
+        "density_group": "Horse_White_Hair_Body_Density",
+        "invert_density": false,
+        "native_parents": 47114,
+        "anchored_parents_above_mask_threshold": 47073,
+        "rooted_faces": 20518,
+        "native_guide_chord_quantiles": [
+          0.038509476967157216,
+          0.039680287971990594,
+          0.03997396691917067
+        ],
+        "sampled_guide_sha256": "622ba699f5e8c2fd15f74a6291239e7a57080fe0edc7da8e9a367b538ba4e1fc",
+        "source_face_barycentric_sha256": "3e3a17bd22a5c1ebe7f47a69eec997b222b8bee82634c1b15076e0d75c9d68a7"
+      },
+      "horse/Horse_White_Hair_Body_B": {
+        "donor": "horse",
+        "emitter": "Horse_White_Body",
+        "system": "Horse_White_Hair_Body_B",
+        "settings": "Horse_White_Hair_Body_B",
+        "type": "PARTICLE_HAIR",
+        "density_group": "Horse_White_Hair_Body_Density",
+        "invert_density": false,
+        "native_parents": 47114,
+        "anchored_parents_above_mask_threshold": 47073,
+        "rooted_faces": 20518,
+        "native_guide_chord_quantiles": [
+          0.005891835836508127,
+          0.005935803712680749,
+          0.005984365311915632
+        ],
+        "sampled_guide_sha256": "558c723232e77fc9b4cc10270af773c6bc1df5f785803abb07d695bbc3901799",
+        "source_face_barycentric_sha256": "3e3a17bd22a5c1ebe7f47a69eec997b222b8bee82634c1b15076e0d75c9d68a7"
+      },
+      "horse/Horse_White_Hair_Tail_A": {
+        "donor": "horse",
+        "emitter": "Horse_White_Body",
+        "system": "Horse_White_Hair_Tail_A",
+        "settings": "Horse_White_Hair_Tail_A",
+        "type": "PARTICLE_HAIR",
+        "density_group": "Horse_White_Hair_Tail_A_Density",
+        "invert_density": false,
+        "native_parents": 384,
+        "anchored_parents_above_mask_threshold": 383,
+        "rooted_faces": 237,
+        "native_guide_chord_quantiles": [
+          0.2448189405126386,
+          0.32851892442105235,
+          0.6725456349651255
+        ],
+        "sampled_guide_sha256": "b7cb1c43465f52f3cb65a60acbbfe87aef6ed6d61e199e7e6a254b030a1e8276",
+        "source_face_barycentric_sha256": "f049e107c0e800b77fcc5883797a03c9c2a3cf66bde1a8451d0b18d0f5843b4e"
+      },
+      "zebra/Zebra01_Beard_Hair01": {
+        "donor": "zebra",
+        "emitter": "Zebra01_Body",
+        "system": "Zebra01_Beard_Hair01",
+        "settings": "Zebra01_Beard_Hair01",
+        "type": "PARTICLE_HAIR",
+        "density_group": "Zebra01_Beard_Hair01",
+        "invert_density": false,
+        "native_parents": 360,
+        "anchored_parents_above_mask_threshold": 350,
+        "rooted_faces": 237,
+        "native_guide_chord_quantiles": [
+          0.038555497108929734,
+          0.06614420186803102,
+          0.10324795505094339
+        ],
+        "sampled_guide_sha256": "5da90846cb41d8f2ac7a6bc1e99afaa5255278a0ea59ae2f43829b6c961b6a79",
+        "source_face_barycentric_sha256": "49cb6da79db0939cc685ec6cc62574eeef71f702bd8b579dea24423dd05ebd9c"
+      },
+      "zebra/Zebra01_Body_Hair": {
+        "donor": "zebra",
+        "emitter": "Zebra01_Body",
+        "system": "Zebra01_Body_Hair",
+        "settings": "Zebra01_Body_Hair",
+        "type": "PARTICLE_HAIR",
+        "density_group": "Zebra01_Body_Hair",
+        "invert_density": false,
+        "native_parents": 15827,
+        "anchored_parents_above_mask_threshold": 15366,
+        "rooted_faces": 4475,
+        "native_guide_chord_quantiles": [
+          0.01969473537839696,
+          0.020056594953387893,
+          0.02013912967428441
+        ],
+        "sampled_guide_sha256": "92c427205425b5fd5207f0905432a6cedf96b3cf31941df14215d7112ed7e1d2",
+        "source_face_barycentric_sha256": "6286e758fc78c75b0a0438c4a4e4f4af17ab4a5ac86bee0a0b4f65d3cba42395"
+      },
+      "zebra/Zebra01_Ear_Hair02": {
+        "donor": "zebra",
+        "emitter": "Zebra01_Body",
+        "system": "Zebra01_Ear_Hair02",
+        "settings": "Zebra01_Ear_Hair02",
+        "type": "PARTICLE_HAIR",
+        "density_group": "Zebra01_Ear_Hair02",
+        "invert_density": false,
+        "native_parents": 834,
+        "anchored_parents_above_mask_threshold": 688,
+        "rooted_faces": 166,
+        "native_guide_chord_quantiles": [
+          0.01738755545406068,
+          0.03258861195643499,
+          0.05442620336393132
+        ],
+        "sampled_guide_sha256": "a0a864c4fac5f231973013cda47ddad1fe90b7ea2a07aa686ca7c9126691fb89",
+        "source_face_barycentric_sha256": "d91f4daf1672b1239d9a95ebbbc4264c7407f70500f475b96f91a373c126ac6c"
+      },
+      "zebra/Zebra01_Ear_Hair04": {
+        "donor": "zebra",
+        "emitter": "Zebra01_Body",
+        "system": "Zebra01_Ear_Hair04",
+        "settings": "Zebra01_Ear_Hair04",
+        "type": "PARTICLE_HAIR",
+        "density_group": "Zebra01_Ear_Hair04",
+        "invert_density": false,
+        "native_parents": 4536,
+        "anchored_parents_above_mask_threshold": 3962,
+        "rooted_faces": 248,
+        "native_guide_chord_quantiles": [
+          0.00738185362483768,
+          0.009196214575411657,
+          0.010446311380166808
+        ],
+        "sampled_guide_sha256": "cdfa65f02b0df9ffaf4bd31ccd52a3d5db92b2d57a9d9012a5205e40527a3c2b",
+        "source_face_barycentric_sha256": "af93624af4bd61454d20bc5f59aca246a27409ea6ee235ff60f27077256584bc"
+      },
+      "zebra/Zebra01_Face_Hair": {
+        "donor": "zebra",
+        "emitter": "Zebra01_Body",
+        "system": "Zebra01_Face_Hair",
+        "settings": "Zebra01_Face_Hair",
+        "type": "PARTICLE_HAIR",
+        "density_group": "Zebra01_Face_Hair",
+        "invert_density": false,
+        "native_parents": 6393,
+        "anchored_parents_above_mask_threshold": 4269,
+        "rooted_faces": 898,
+        "native_guide_chord_quantiles": [
+          0.004315750160429473,
+          0.005497177262578664,
+          0.00782667124482342
+        ],
+        "sampled_guide_sha256": "938e8f2b93cd567c38bd1cc9da6d27e048e2b35e3d9ea100cc7fdf40801856cf",
+        "source_face_barycentric_sha256": "d764e46a1b8d05a05fc0843ca31138b2132b0bd71ffc92479ecac7dac124b8df"
+      },
+      "zebra/Zebra01_Head_Hair01": {
+        "donor": "zebra",
+        "emitter": "Zebra01_Body",
+        "system": "Zebra01_Head_Hair01",
+        "settings": "Zebra01_Head_Hair01",
+        "type": "PARTICLE_HAIR",
+        "density_group": "Zebra01_Head_Hair01",
+        "invert_density": false,
+        "native_parents": 4525,
+        "anchored_parents_above_mask_threshold": 4124,
+        "rooted_faces": 1223,
+        "native_guide_chord_quantiles": [
+          0.01025778958048036,
+          0.011295944238475039,
+          0.011378876424633613
+        ],
+        "sampled_guide_sha256": "2070c21a562fb0d76b6c46b2fe2300baf4b4fd5315733ffceec1b7140d798f61",
+        "source_face_barycentric_sha256": "becb5c2ea0271b890789ea4ff619babdb27903fd317fa753f0c22a7dceeea40b"
+      },
+      "zebra/Zebra01_Leg_Hair": {
+        "donor": "zebra",
+        "emitter": "Zebra01_Body",
+        "system": "Zebra01_Leg_Hair",
+        "settings": "Zebra01_Leg_Hair",
+        "type": "PARTICLE_HAIR",
+        "density_group": "Zebra01_Leg_Hair",
+        "invert_density": false,
+        "native_parents": 18391,
+        "anchored_parents_above_mask_threshold": 18074,
+        "rooted_faces": 3940,
+        "native_guide_chord_quantiles": [
+          0.010260527841245374,
+          0.010751366226093392,
+          0.011297390076896478
+        ],
+        "sampled_guide_sha256": "16332f61a691adfc6447ad15cf802eba666fd09d4bc1550fc9d5af976985f1cd",
+        "source_face_barycentric_sha256": "e1d27446e08d391ff5515846b34ea69a7597fbc1d851505ecf03e9551b20f100"
+      },
+      "zebra/Zebra01_Mane_Hair01": {
+        "donor": "zebra",
+        "emitter": "Zebra01_Body",
+        "system": "Zebra01_Mane_Hair01",
+        "settings": "Zebra01_Mane_Hair01",
+        "type": "PARTICLE_HAIR",
+        "density_group": "Zebra01_Mane_Hair01",
+        "invert_density": false,
+        "native_parents": 735,
+        "anchored_parents_above_mask_threshold": 731,
+        "rooted_faces": 190,
+        "native_guide_chord_quantiles": [
+          0.08895383665978966,
+          0.13260235879015542,
+          0.15519434769178678
+        ],
+        "sampled_guide_sha256": "d21b0ce682a52f9df51b6fc4c4d9cef144e80df2d9f0c53c17b09daeda836e09",
+        "source_face_barycentric_sha256": "f6bcd95b82c0a9f1c79dad5f44a2ce0bc76a6b3f669ee6dbb233915cd2dd6533"
+      }
+    },
+    "instruction": "Build an editable mixed groom on the adult male zebra in the starter. Preserve the fitted coat shown in the PNG identified by recipe.reference.file and the original rig action 'Zebra_Walk Turn Right 1_32)'. Retain the original skin, its UVs, material, weights and timing. Match strand pigment to the target at the root UV, including both sides of every stripe or color boundary.\n\nFollow the zebra stripes through the cheek, shoulder, lower limbs and tail. Preserve the short shaft and keep the terminal switch distinct. Place the mane on the dorsal crest from poll to withers. Feather only the narrow junction into the neck coat. Use the actual donor guides listed below, clipping each source to homologous skin. Plant longer ear layers over a short foundation where the recipe specifies one. Keep muzzle whiskers sparse and separate from the short coat. Merge repeated source IDs into one planting plan, matching direction and density across each boundary. Limit each support system to uncovered targets.\n\n- face — primary zebra/Zebra01_Head_Hair01.\n- dry muzzle — primary zebra/Zebra01_Face_Hair.\n- muzzle vibrissae — primary zebra/Zebra01_Beard_Hair01.\n- left ear — primary zebra/Zebra01_Ear_Hair02, support zebra/Zebra01_Ear_Hair04.\n- right ear — primary zebra/Zebra01_Ear_Hair04.\n- neck sides — primary zebra/Zebra01_Body_Hair.\n- mane crest — primary zebra/Zebra01_Mane_Hair01.\n- back and barrel — primary horse/Horse_White_Hair_Body_B.\n- belly — primary horse/Horse_White_Hair_Body_B.\n- croup — primary zebra/Zebra01_Body_Hair.\n- left fore leg — primary zebra/Zebra01_Leg_Hair.\n- left hind leg — primary horse/Horse_White_Hair_Body_A.\n- right fore leg — primary zebra/Zebra01_Leg_Hair.\n- right hind leg — primary horse/Horse_White_Hair_Body_B.\n- short tail shaft — primary zebra/Zebra01_Body_Hair.\n- tail furnishing — primary horse/Horse_White_Hair_Tail_A.\n\nMeasure donor-relative root density per skin area and the largest connected bald patch in each listed region. Follow the mesh surface through the elbow and groin folds, with separate bands on opposing surfaces. At rest and at the assigned action frame that opens each boundary most, measure bare line length and seam width in units normalized to body length. Inspect the poll, both pinnae, withers, four coronary bands, rump-to-dock transition and tail tip. Save skin-versus-hair views and report the donor patch, sampling area, frame and measurements.",
+    "acceptance": "Measure donor-relative root density per skin area and the largest connected bald patch in each listed region. Follow the mesh surface through the elbow and groin folds, with separate bands on opposing surfaces. At rest and at the assigned action frame that opens each boundary most, measure bare line length and seam width in units normalized to body length. Inspect the poll, both pinnae, withers, four coronary bands, rump-to-dock transition and tail tip. Save skin-versus-hair views and report the donor patch, sampling area, frame and measurements."
+  },
+  "source_recipe": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/fur-t2-five-families-20261209/equidae/records.json",
+  "source_recipe_sha256": "4d0be07a5428b75d956ffa686c21cd1965451a5afd924df1a30d82fbbff6f0a6",
+  "source_asset_metadata": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/fur-t2-five-families-20261209/equidae/zsy-fur-t2-five-20261209-equidae-027/asset.json",
+  "source_asset_metadata_sha256": "2338e7de8b2ab2bf1c525160bc37a9bddf4c118f854a791e01ef38980c1a25ea",
+  "source_verifier_reward": 1.0,
+  "runner": "recipes/copy_historical.sh",
+  "git_commit": "27ee140e0663683538d9b3443ed28e177a38a414",
+  "import_plan": "recipes/reviewed-products.json",
+  "source": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/fur-t2-five-families-20261209/equidae/zsy-fur-t2-five-20261209-equidae-027/result.blend",
+  "output_sha256": "aeafa96199a828a79de4ec2e8bb82f8d1422964bfd3ab24821a02f09b3870a68",
+  "preview_proof": {
+    "kind": "motion",
+    "video": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/fur-t2-five-families-20261209/equidae/zsy-fur-t2-five-20261209-equidae-027/agent-render-gpu40-h53/motion.mp4",
+    "video_sha256": "c79db78be03769e3eee3a362c124856474a19f4c776cacecd5dc3c2a02133f05",
+    "proof": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/fur-t2-five-families-20261209/equidae/zsy-fur-t2-five-20261209-equidae-027/agent-render-gpu40-h53/measurements.json",
+    "proof_sha256": "dcec0efa95847b3311f48aeb550ebc0a64c6c032e03faa91256711d72ea61dfb",
+    "proof_type": "measurements"
+  }
+}

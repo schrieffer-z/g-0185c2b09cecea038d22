@@ -1,0 +1,322 @@
+{
+  "schema_version": "fur-completed-product-v1",
+  "kind": "source-composition",
+  "description": "保留原始合成任务配方；本仓库使用固定指纹复制已有成品",
+  "original_specification": {
+    "id": "cotw-bear-v4-t1-14",
+    "body_id": "black-standard",
+    "body": "美洲黑熊常规体",
+    "entity": "black_bear_female",
+    "variant": "black_bear_female",
+    "white": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/cotw-bear-groom-40/starters/black_bear_female/bear_run_fwd_01.blend",
+    "action": "bear_run_fwd_01",
+    "action_zh": "向前奔跑",
+    "frames": [
+      0.0,
+      10.399999618530273
+    ],
+    "color": "C5",
+    "color_name": "花斑",
+    "donor": "I",
+    "white_sha256": "1bc2e7e229e18eddb4f1f2eef17d6fe8063db8a127aa803dcec4593ce17d297a",
+    "starter_sha256": "1befd13753e1d16bf48b96fccd8a1ed2ea53eb5accb2b5bc53e1b8e8831deed3",
+    "maps": {
+      "black_bear_female__black_bear_female": {
+        "image": "V4_COAT_m0_C5",
+        "material": "V4_COAT_m0_C5",
+        "uv": "UVMap",
+        "sha256": "8dea43b80d80c9234c026450be6d402293fcd8ea9bb9f5302bbe331bfc2cdd2e",
+        "file": "black-standard-m0-C5.png",
+        "polygons": 8140
+      },
+      "black_bear_female__black_bear_female.001": {
+        "image": "V4_COAT_m1_C5",
+        "material": "V4_COAT_m1_C5",
+        "uv": "UVMap",
+        "sha256": "1851553e2b7b023cd0163423d2dd492acd4d5b046d882ccc38fb016848da352b",
+        "file": "black-standard-m1-C5.png",
+        "polygons": 3094
+      }
+    },
+    "texture_variant": "spectacled_bear_female_piebald",
+    "texture_sha256": "3df3174020d256e75850a0caf15b85ca798cf22a8808d75415c0fec0a30de8c6",
+    "donor_species": "北极熊",
+    "donor_sha256": "ad2b8a393a8b0c258f655b0073f1ec8fd8b486e3d32cf1d90e4cf233ebf40049",
+    "systems": {
+      "I-1182": {
+        "native": "ParticleSystem_1182",
+        "donor": "I",
+        "region": "双耳",
+        "density": "Group_1124",
+        "source_length_p10_p50_p90": [
+          0.010160358250141143,
+          0.014981852378696203,
+          0.021945579908788208
+        ]
+      },
+      "I-1183": {
+        "native": "ParticleSystem_1183",
+        "donor": "I",
+        "region": "尾部",
+        "density": "Group_1129",
+        "source_length_p10_p50_p90": [
+          0.03811994045972824,
+          0.052635591477155685,
+          0.06868254095315933
+        ]
+      },
+      "I-1184": {
+        "native": "ParticleSystem_1184",
+        "donor": "I",
+        "region": "尾部",
+        "density": "Group_1129",
+        "source_length_p10_p50_p90": [
+          0.04509016312658787,
+          0.06815500184893608,
+          0.08947840332984924
+        ]
+      },
+      "I-1185": {
+        "native": "ParticleSystem_1185",
+        "donor": "I",
+        "region": "双耳",
+        "density": "Group_1125",
+        "source_length_p10_p50_p90": [
+          0.02356309499591589,
+          0.030564972199499607,
+          0.036822609603405006
+        ]
+      },
+      "I-1186": {
+        "native": "ParticleSystem_1186",
+        "donor": "I",
+        "region": "四足趾背",
+        "density": "Group_1132",
+        "source_length_p10_p50_p90": [
+          0.033963415399193765,
+          0.050012554973363876,
+          0.06787504255771637
+        ]
+      },
+      "I-1187": {
+        "native": "ParticleSystem_1187",
+        "donor": "I",
+        "region": "腹侧与肋侧",
+        "density": "Group_1133",
+        "source_length_p10_p50_p90": [
+          0.028167486004531384,
+          0.05510839819908142,
+          0.08423199132084848
+        ]
+      },
+      "I-1188": {
+        "native": "ParticleSystem_1188",
+        "donor": "I",
+        "region": "臀背",
+        "density": "Group_1143",
+        "source_length_p10_p50_p90": [
+          0.038343903794884684,
+          0.05653361417353153,
+          0.07774636149406436
+        ]
+      },
+      "I-1189": {
+        "native": "ParticleSystem_1189",
+        "donor": "I",
+        "region": "下唇与颌尖",
+        "density": "Group_1138",
+        "source_length_p10_p50_p90": [
+          0.0034699576906859876,
+          0.005640275776386261,
+          0.00889682359993458
+        ]
+      },
+      "I-1190": {
+        "native": "ParticleSystem_1190",
+        "donor": "I",
+        "region": "髋部与后肢",
+        "density": "Group_1127",
+        "source_length_p10_p50_p90": [
+          0.031205260567367075,
+          0.06374971568584442,
+          0.10822491124272347
+        ]
+      },
+      "I-1191": {
+        "native": "ParticleSystem_1191",
+        "donor": "I",
+        "region": "前小腿前缘",
+        "density": "Group_1140",
+        "source_length_p10_p50_p90": [
+          0.04697653092443943,
+          0.059572482481598854,
+          0.08219916000962257
+        ]
+      },
+      "I-1192": {
+        "native": "ParticleSystem_1192",
+        "donor": "I",
+        "region": "髋部与后肢",
+        "density": "Group_1127",
+        "source_length_p10_p50_p90": [
+          0.061205485463142396,
+          0.08521175757050514,
+          0.13344808816909792
+        ]
+      },
+      "I-1193": {
+        "native": "ParticleSystem_1193",
+        "donor": "I",
+        "region": "前肢中下段",
+        "density": "Group_1128",
+        "source_length_p10_p50_p90": [
+          0.047996795177459715,
+          0.06625651940703392,
+          0.09393967166543007
+        ]
+      },
+      "I-1194": {
+        "native": "ParticleSystem_1194",
+        "donor": "I",
+        "region": "颈周",
+        "density": "Group_1131",
+        "source_length_p10_p50_p90": [
+          0.030342322029173373,
+          0.048958830535411835,
+          0.07955800443887712
+        ]
+      },
+      "I-1195": {
+        "native": "ParticleSystem_1195",
+        "donor": "I",
+        "region": "肩、背前段与上臂",
+        "density": "Group_1126",
+        "source_length_p10_p50_p90": [
+          0.015028625726699829,
+          0.03767167218029499,
+          0.06186996139585972
+        ]
+      },
+      "I-1196": {
+        "native": "ParticleSystem_1196",
+        "donor": "I",
+        "region": "肩、背前段与上臂",
+        "density": "Group_1126",
+        "source_length_p10_p50_p90": [
+          0.04446266517043114,
+          0.0568372905254364,
+          0.0746744729578495
+        ]
+      },
+      "I-1197": {
+        "native": "ParticleSystem_1197",
+        "donor": "I",
+        "region": "肩背与前胸外侧",
+        "density": "Group_1139",
+        "source_length_p10_p50_p90": [
+          0.04556754417717457,
+          0.058226555585861206,
+          0.08420254811644555
+        ]
+      },
+      "I-1198": {
+        "native": "ParticleSystem_1198",
+        "donor": "I",
+        "region": "后小腿后缘",
+        "density": "Group_1144",
+        "source_length_p10_p50_p90": [
+          0.08334785476326942,
+          0.10671722888946533,
+          0.13117011040449142
+        ]
+      },
+      "I-1199": {
+        "native": "ParticleSystem_1199",
+        "donor": "I",
+        "region": "胸前下缘",
+        "density": "Group_1145",
+        "source_length_p10_p50_p90": [
+          0.06311310604214668,
+          0.08572730049490929,
+          0.11298103928565979
+        ]
+      },
+      "I-1200": {
+        "native": "ParticleSystem_1200",
+        "donor": "I",
+        "region": "腹侧与肋侧",
+        "density": "Group_1133",
+        "source_length_p10_p50_p90": [
+          0.06955264508724213,
+          0.08446181565523148,
+          0.100581693649292
+        ]
+      },
+      "I-1201": {
+        "native": "ParticleSystem_1201",
+        "donor": "I",
+        "region": "吻部",
+        "density": "Group_1135",
+        "source_length_p10_p50_p90": [
+          0.0027290944941341876,
+          0.004941431572660804,
+          0.008466675691306592
+        ]
+      },
+      "I-1202": {
+        "native": "ParticleSystem_1202",
+        "donor": "I",
+        "region": "前脸与鼻梁",
+        "density": "Group_1134",
+        "source_length_p10_p50_p90": [
+          0.0015161366085521878,
+          0.0103167868219316,
+          0.028808900713920595
+        ]
+      },
+      "I-1203": {
+        "native": "ParticleSystem_1203",
+        "donor": "I",
+        "region": "唇缘与吻部",
+        "density": "Group_1150",
+        "source_length_p10_p50_p90": [
+          0.0023132739355787636,
+          0.0038721709279343486,
+          0.006890949420630933
+        ]
+      },
+      "I-1204": {
+        "native": "ParticleSystem_1204",
+        "donor": "I",
+        "region": "眼周与面颊",
+        "density": "Group_1152",
+        "source_length_p10_p50_p90": [
+          0.012739253230392933,
+          0.019271815195679665,
+          0.03330743573606015
+        ]
+      }
+    },
+    "guide_sha256": "2400bc309e33d196bcf6538b2ff77cfdf5c8238bc8cf21052c285a0d7bb3658c"
+  },
+  "source_recipe": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/cotw-bear-v4-t1/tasks.json",
+  "source_recipe_sha256": "3ac7d89243e17f3e2afc297e7b4ef5dd48901fc2d47b0ca59e3d693f1e0a1016",
+  "source_asset_metadata": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-14/asset.json",
+  "source_asset_metadata_sha256": "6d221979dbba2ead8681462e825250f0de37c0e87562c81b77156b25441146d4",
+  "source_verifier_reward": 0.0,
+  "runner": "recipes/copy_historical.sh",
+  "git_commit": "27ee140e0663683538d9b3443ed28e177a38a414",
+  "import_plan": "recipes/reviewed-products.json",
+  "source": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-14/result.blend",
+  "output_sha256": "033cfe16f009b6532f4f3362d8a17c05c6d329354ecb1300e50ce55a30671e29",
+  "preview_proof": {
+    "kind": "motion",
+    "video": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-14/previews/32d3b9e561ee2b40b5a1af80a19dd1410c98f2b7365d4ea810c1c9b8b5b88d18/motion.mp4",
+    "video_sha256": "32d3b9e561ee2b40b5a1af80a19dd1410c98f2b7365d4ea810c1c9b8b5b88d18",
+    "proof": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/to_be_reviewed/cotw-bear-v4-t1/cotw-bear-v4-t1-14/preview-receipt.json",
+    "proof_sha256": "cc93588b51bec5d1fc60fc0a7b1994c62be930657496f71e7307dc59104b9f41",
+    "proof_type": "bear-receipt"
+  },
+  "source_delivery": "/mnt/nas_beijing/users/zhangshuyi/ultra_3d_bench/assest/cotw-bear-v4-t1/maker-run/products/cotw-bear-v4-t1-14/delivery.json",
+  "source_delivery_sha256": "567e2bbaad8ba8d561a0e70a93b1defad1c440b0b56021ce0ca2d907f306a034"
+}
