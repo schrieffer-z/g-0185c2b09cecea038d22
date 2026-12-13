@@ -80,3 +80,11 @@
  .rubric-shell header span{font-size:11px}
  .rubric-shell h1{font-size:18px}
 }
+.r-files{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin-top:10px;color:#526b5d;font-size:13px;line-height:1.55}
+.r-files button{padding:6px 11px}
+.r-files [hidden],.rubric-shell [hidden],#rubric-dashboard [hidden]{display:none}
+#file-status{font-size:13px;margin:8px 0;overflow-wrap:anywhere}
+#file-hint{flex:1 1 290px}
+.r-offline header span{color:#225237;letter-spacing:.06em}
+.r-screen .local-video{font-size:14px;padding:9px}
+.rubric-shell .r-discard:not([hidden]){display:block;margin:5px auto 0;padding:5px;font-size:13px;border:none}

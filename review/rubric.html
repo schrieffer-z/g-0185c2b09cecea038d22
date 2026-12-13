@@ -3,14 +3,25 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noimageindex"><meta name="referrer" content="no-referrer">
 <title>Rubric 审核 · Ultra 3D</title>
-<link rel="stylesheet" href="review.css?v=e8967d89"><link rel="stylesheet" href="rubric.css?v=direct2">
-<script defer src="api.js?v=2"></script><script defer src="rubric.js?v=direct2"></script>
+<link rel="stylesheet" href="review.css?v=e8967d89"><link rel="stylesheet" href="rubric.css?v=offline1">
+<script defer src="api.js?v=offline1"></script><script defer src="rubric-csv.js?v=offline1"></script>
+<script defer src="rubric-bundle.js?v=offline1"></script><script defer src="rubric.js?v=offline1"></script>
+<script defer src="rubric-page.js?v=offline1"></script>
 </head>
 <body><main class="shell rubric-shell">
 <header><span>Ultra 3D</span><h1>Rubric 审核</h1><a id="back" href="admin#rubric" hidden>返回管理页</a></header>
 <p id="load" role="status">正在读取判据与审核进度…</p>
 <div id="workspace" hidden>
   <div class="r-head"><div><h2 id="title"></h2><p class="r-meta" id="meta"></p></div><div id="totals"></div></div>
+  <div class="r-files">
+    <div class="r-buttons">
+      <button id="offline-download">下载离线 HTML</button>
+      <button id="csv-export">导出 CSV</button><button id="csv-import">导入 CSV</button>
+      <input type="file" id="csv-file" accept=".csv,text/csv" hidden>
+    </div>
+    <span id="file-hint"></span>
+  </div>
+  <p id="file-status" class="r-status" role="status"></p>
   <nav class="r-controls">
     <label><span>选择判据</span><select id="pick" aria-label="选择判据"></select></label>
     <div class="r-buttons"><button id="prev">上一条</button><button id="next">下一条</button><button id="pending" class="primary">下一条待审</button></div>

@@ -4,9 +4,10 @@
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <title>任务分发与统计 · 动物审核</title>
 <link rel="stylesheet" href="review.css?v=4af4a8ff"><link rel="stylesheet" href="admin.css?v=fb79c000">
-<link rel="stylesheet" href="rubric.css?v=direct2">
-<script defer src="api.js?v=2"></script><script defer src="admin.js?v=b1684419"></script>
-<script defer src="rubric-admin.js?v=direct2"></script>
+<link rel="stylesheet" href="rubric.css?v=offline1">
+<script defer src="api.js?v=offline1"></script><script defer src="admin.js?v=b1684419"></script>
+<script defer src="rubric-csv.js?v=offline1"></script><script defer src="rubric-bundle.js?v=offline1"></script>
+<script defer src="rubric-admin.js?v=offline1"></script>
 </head><body><main class="shell">
 <header><span>Ultra 3D</span><h1>任务分发与统计</h1></header>
 <form id="login"><label>管理密钥 <input id="key" type="password" autocomplete="off" required></label><button>进入后台</button></form>
@@ -29,6 +30,7 @@
 <div id="rubric-dashboard" hidden>
   <div class="r-head"><h2>Rubric 审核</h2><button id="rubric-refresh">刷新</button></div>
   <p class="r-status" id="rubric-status" role="status"></p>
+  <p class="status">从题库下载全部判据，也可以在下方分发记录中下载个人离线页。审核后将 CSV 导入对应分发。</p>
   <div id="r-packs"></div>
   <section>
     <h2>从实验导入</h2>

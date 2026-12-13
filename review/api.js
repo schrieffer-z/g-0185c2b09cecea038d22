@@ -15,7 +15,7 @@ async function reviewAPI(op, token, fields = {}) {
   const host = await reviewHost();
   const rubric = op.startsWith('rubric_');
   const headers = {'Content-Type': 'application/json'};
-  if (op === 'rubric_import') headers.Authorization = 'Bearer '+token;
+  if (op === 'rubric_import' || op === 'rubric_csv_import') headers.Authorization = 'Bearer '+token;
   let response;
   try {
     response = await fetch(host + '/api/animal-review'+(rubric?'/rubric':''), {

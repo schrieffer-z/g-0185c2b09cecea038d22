@@ -1,20 +1,21 @@
 'use strict';
-(async()=>{
+function startRubric(data,online){
   const $=id=>document.getElementById(id);
   const el=(tag,text,cls='')=>{const n=document.createElement(tag);n.className=cls;if(text!==undefined)n.textContent=text;return n};
   const button=(text,fn,cls='')=>{const b=el('button',text,cls);b.type='button';b.onclick=fn;return b};
-  const params=new URLSearchParams(location.hash.slice(1));
-  const pack=params.get('pack'), preview=!!pack, models=['neon','astra'], titles={neon:'Neon',astra:'Astra'};
-  const token=preview?sessionStorage.getItem('review-admin'):params.get('assignment');
+  const models=RubricCSV.models,titles={neon:'Neon',astra:'Astra'};
+  const preview=!!online?.preview;
   $('back').hidden=!preview;
-  if(!token)throw Error(preview?'请先登录管理页，再打开题库。':'请使用完整的个人审核链接。');
-  const data=await reviewAPI(preview?'rubric_preview':'rubric_open',token,preview?{pack}:{});
-  const host=await reviewHost();
+  function report(text,error=false){
+    $('file-status').textContent=text;
+    $('file-status').classList.toggle('error',error);
+  }
+  data.answers=Object.assign(Object.create(null),data.answers);
+  const local=online?null:localRubric(data,report);
   const {rows,candidates,revisions}=data;
-  const answers=Object.assign(Object.create(null),data.answers);
+  const answers=data.answers;
   const complete=(row,m)=>!!answers[row.id]?.[m];
-  const available=models.filter(m=>candidates[m]);
-  const pending=row=>available.some(m=>!complete(row,m));
+  const pending=row=>models.some(m=>candidates[m]&&!complete(row,m));
   let index=Math.max(0,rows.findIndex(pending));
   const drafts=new Map(), saving=new Set();
   const currentDraft=(row,m)=>{
@@ -25,6 +26,11 @@
     }
     return drafts.get(key);
   };
+  if(local){
+    document.body.classList.add('r-offline');
+    document.querySelector('header span').textContent='Ultra 3D · 离线';
+    document.title='离线审核 · '+data.title;
+  }
   $('title').textContent=data.title;
   $('meta').textContent=[preview?'题库预览 · 只读':data.name,data.task,data.version,
     data.pending?data.pending+' 个编写问题待确认':null].filter(Boolean).join(' · ');
@@ -44,15 +50,32 @@
     }
     item.setAttribute('aria-label',label);
     item.onerror=()=>{if(screen.contains(item))screen.replaceChildren(button('加载失败，重试',()=>media(screen,path,label)))};
-    screen.replaceChildren(item);item.src=host+path;
+    screen.replaceChildren(item);item.src=local?local.media(path):online.host+path;
   }
-  for(const m of models){
+  function displayCandidate(m){
     const c=candidates[m],box=$(m);
     const label=box.querySelector('small');
     label.textContent=c?(c.candidate_sha256?'成品 ':'视频 ')+(c.candidate_sha256||c.media).slice(0,8):'待就绪';
     label.title=c?.candidate_sha256||c?.media||'';
-    media(box.querySelector('.r-screen'),c?.url,titles[m]);
+    const screen=box.querySelector('.r-screen');
+    if(c||!local)return media(screen,c?.url,titles[m]);
+    const input=el('input');input.type='file';input.accept='.mp4,video/mp4';input.hidden=true;
+    const choose=button('选择 '+titles[m]+' MP4',()=>input.click(),'local-video');
+    input.onchange=async()=>{
+      const file=input.files[0];input.value='';
+      if(!file)return;
+      choose.disabled=true;choose.textContent='正在校验…';
+      try{
+        report('');
+        await local.attach(m,file);
+        for(const row of rows)drafts.delete(m+':'+row.id);
+        displayCandidate(m);drawAnswer(m);updateNav();
+      }catch(error){report(error.message,true)}
+      finally{choose.disabled=false;choose.textContent='选择 '+titles[m]+' MP4'}
+    };
+    screen.replaceChildren(choose,input);
   }
+  for(const m of models)displayCandidate(m);
   function reference(row){
     const tracks=row.evidence.map((e,i)=>[e.url,'特写 '+(i+1),e.label]);
     if(data.reference)tracks.push([data.reference,'全身动作','题目参考视频']);
@@ -71,11 +94,6 @@
   }
   function donePath(row,d){
     return d.choices.length && (d.choices[0]||d.choices.length===row.targets.length);
-  }
-  function valueOf(row,choices){
-    if(row.kind==='defect')return choices[0];
-    if(row.kind==='data')return !choices[0];
-    return choices[0]?1:choices[1]?0.5:0;
   }
   function label(row,value){
     return (row.kind==='levels'?'value':'defect')+' = '+value;
@@ -104,7 +122,7 @@
     const status=el('p','','r-answer-status');
     container.append(status);
     if(!c||preview||!row.questions){
-      status.textContent=!c?'成品到达后可作答':preview?'预览模式，请从个人链接作答':'待翻译';
+      status.textContent=!c?(local?'选择本机视频后可作答':'成品到达后可作答'):preview?'预览模式，请从个人链接作答':'待翻译';
       return;
     }
     const note=el('textarea');note.rows=2;note.maxLength=2000;note.value=d.note;note.disabled=lock;
@@ -112,25 +130,34 @@
     const send=button('',async()=>{
       saving.add(m);d.error='';drawAnswer(m);updateNav();
       try{
-        const saved=await reviewAPI('rubric_submit',token,{
+        const entry={
           id:row.id,model:m,choices:d.choices,note:d.note,media:c.media,candidate_sha256:c.candidate_sha256,
           rev:old?.rev??revisions[row.id]?.[m]??0
-        });
-        (answers[row.id]??={})[m]=saved;
+        };
+        if(local){
+          local.save(entry);
+          local.remember(m);
+        }else{
+          const saved=await online.submit(entry);
+          (answers[row.id]??={})[m]=saved;
+          (revisions[row.id]??={})[m]=saved.rev;
+        }
         drafts.delete(m+':'+row.id);
       }catch(e){d.error=e.message}
       finally{saving.delete(m);drawAnswer(m);updateNav()}
     },'primary save');
+    const discard=button('取消修改',()=>{drafts.delete(m+':'+row.id);drawAnswer(m)},'r-discard');
     function update(){
       const ready=donePath(row,d),unchanged=old&&old.note===d.note&&String(old.choices)===String(d.choices);
+      discard.hidden=lock||!!unchanged||(!old&&!d.choices.length&&!d.note);
       send.disabled=lock||!ready||!!unchanged;
       send.textContent=lock?'保存中…':unchanged?'已保存':(old?'更新 ':'保存 ')+titles[m]+' 判断';
       status.classList.toggle('error',!!d.error);
       status.textContent=d.error||(unchanged?'已保存 · '+label(row,old.verdict):
-        ready?'待保存 · '+label(row,valueOf(row,d.choices)):d.choices.length?'请继续回答下一档':'待作答');
+        ready?'待保存 · '+label(row,RubricCSV.verdict(row,d.choices)):d.choices.length?'请继续回答下一档':'待作答');
     }
     note.oninput=()=>{d.note=note.value;update()};
-    container.append(note,send);update();
+    container.append(note,send,discard);update();
   }
   function updateNav(){
     $('totals').replaceChildren(...models.map(m=>el('span',titles[m]+'　'+rows.filter(row=>complete(row,m)).length+' / '+rows.length)));
@@ -147,7 +174,8 @@
     $('pending').disabled=!!saving.size||!rows.some((row,i)=>i!==index&&pending(row));
     $('result').textContent=preview?'当前为只读预览。分发后，每条判据可分别保存 Neon 与 Astra 的判断。':
       rows.every(r=>models.every(m=>complete(r,m)))?'本组两份成品均已审核完成。':
-      available.length<2?'尚未到达的成品保持未判。刷新页面可加载新成品。':'两份判断分别保存，切换判据时未保存的选择仅保留在本页。';
+      local?'分别保存两份判断。重新打开时，请重新选择之前从本机添加的同一份视频。':
+      models.some(m=>!candidates[m])?'尚未到达的成品保持未判。刷新页面可加载新成品。':'两份判断分别保存，切换判据时未保存的选择仅保留在本页。';
   }
   function show(i){
     index=i;
@@ -174,6 +202,58 @@
   $('pending').onclick=()=>{
     for(let n=1;n<rows.length;n++){const i=(index+n)%rows.length;if(pending(rows[i])){show(i);return}}
   };
+  function unsaved(){
+    for(const [i,row] of rows.entries()){
+      for(const m of models){
+        const d=drafts.get(m+':'+row.id),old=answers[row.id]?.[m];
+        if(d&&(String(old?.choices||[])!==String(d.choices)||(old?.note||'')!==d.note))return {i,m};
+      }
+    }
+  }
+  window.addEventListener('beforeunload',e=>{
+    if(unsaved()||saving.size){e.preventDefault();e.returnValue=''}
+  });
+  const download=$('offline-download'),sendCSV=$('csv-export'),loadCSV=$('csv-import'),input=$('csv-file');
+  download.hidden=!!local;
+  download.disabled=rows.some(r=>!r.questions);
+  loadCSV.hidden=preview;
+  $('file-hint').textContent=local?'离线作答仅保存在本机，关闭或换电脑前请导出 CSV。导入时跳过未答项。':
+    preview?'下载后可离线作答。CSV 模板每条判据按模型分两行。':'导入会写入本次分发。空白项保留原状，verdict 根据答案计算。';
+  async function files(fn){
+    if(saving.size)return report('请等待当前判断保存完成。',true);
+    const dirty=unsaved();
+    if(dirty){
+      show(dirty.i);
+      return report('第 '+(dirty.i+1)+' 条的 '+titles[dirty.m]+' 判断尚未保存，请先保存。',true);
+    }
+    report('');
+    const controls=$('workspace').querySelectorAll('nav,article,.r-comparison,.r-files');
+    controls.forEach(n=>n.inert=true);
+    try{await fn()}catch(e){report(e.message,true)}
+    finally{controls.forEach(n=>n.inert=false)}
+  }
+  download.onclick=()=>files(()=>online.download(data,report));
+  sendCSV.onclick=()=>files(()=>{
+    RubricCSV.save(data);report('已导出 '+rows.length*2+' 行，包含两份成品的答案和备注。');
+  });
+  loadCSV.onclick=()=>input.click();
+  input.onchange=()=>{
+    const file=input.files[0];input.value='';
+    if(!file)return;
+    files(async()=>{
+      const entries=await RubricCSV.readFile(file,data,!!online);
+      if(!entries)return;
+      if(online){
+        await online.importCSV(entries);
+        location.reload();
+        return;
+      }
+      for(const entry of entries)local.save(entry);
+      report('已导入 '+entries.length+' 条判断。');
+      for(const m of new Set(entries.map(e=>e.model)))local.remember(m);
+      drafts.clear();show(index);
+    });
+  };
   show(index);
   $('workspace').hidden=false;$('load').hidden=true;
-})().catch(error=>{document.getElementById('load').textContent=error.message});
+}

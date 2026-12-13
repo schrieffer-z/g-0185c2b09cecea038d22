@@ -82,13 +82,24 @@
     }
     return wrap;
   }
+  function offlineButton(read){
+    const b=button('下载离线 HTML',()=>action(b,async()=>{
+      status('正在读取审核数据…');
+      const label=b.textContent;
+      try{
+        await downloadRubric(await read(),text=>{status(text);b.textContent=text.startsWith('正在打包')?text:'正在准备…'});
+      }finally{b.textContent=label}
+    }));
+    return b;
+  }
   function packCard(p){
     const section=node('section'),h=div('r-head'),links=div('r-buttons');
     const preview=node('a','查看判据');preview.className='r-link';
     preview.href='rubric.html#pack='+p.id;
     const ready=p.translated===p.total;
     const assign=button('分发审核',()=>{form.hidden=!form.hidden;if(!form.hidden)names.focus()},'primary');
-    assign.disabled=!ready;links.append(preview,assign);h.append(node('h2',p.title),links);
+    const offline=offlineButton(()=>invoke('preview',{pack:p.id}));
+    offline.disabled=assign.disabled=!ready;links.append(preview,offline,assign);h.append(node('h2',p.title),links);
     const state=node('p',p.task+' · '+p.version+' '+p.rubric_sha256.slice(0,10)+(p.pending?' · '+p.pending+' 个编写问题待确认':''));
     state.className='status';
     const progress=div('r-progress');
@@ -142,14 +153,31 @@
         }
       }
     }));
-    controls.append(detail,download);head.append(node('h2',r.title),controls);section.append(head);
+    const read=async()=>RubricCSV.fromRound(await invoke('export',{round:r.id}));
+    const csv=button('导出 CSV',()=>action(csv,async()=>RubricCSV.save(await read())));
+    const input=node('input');input.type='file';input.accept='.csv,text/csv';input.hidden=true;
+    const upload=button('导入 CSV',()=>input.click());
+    input.onchange=()=>{
+      const file=input.files[0];input.value='';
+      if(!file)return;
+      action(upload,async()=>{
+        const data=await read();
+        const entries=await RubricCSV.readFile(file,data,true);
+        if(!entries)return;
+        const saved=await invoke('csv_import',RubricCSV.payload(data,entries));
+        await load(true);
+        status('已导入 '+saved.changed+' 条判断 · '+r.title);
+        msg.scrollIntoView({block:'nearest'});
+      });
+    };
+    controls.append(detail,download,csv,upload,input);head.append(node('h2',r.title),controls);section.append(head);
     const meta=node('p',new Date(r.created).toLocaleString('zh-CN')+' · '+r.id.slice(0,8)+' · '+r.workers.length+' 人');
     meta.className='status';section.append(meta);
     for(const w of r.workers){
       const line=div('r-source'),buttons=div('r-buttons');
       const link=node('a','进入审核');link.className='r-link';link.href='rubric.html#assignment='+w.token;link.target='_blank';link.rel='noopener';
       const copy=button('复制链接',async()=>{try{await navigator.clipboard.writeText(link.href);copy.textContent='已复制'}catch{prompt('个人链接',link.href)}});
-      buttons.append(link,copy);
+      buttons.append(link,copy,offlineButton(()=>reviewAPI('rubric_open',w.token)));
       line.append(node('strong',w.name),node('span','Neon '+w.done.neon+' / '+w.total+'　Astra '+w.done.astra+' / '+w.total),buttons);
       section.append(line);
     }
