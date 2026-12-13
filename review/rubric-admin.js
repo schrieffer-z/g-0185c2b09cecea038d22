@@ -131,7 +131,7 @@
         for(const c of d.verdicts.filter(c=>c.answer)){
           const line=div('r-source'),body=div('r-info');
           body.append(node('strong',c.person+' · '+c.id+' · '+c.answer.choices.map(x=>x?'是':'否').join(' → ')+' · verdict '+c.verdict),
-                      node('span',c.questions.map(q=>q.text).join(' / ')));
+                      node('span',c.questions.map(q=>q.text||q.question).join(' / ')));
           if(c.answer.note)body.append(node('small',c.answer.note));
           const undo=button('撤回',()=>action(undo,async()=>{
             if(!confirm('撤回 '+models[model]+' 的 '+c.id+' 这条回答？'))return;

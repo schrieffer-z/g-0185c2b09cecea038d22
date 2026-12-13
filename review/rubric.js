@@ -88,7 +88,7 @@
     container.replaceChildren(path);
     for(const [i,q] of (row.questions||[{question:'待翻译'}]).entries()){
       if(i && d.choices[i-1]!==false && !preview)break;
-      if(i)path.append(el('p',q.question+' '+q.text));
+      if(i)path.append(el('p',[q.question,q.text].filter(Boolean).join(' ')));
       const buttons=el('div',undefined,'choices');
       for(const yes of [true,false]){
         const b=button(yes?'是':'否',()=>{
@@ -155,7 +155,8 @@
     $('tags').textContent=[row.section,row.id,row.kind==='data'?'数据检查':row.kind==='levels'?'分档判据':'视觉判据',
       row.original.key?'关键项':null].filter(Boolean).join('  ·  ');
     $('question').textContent=q?.question||'等待独立模型翻译';
-    $('clause').textContent=q?.text||'可展开查看原始判据。';
+    $('clause').hidden=!q?.text;
+    $('clause').textContent=q?.text||'';
     $('hint').textContent=row.kind==='data'?'请依据工程测量结果作答。仅凭全身视频无法确认时，请保留未判。':'';
     $('mapping').textContent=row.kind==='defect'?'是 → defect = true　　否 → defect = false':
       row.kind==='data'?'是 → defect = false　　否 → defect = true':

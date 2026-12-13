@@ -34,10 +34,10 @@
 .r-question,.r-column{border-radius:12px;border:1px solid #dce4dd;background:#fff;min-width:0;overflow-wrap:anywhere}
 .r-question{padding:17px 22px;margin-bottom:16px}
 #tags,#mapping{font-size:13px;line-height:1.5;color:#507061}
-.r-question h2{margin-top:9px;font-size:17px}
+.r-question h2{margin:8px 0;font-size:19px;line-height:1.55}
 #clause{font-size:19px;line-height:1.55;margin:6px 0}
 #mapping{margin:8px 0;display:inline-block}
-.rubric-shell details{display:inline-block;margin-left:20px;font-size:14px;color:#315c44}
+.rubric-shell details{display:block;font-size:14px;color:#315c44}
 .rubric-shell details[open]{display:block;margin:10px 0 0}
 .rubric-shell summary{cursor:pointer}
 .rubric-shell pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:45vh;overflow:auto;background:#f4f7f4;color:#28382e;padding:12px;border-radius:6px;line-height:1.5}
@@ -69,7 +69,7 @@
  .r-question{padding:14px}
  .r-controls label{width:100%}
  .r-controls select{max-width:none}
- #clause{font-size:17px}
+ #clause,.r-question h2{font-size:17px}
  .r-column h3{margin:10px;flex-wrap:wrap;gap:3px}
  .r-column h3 small{font-size:11px}
  .r-decision{padding:10px}
