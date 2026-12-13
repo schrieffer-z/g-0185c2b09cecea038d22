@@ -4,12 +4,16 @@
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <title>任务分发与统计 · 动物审核</title>
 <link rel="stylesheet" href="review.css?v=4af4a8ff"><link rel="stylesheet" href="admin.css?v=fb79c000">
-<script defer src="api.js?v=1"></script><script defer src="admin.js?v=b1684419"></script>
+<link rel="stylesheet" href="rubric.css?v=1">
+<script defer src="api.js?v=2"></script><script defer src="admin.js?v=b1684419"></script>
+<script defer src="rubric-admin.js?v=1"></script>
 </head><body><main class="shell">
 <header><span>Ultra 3D</span><h1>任务分发与统计</h1></header>
 <form id="login"><label>管理密钥 <input id="key" type="password" autocomplete="off" required></label><button>进入后台</button></form>
 <p id="notice" role="status"></p>
 <div id="dashboard" hidden>
+<nav class="review-nav"><button id="animal-tab" aria-pressed="true">动物审核</button><button id="rubric-tab" aria-pressed="false">Rubric 审核</button></nav>
+<div id="animal-dashboard">
 <section><h2>分发审核任务</h2>
 <form id="create"><div class="fields">
 <label>分发名称<input id="title" required maxlength="100" value="动物审核"></label>
@@ -21,4 +25,22 @@
 <div class="section-head"><h2>审核统计</h2><button id="refresh" type="button">刷新统计</button></div>
 <p id="allocation-summary"></p>
 <p id="updated" class="status"></p><p id="review-action" role="status"></p><div id="reports"></div>
+</div>
+<div id="rubric-dashboard" hidden>
+  <div class="r-head"><h2>Rubric 审核</h2><button id="rubric-refresh">刷新</button></div>
+  <p class="r-status" id="rubric-status" role="status"></p>
+  <div id="r-packs"></div>
+  <section>
+    <h2>从实验导入</h2>
+    <p class="status">每条判据只翻译一次，同一位审核人分别判断 Neon 和 Astra 两份成品。</p>
+    <div id="r-sources"></div>
+    <details><summary>从本地导入 rubric JSON</summary>
+      <form id="r-import" class="r-form"><label>题库名称<input id="r-title" maxlength="120" required></label>
+      <label>文件<input type="file" accept=".json,application/json" id="r-file" required></label>
+      <button class="primary">导入并翻译</button></form>
+      <p class="status">支持含 parts、data_checks 的缺陷检查和含 criteria 的二档、三档判据。可在导入后添加参考、Neon 和 Astra 视频。</p>
+    </details>
+  </section>
+  <div class="r-head"><h2>分发与答卷</h2></div><div id="r-rounds"></div>
+</div>
 </div></main></body></html>
