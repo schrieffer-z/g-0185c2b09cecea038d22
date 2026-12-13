@@ -31,7 +31,7 @@ async function downloadRubric(view,report){
   const json=JSON.stringify(data).replaceAll('<','\\u003c');
   report('正在准备离线页…');
   const host=await reviewHost();
-  const versionTag='?v=capture1';
+  const versionTag='?v=capture2';
   async function source(file){
     const res=await fetch(file+versionTag,{signal:AbortSignal.timeout(30000),cache:'no-cache'});
     if(!res.ok)throw Error('无法读取离线页模板，请刷新重试。');

@@ -14,7 +14,7 @@ function startRubric(data,online){
   const local=online?null:localRubric(data,report);
   const {rows,candidates,revisions}=data;
   const answers=data.answers;
-  const hasCaptures=rows.some(row=>row.captures?.astra?.length);
+  const hasCaptures=rows.some(row=>row.captures);
   const comparison=document.querySelector('.r-comparison');
   if(hasCaptures&&!candidates.neon)comparison.classList.add('r-pair');
   const axes={modeling:'建模',grooming:'被毛',rigging:'绑定与动画'};
@@ -29,7 +29,8 @@ function startRubric(data,online){
     document.querySelector('.r-controls').prepend(jumps);
   }
   const complete=(row,m)=>!!answers[row.id]?.[m];
-  const pending=row=>models.some(m=>candidates[m]&&!complete(row,m));
+  const readyFor=(row,m)=>!!candidates[m]&&(!row.captures||row.captures[m]?.length||candidates[m].url.endsWith('.mp4'));
+  const pending=row=>models.some(m=>readyFor(row,m)&&!complete(row,m));
   let index=Math.max(0,rows.findIndex(pending));
   const drafts=new Map(), saving=new Set();
   const currentDraft=(row,m)=>{
@@ -72,11 +73,14 @@ function startRubric(data,online){
     label.textContent=c?(c.candidate_sha256?'成品 ':'视频 ')+(c.candidate_sha256||c.media).slice(0,8):'待就绪';
     label.title=c?.candidate_sha256||c?.media||'';
     const screen=box.querySelector('.r-screen');
-    if(c&&rows.some(r=>r.captures?.[m]?.length)){
+    if(c&&hasCaptures&&!c.localFile){
       const films=el('div',undefined,'r-buttons r-shots');
       films.id=m+'-shots';
       screen.after(films);
       return;
+    }
+    if(!c&&data.version?.includes(titles[m]+' 全部取证中')){
+      label.textContent='成品已回收';screen.replaceChildren(el('span','取证中'));return;
     }
     if(c||!local)return media(screen,c?.url,titles[m]);
     const input=el('input');input.type='file';input.accept='.mp4,video/mp4';input.hidden=true;
@@ -88,6 +92,7 @@ function startRubric(data,online){
       try{
         report('');
         await local.attach(m,file);
+        candidates[m].localFile=true;
         comparison.classList.remove('r-pair');
         for(const row of rows)drafts.delete(m+':'+row.id);
         displayCandidate(m);drawAnswer(m);updateNav();
@@ -103,12 +108,13 @@ function startRubric(data,online){
     const c=candidates[m],screen=$(m).querySelector('.r-screen');
     const tracks=[...(row.captures?.[m]||[])];
     if(c.url.endsWith('.mp4'))tracks.push({label:'成品视频',url:c.url,video:true});
-    if(!tracks.length){shots.replaceChildren();media(screen,c.url,titles[m]);return}
+    if(!tracks.length){shots.replaceChildren();screen.replaceChildren(el('span','本专项取证中'));return}
     let detail=0,whole=0;
     const description=el('small',undefined,'r-shot-caption');
     const buttons=tracks.map(({url,label,overview,video},i)=>{
       const type=url.endsWith('.gif')?'动图':'图';
-      const title=video?'全身动作':overview?'整体'+type+' '+(++whole):type+' '+(++detail);
+      const extra=label.startsWith('补充参考 · ')&&label.split(' · ')[1];
+      const title=video||url.endsWith('.mp4')?'全身动作':extra?extra+type:overview?'整体'+type+' '+(++whole):type+' '+(++detail);
       const b=button(title,()=>{
         buttons.forEach((item,j)=>item.setAttribute('aria-pressed',String(i===j)));
         media(screen,url,titles[m]+' · '+label);
@@ -143,7 +149,7 @@ function startRubric(data,online){
   function drawAnswer(m){
     const row=rows[index],container=$(m).querySelector('.r-decision');
     const d=currentDraft(row,m),old=answers[row.id]?.[m],c=candidates[m];
-    const lock=!c || preview || !row.questions || saving.has(m);
+    const lock=!readyFor(row,m) || preview || !row.questions || saving.has(m);
     const path=el('div',undefined,'answer-path');
     container.replaceChildren(path);
     for(const [i,q] of (row.questions||[{question:'待翻译'}]).entries()){
@@ -163,6 +169,7 @@ function startRubric(data,online){
     }
     const status=el('p','','r-answer-status');
     container.append(status);
+    if(c&&!readyFor(row,m)){status.textContent='本专项取证到达后可作答';return}
     if(!c||preview||!row.questions){
       status.textContent=!c?(local?'选择本机视频后可作答':'成品到达后可作答'):preview?'预览模式，请从个人链接作答':'待翻译';
       return;
@@ -220,7 +227,7 @@ function startRubric(data,online){
     $('pending').disabled=!!saving.size||!rows.some((row,i)=>i!==index&&pending(row));
     $('result').textContent=preview?'当前为只读预览。分发后，每条判据可分别保存 Neon 与 Astra 的判断。':
       rows.every(r=>models.every(m=>complete(r,m)))?'本组两份成品均已审核完成。':
-      hasCaptures&&!candidates.neon?'Neon 尚未到达，已保存的 Astra 判断可以单独导出。':
+      hasCaptures&&!candidates.neon?'Neon 证据待补充，已保存的 Astra 判断可以单独导出。':
       local?'分别保存两份判断。重新打开时，请重新选择之前从本机添加的同一份视频。':
       models.some(m=>!candidates[m])?'尚未到达的成品保持未判。刷新页面可加载新成品。':'两份判断分别保存，切换判据时未保存的选择仅保留在本页。';
   }
@@ -232,7 +239,8 @@ function startRubric(data,online){
     $('question').textContent=q?.question||'等待独立模型翻译';
     $('clause').hidden=!q?.text;
     $('clause').textContent=q?.text||'';
-    $('hint').textContent=row.kind==='data'?'请依据工程测量结果作答。仅凭全身视频无法确认时，请保留未判。':'';
+    $('hint').textContent=row.kind==='data'?'请依据工程测量结果作答。仅凭全身视频无法确认时，请保留未判。':
+      row.section.includes('（草稿）')?'此项来自取证草稿。请仅依据当前判据和对应部位的证据作答，证据不足时可跳过。':'';
     $('mapping').textContent=row.kind==='defect'?'是 → defect = true　　否 → defect = false':
       row.kind==='data'?'是 → defect = false　　否 → defect = true':
       row.targets.length===1?'是 → 1　　否 → 0':'是 → 1　　否 → 继续判断 0.5 档，再否 → 0';
