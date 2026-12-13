@@ -14,6 +14,20 @@ function startRubric(data,online){
   const local=online?null:localRubric(data,report);
   const {rows,candidates,revisions}=data;
   const answers=data.answers;
+  const hasCaptures=rows.some(row=>row.captures?.astra?.length);
+  const comparison=document.querySelector('.r-comparison');
+  if(hasCaptures&&!candidates.neon)comparison.classList.add('r-pair');
+  const axes={modeling:'建模',grooming:'被毛',rigging:'绑定与动画'};
+  const jumps=el('div',undefined,'r-buttons r-axis');
+  if(hasCaptures){
+    for(const [axis,title] of Object.entries(axes)){
+      const indices=rows.flatMap((r,i)=>r.axis===axis?[i]:[]);
+      if(!indices.length)continue;
+      const jump=button(title+' '+indices.length,()=>show(indices.find(i=>pending(rows[i]))??indices[0]));
+      jump.dataset.axis=axis;jumps.append(jump);
+    }
+    document.querySelector('.r-controls').prepend(jumps);
+  }
   const complete=(row,m)=>!!answers[row.id]?.[m];
   const pending=row=>models.some(m=>candidates[m]&&!complete(row,m));
   let index=Math.max(0,rows.findIndex(pending));
@@ -58,6 +72,12 @@ function startRubric(data,online){
     label.textContent=c?(c.candidate_sha256?'成品 ':'视频 ')+(c.candidate_sha256||c.media).slice(0,8):'待就绪';
     label.title=c?.candidate_sha256||c?.media||'';
     const screen=box.querySelector('.r-screen');
+    if(c&&rows.some(r=>r.captures?.[m]?.length)){
+      const films=el('div',undefined,'r-buttons r-shots');
+      films.id=m+'-shots';
+      screen.after(films);
+      return;
+    }
     if(c||!local)return media(screen,c?.url,titles[m]);
     const input=el('input');input.type='file';input.accept='.mp4,video/mp4';input.hidden=true;
     const choose=button('选择 '+titles[m]+' MP4',()=>input.click(),'local-video');
@@ -68,6 +88,7 @@ function startRubric(data,online){
       try{
         report('');
         await local.attach(m,file);
+        comparison.classList.remove('r-pair');
         for(const row of rows)drafts.delete(m+':'+row.id);
         displayCandidate(m);drawAnswer(m);updateNav();
       }catch(error){report(error.message,true)}
@@ -76,8 +97,29 @@ function startRubric(data,online){
     screen.replaceChildren(choose,input);
   }
   for(const m of models)displayCandidate(m);
+  function showCaptures(row,m){
+    const shots=$(m+'-shots');
+    if(!shots)return;
+    const c=candidates[m],screen=$(m).querySelector('.r-screen');
+    const tracks=[...(row.captures?.[m]||[])];
+    if(c.url.endsWith('.mp4'))tracks.push({label:'成品视频',url:c.url,video:true});
+    if(!tracks.length){shots.replaceChildren();media(screen,c.url,titles[m]);return}
+    let detail=0,whole=0;
+    const description=el('small',undefined,'r-shot-caption');
+    const buttons=tracks.map(({url,label,overview,video},i)=>{
+      const type=url.endsWith('.gif')?'动图':'图';
+      const title=video?'全身动作':overview?'整体'+type+' '+(++whole):type+' '+(++detail);
+      const b=button(title,()=>{
+        buttons.forEach((item,j)=>item.setAttribute('aria-pressed',String(i===j)));
+        media(screen,url,titles[m]+' · '+label);
+        description.textContent=label;
+      });
+      b.title=label;return b;
+    });
+    shots.replaceChildren(...buttons,description);buttons[0].click();
+  }
   function reference(row){
-    const tracks=row.evidence.map((e,i)=>[e.url,'特写 '+(i+1),e.label]);
+    const tracks=row.evidence.map((e,i)=>[e.url,(e.url.endsWith('.mp4')?'片段 ':e.label.endsWith('_strip.jpg')?'序列 ':'特写 ')+(i+1),e.label]);
     if(data.reference)tracks.push([data.reference,'全身动作','题目参考视频']);
     const buttons=tracks.map(([url,text,label],i)=>{
       const b=button(text,()=>{
@@ -167,6 +209,10 @@ function startRubric(data,online){
       return new Option(mark+(i+1)+' / '+rows.length+'　'+row.section+' · '+name,String(i));
     }));
     $('pick').selectedIndex=index;
+    for(const b of jumps.children){
+      b.disabled=!!saving.size;
+      b.setAttribute('aria-pressed',String(b.dataset.axis===rows[index].axis));
+    }
     $('prev').disabled=!!saving.size||index===0;
     $('next').disabled=!!saving.size||index===rows.length-1;
     $('pick').disabled=!!saving.size;
@@ -174,6 +220,7 @@ function startRubric(data,online){
     $('pending').disabled=!!saving.size||!rows.some((row,i)=>i!==index&&pending(row));
     $('result').textContent=preview?'当前为只读预览。分发后，每条判据可分别保存 Neon 与 Astra 的判断。':
       rows.every(r=>models.every(m=>complete(r,m)))?'本组两份成品均已审核完成。':
+      hasCaptures&&!candidates.neon?'Neon 尚未到达，已保存的 Astra 判断可以单独导出。':
       local?'分别保存两份判断。重新打开时，请重新选择之前从本机添加的同一份视频。':
       models.some(m=>!candidates[m])?'尚未到达的成品保持未判。刷新页面可加载新成品。':'两份判断分别保存，切换判据时未保存的选择仅保留在本页。';
   }
@@ -193,7 +240,7 @@ function startRubric(data,online){
     $('source-text').textContent=row.original.defect||row.original.method||row.original.description||'';
     $('original').querySelector('pre').textContent=JSON.stringify(row.original,null,2);
     reference(row);
-    for(const m of models)drawAnswer(m);
+    for(const m of models){showCaptures(row,m);drawAnswer(m)}
     updateNav();
   }
   $('original').ontoggle=()=>{$('original').querySelector('summary').textContent=$('original').open?'收起原文':'展开原文'};

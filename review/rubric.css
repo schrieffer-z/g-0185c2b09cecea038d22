@@ -88,3 +88,20 @@
 .r-offline header span{color:#225237;letter-spacing:.06em}
 .r-screen .local-video{font-size:14px;padding:9px}
 .rubric-shell .r-discard:not([hidden]){display:block;margin:5px auto 0;padding:5px;font-size:13px;border:none}
+.r-axis{flex-shrink:0}
+.r-axis button,.r-shots button{font-size:13px;padding:6px 9px}
+.r-shots{gap:6px;padding:14px 16px 0}
+.r-shot-caption{width:100%;overflow-wrap:anywhere}
+.r-comparison.r-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.r-pair #neon{order:3;grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 14px}
+.r-pair #neon h3{margin:0;gap:15px}
+.r-pair #neon .r-screen{background:none;aspect-ratio:auto;height:auto;font-size:13px}
+.r-pair #neon .r-decision{display:none}
+.r-pair .r-screen{aspect-ratio:unset;height:clamp(270px,40vh,490px)}
+@media(max-width:850px){
+ .r-pair .r-column:first-child{grid-column:auto}
+ .r-pair #ref-media,.r-pair #astra .r-screen{height:clamp(180px,32vh,340px)}
+ .r-pair #films,.r-shots,.r-pair #reference-detail{padding:9px 9px 0}
+ .r-pair #reference-detail{padding-bottom:9px}
+ .r-shots button,.r-pair #films button{font-size:12px;padding:6px 7px}
+}

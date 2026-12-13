@@ -6,7 +6,7 @@ async function downloadRubric(view,report){
   function asset(path){
     if(!path)return null;
     const name=path.split('/').at(-1);
-    if(!path.startsWith('/api/rubric-media/')||!(/^[a-f0-9]{64}\.(?:mp4|png|jpg|jpeg|webp)$/).test(name))
+    if(!path.startsWith('/api/rubric-media/')||!(/^[a-f0-9]{64}\.(?:mp4|png|jpg|jpeg|webp|gif)$/).test(name))
       throw Error('素材地址有误，请刷新后重试。');
     paths.set(name,path);
     return name;
@@ -14,8 +14,11 @@ async function downloadRubric(view,report){
   const {title,task,axis,round,version,name,pending,model,rubric_sha256,answers,revisions}=view;
   const data={title,task,axis,round,version,name,pending,model,rubric_sha256,answers,revisions,
     localId:crypto.randomUUID(),reference:asset(view.reference),candidates:{},
-    rows:view.rows.map(({id,kind,section,refs,targets,original,translation,questions,reference,evidence})=>({
+    rows:view.rows.map(({id,kind,section,refs,targets,original,translation,questions,reference,evidence,axis,part,captures})=>({
       id,kind,section,refs,targets,original,translation,questions,reference,
+      axis,part,captures:captures&&Object.fromEntries(Object.entries(captures).map(([m,list])=>[
+        m,list.map(({label,url,overview})=>({label,url:asset(url),overview}))
+      ])),
       evidence:evidence.map(({label,url})=>({label,url:asset(url)}))
     }))};
   for(const key of RubricCSV.models){
@@ -28,7 +31,7 @@ async function downloadRubric(view,report){
   const json=JSON.stringify(data).replaceAll('<','\\u003c');
   report('正在准备离线页…');
   const host=await reviewHost();
-  const versionTag='?v=offline1';
+  const versionTag='?v=capture1';
   async function source(file){
     const res=await fetch(file+versionTag,{signal:AbortSignal.timeout(30000),cache:'no-cache'});
     if(!res.ok)throw Error('无法读取离线页模板，请刷新重试。');
