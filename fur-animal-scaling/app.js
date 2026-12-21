@@ -202,6 +202,7 @@ function showDetail(x) {
   if (x.kind==='body') {
     row(right,'网格',levels[x.level]+' · '+format(x.tris));
     row(right,'白模动作',x.action||'待补动作',x.action);
+    for (const alias of x.body_aliases||[]) row(right,'已合并的原卡片',node('code','',alias.card_id),alias.card_id);
     if (x.systemCount) {
       const link=node('a','',x.systemCount+' 个 · 查看来源工程 ↗');
       link.href='?type=seed&search='+encodeURIComponent(x.bundle);
@@ -273,7 +274,7 @@ async function loadJson(url) {
   if (!response.ok) throw Error(response.status);
   return response.json();
 }
-loadJson(isPublic?'data/assets.json?v=1221':'/api/assets').then(snapshot=>{
+loadJson(isPublic?'data/assets.json?v=1222':'/api/assets').then(snapshot=>{
   data=snapshot;
   const params=new URLSearchParams(location.search);
   if (Object.keys(labels).includes(params.get('type'))) state.type=params.get('type');
@@ -288,6 +289,7 @@ loadJson(isPublic?'data/assets.json?v=1221':'/api/assets').then(snapshot=>{
   for(const x of data.entries) {
     x.systemCount=counts.get(x.bundle)||0;
     x.searchText=[x.name,x.animal,x.card_id,x.bundle,x.action,x.seed_key,x.source_animal,x.source_name,
+      ...(x.body_aliases||[]).flatMap(a=>[a.card_id,a.name,a.obj,a.bundle]),
       familyName(x.source_family||x.family),...(x.systems||[]).map(systemText)].join(' ').toLowerCase();
   }
   const count=kind=>data.entries.filter(x=>x.kind===kind).length;
