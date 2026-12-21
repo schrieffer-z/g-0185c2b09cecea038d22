@@ -59,7 +59,9 @@ function families(items) {
   const select=$('#mobile-family'), buttons=$('#family-list');
   select.replaceChildren();
   buttons.replaceChildren();
-  const keys=[...counts.keys()].sort((a,b)=>familyName(a).localeCompare(familyName(b),'zh'));
+  const keys=[...counts.keys()].sort((a,b)=>
+    counts.get(b)-counts.get(a) || familyName(a).localeCompare(familyName(b),'zh')
+  );
   for (const key of ['',...keys]) {
     const label=key?familyName(key):'全部类别', count=key?counts.get(key):items.length;
     const option=node('option','',label+' · '+count);
