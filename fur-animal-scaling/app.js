@@ -145,7 +145,7 @@ function render(more=false) {
   families(scoped);
   const results=scoped.filter(inFamily);
   $('#context').hidden=!body&&!seed;
-  $('#context').textContent=body?'每个白模展示一个无毛动作。入库候选只看高模，要求同工程有毛发系统、已选动作且无待复核标记。':'所有动物共用同一套毛发库。来源用于追溯，打开卡片可查看发射面和每个系统的 ID。';
+  $('#context').textContent=body?'入库流程　① 白模去重　② 关闭毛发，渲染一个动作　③ 判断毛发是否进入共享 Seed 库。入库候选仅显示同工程有毛发系统、已选动作且无需复核的高模。':'所有动物共用同一套毛发库。来源用于追溯，打开卡片可查看发射面和每个系统的 ID。';
   const total=results.length;
   const pending=results.filter(x=>x.needs_review).length;
   $('#result-count').textContent=(state.family?familyName(state.family)+' · ':'')+
