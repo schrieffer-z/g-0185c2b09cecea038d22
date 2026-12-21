@@ -2,12 +2,8 @@
 const $ = selector => document.querySelector(selector);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c =>
   ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const families = {
-  ursidae:'bear', cattle:'cow bison buff', sheep:'goat camel sheep',
-  cervidae:'ant deer elk', canidae:'dog fox wolf', equidae:'zebra donkey horse',
-  felidae:'cat tiger leopard lynx lion hyena', suidae:'pig', hominidae:'ape', sciuridae:'squirrel'
-};
-let catalog, page = 1, album = false;
+
+let catalog, page = 1;
 const api = async (path, options) => {
   const r = await fetch(path ? 'data/part1-skill.json' : 'data/part1.json', options);
   if (!r.ok) throw Error((await r.json().catch(()=>({}))).error || '请求失败 ' + r.status);
@@ -50,26 +46,13 @@ function row(b) {
     ${b.variants[0].flags.filter(t=>!t.includes('局部')).map(t=>'<div class="warn">'+esc(t)+'</div>').join('')}
   </div>${b.variants.map(variant).join('')}</article>`;
 }
-function photo(p) {
-  return `<div class="photo">${img(p.publicUrl,p.name)}
-    <b>${esc(p.name)}</b> · ${esc(p.species)}
-    <small>${esc(p.author)}</small>
-    <a target="_blank" rel="noopener noreferrer" href="${esc(p.url)}">原图 ↗</a>
-    ${p.license_url?`<a target="_blank" rel="noopener noreferrer" href="${esc(p.license_url)}">${esc(p.license)}</a>`:esc(p.license)}
-  </div>`;
-}
 function draw() {
   const family = $('#family').value;
   const q = $('#q').value.trim().toLowerCase();
   const status = $('#status').value;
-  const size = album ? 24 : 8;
-  $('#status').hidden = album;
-  $('#photos').setAttribute('aria-pressed',String(album));
-  $('#plans').setAttribute('aria-pressed',String(!album));
+  const size = 8;
   const matches = fields => fields.join(' ').toLowerCase().includes(q);
-  const filtered = album ? catalog.photos.filter(p=>
-    (!family || families[family].split(' ').includes(p.group)) && matches([p.id,p.name,p.species,p.author])
-  ) : catalog.bodies.filter(b=>{
+  const filtered = catalog.bodies.filter(b=>{
     if (family && family!==b.family) return false;
     if (status==='ready' && !b.eligible || status==='hold' && b.eligible) return false;
     if (status==='review' && !b.variants[0].flags.includes('原体型待复核')) return false;
@@ -78,19 +61,18 @@ function draw() {
   });
   const n = filtered.length, total = Math.max(1,Math.ceil(n/size));
   page = Math.min(total,Math.max(1,page));
-  const vs = album?[]:filtered.flatMap(b=>b.variants);
+  const vs = filtered.flatMap(b=>b.variants);
   const web = vs.filter(v=>v.source==='web').length;
-  $('#count').textContent = album ? n+' 张' : `${n} 个体型 · ${vs.length} 份`;
-  $('#note').textContent = album ? '图片按原比例缩小并转为 PNG，保留完整构图。点击图片可查看大图。'
-    : `网图 ${web} · 库内 ${vs.length-web}　左侧为体型，三张花色图均为参考。备题只生成执行包，不启动模型。`;
+  $('#count').textContent = `${n} 个体型 · ${vs.length} 份`;
+  $('#note').textContent = `网图 ${web} · 库内 ${vs.length-web}　左侧为体型，三张花色图均为参考。备题只生成执行包，不启动模型。`;
   const controls = `<button data-page="-1" ${page===1?'disabled':''}>上一页</button>${page} / ${total}<button data-page="1" ${page===total?'disabled':''}>下一页</button>`;
   $('#pages').innerHTML = $('footer').innerHTML = controls;
-  $('#content').className = album?'album':'grid';
-  $('#content').innerHTML = filtered.slice((page-1)*size,page*size).map(album?photo:row).join('') || '没有匹配的记录';
+  $('#content').className = 'grid';
+  $('#content').innerHTML = filtered.slice((page-1)*size,page*size).map(row).join('') || '没有匹配的记录';
   $('#content').scrollLeft=0;
 
   const params = new URLSearchParams();
-  for (const [k,v] of Object.entries({family,q,status:album?'':status,page:page>1?page:'',view:album?'photos':''})) if(v) params.set(k,v);
+  for (const [k,v] of Object.entries({family,q,status:status,page:page>1?page:''})) if(v) params.set(k,v);
   history.replaceState(null,'','part1.html'+(params.size?'?'+params:''));
 }
 async function refresh(button,prepare) {
@@ -115,10 +97,9 @@ async function refresh(button,prepare) {
 async function init() {
   catalog = await api('');
   const m=catalog.manifest;
-  $('#stats').innerHTML=[[m.body_count,'个体型'],[m.task_count,'份配方'],[m.totals.ready,'份动作达标'],[m.hold.length,'份待补动作'],[m.photo_count,'张网图']].map(([number,label])=>`<div><strong>${number}</strong><small>${label}</small></div>`).join('');
+  $('#stats').innerHTML=[[m.body_count,'个体型'],[m.task_count,'份配方'],[m.totals.ready,'份动作达标'],[m.hold.length,'份待补动作']].map(([number,label])=>`<div><strong>${number}</strong><small>${label}</small></div>`).join('');
   for(const group of m.groups) $('#family').add(new Option(group.label+' · '+group.bodies,group.family));
   const params=new URLSearchParams(location.search);
-  album=params.get('view')==='photos';
   page=parseInt(params.get('page'),10)||1;
   for(const key of ['family','status','q']){
     const element=$('#'+key);
@@ -126,8 +107,6 @@ async function init() {
     if(!element.value)element.value='';
     element.oninput=()=>{page=1;draw()};
   }
-  $('#plans').onclick=()=>{album=false;page=1;draw()};
-  $('#photos').onclick=()=>{album=true;page=1;draw()};
   $('#close').onclick=()=>$('dialog').close();
   $('#skill').onclick=async()=>{try{show('Harbor · 执行版 Skill',(await api('/skill')).execution)}catch(e){show('加载失败',e.message)}};
   document.addEventListener('click',event=>{
