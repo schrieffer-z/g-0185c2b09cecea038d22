@@ -54,7 +54,8 @@ function families(items) {
   if (state.type==='seed') {state.family='';return}
   const counts=new Map();
   for (const x of items) if (x.family) counts.set(x.family,(counts.get(x.family)||0)+1);
-  if (!counts.has(state.family)) state.family='';
+  // Keep a selected family visible even when this level has no matching assets.
+  if (state.family && !counts.has(state.family)) counts.set(state.family,0);
   const select=$('#mobile-family'), buttons=$('#family-list');
   select.replaceChildren();
   buttons.replaceChildren();
@@ -132,13 +133,15 @@ function render(more=false) {
   for (const id of ['levels','action','review','hair']) $('#'+id).hidden=!body;
   $('#systems').hidden=!seed;
   const items=data.entries.filter(matches);
+  const inFamily=x=>!state.family || x.family===state.family;
+  const byFamily=items.filter(inFamily);
   for (const el of all('[data-level]')) {
     el.setAttribute('aria-pressed',String(state.level===el.dataset.level));
-    el.querySelector('b').textContent=items.filter(x=>el.dataset.level==='all'||x.level===el.dataset.level).length;
+    el.querySelector('b').textContent=byFamily.filter(x=>el.dataset.level==='all'||x.level===el.dataset.level).length;
   }
   const scoped=items.filter(x=>!body||state.level==='all'||x.level===state.level);
   families(scoped);
-  const results=scoped.filter(x=>!state.family||state.family===x.family);
+  const results=scoped.filter(inFamily);
   $('#context').hidden=!body&&!seed;
   $('#context').textContent=body?'每个白模展示一个无毛动作。入库候选只看高模，要求同工程有毛发系统、已选动作且无待复核标记。':'所有动物共用同一套毛发库。来源用于追溯，打开卡片可查看发射面和每个系统的 ID。';
   const total=results.length;
@@ -251,7 +254,7 @@ function reset() {
   for(const id of controls) $('#'+id).value='';
 }
 all('.nav').forEach(btn=>btn.onclick=()=>{state.type=btn.dataset.type;reset();render()});
-all('[data-level]').forEach(btn=>btn.onclick=()=>{state.level=btn.dataset.level;state.family='';render()});
+all('[data-level]').forEach(btn=>btn.onclick=()=>{state.level=btn.dataset.level;render()});
 $('#admit').onclick=()=>{
   reset();
   state.level='high';
@@ -273,7 +276,10 @@ loadJson(isPublic?'data/assets.json?v=1221':'/api/assets').then(snapshot=>{
   const params=new URLSearchParams(location.search);
   if (Object.keys(labels).includes(params.get('type'))) state.type=params.get('type');
   if (all('[data-level]').some(el=>el.dataset.level===params.get('level'))) state.level=params.get('level');
-  state.family=params.get('family')||'';
+  const initialFamily=params.get('family');
+  if (initialFamily && state.type!=='seed' && data.entries.some(x=>x.kind===state.type && x.family===initialFamily)) {
+    state.family=initialFamily;
+  }
   for (const id of controls) $('#'+id).value=params.get(id)||'';
   const counts=new Map();
   for(const x of data.entries.filter(x=>x.kind==='seed')) counts.set(x.bundle,(counts.get(x.bundle)||0)+x.systems.length);
