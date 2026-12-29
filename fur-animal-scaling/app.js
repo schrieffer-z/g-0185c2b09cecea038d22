@@ -267,8 +267,8 @@ function showDetail(x,focusComment=false) {
     for (const alias of x.body_aliases||[]) row(right,'已合并的原卡片',node('code','',alias.card_id),alias.card_id);
     if (x.systemCount) {
       const link=node('a','',x.systemCount+' 个 · 查看来源工程 ↗');
-      link.href='?type=seed&search='+encodeURIComponent(x.bundle);
-      row(right,'同工程登记的毛发系统',link);
+      link.href='?type=seed&search='+encodeURIComponent(x.source_bundle||x.bundle);
+      row(right,x.source_bundle?'来源工程登记的毛发系统':'同工程登记的毛发系统',link);
     } else row(right,'同工程登记的毛发系统','未登记');
     if (x.motion_finding) {
       row(right,'动作复核',x.motion_finding.label+' · '+x.motion_finding.summary);
@@ -349,7 +349,7 @@ async function loadJson(url) {
   if (!response.ok) throw Error(response.status);
   return response.json();
 }
-loadJson(isPublic?'data/assets.json?v=1222':'/api/assets').then(snapshot=>{
+loadJson(isPublic?'data/assets.json?v=55dd868f081b':'/api/assets').then(snapshot=>{
   data=snapshot;
   displayActions.start();
   const params=new URLSearchParams(location.search);
@@ -363,8 +363,8 @@ loadJson(isPublic?'data/assets.json?v=1222':'/api/assets').then(snapshot=>{
   const counts=new Map();
   for(const x of data.entries.filter(x=>x.kind==='seed')) counts.set(x.bundle,(counts.get(x.bundle)||0)+x.systems.length);
   for(const x of data.entries) {
-    x.systemCount=counts.get(x.bundle)||0;
-    x.searchText=[x.name,x.animal,x.card_id,x.bundle,x.action,x.seed_key,x.source_animal,x.source_name,
+    x.systemCount=counts.get(x.source_bundle||x.bundle)||0;
+    x.searchText=[x.name,x.animal,x.card_id,x.bundle,x.source_bundle,x.body_revision,x.action,x.seed_key,x.source_animal,x.source_name,
       ...(x.body_aliases||[]).flatMap(a=>[a.card_id,a.name,a.obj,a.bundle]),
       familyName(x.source_family||x.family),...(x.systems||[]).map(systemText)].join(' ').toLowerCase();
   }
