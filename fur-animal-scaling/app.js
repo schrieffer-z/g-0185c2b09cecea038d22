@@ -59,49 +59,51 @@ window.addEventListener('storage',e=>{
   if (e.key===null) syncIssue();
   else if (e.key.startsWith(issuePrefix)) syncIssue(e.key.slice(issuePrefix.length));
 });
-// Review completion belongs to this version of a white body. Issue flags stay independent.
-const completionPrefix='fur-animal-scaling:body-done:';
-const completionKey=x=>completionPrefix+x.card_id+':'+x.sha256;
-function isDone(x) {
-  try {return localStorage.getItem(completionKey(x))==='1'}
-  catch {return false}
-}
-function paintDone(btn) {
-  const done=isDone(btn.asset);
-  btn.setAttribute('aria-pressed',String(done));
-  btn.title=done?'取消完成':'标记为已完成';
-  btn.setAttribute('aria-label',btn.title+' · '+btn.asset.name);
-}
-function syncDone(key) {
-  if (!data || state.type!=='body') return;
-  for (const btn of all('.done-button')) {
-    if (!key || key===completionKey(btn.asset)) paintDone(btn);
+// A page is one level and one family, regardless of search, filters or pagination.
+const groupPrefix='fur-animal-scaling:group-done:';
+const groupKey=(level,family)=>groupPrefix+level+':'+family;
+const groups=new Map();
+function indexGroups(entries) {
+  for (const x of entries) {
+    if (x.kind!=='body' || !x.family || !['high','medium','low'].includes(x.level)) continue;
+    const key=groupKey(x.level,x.family);
+    if (!groups.has(key)) groups.set(key,{level:x.level,family:x.family,total:0,done:false});
+    groups.get(key).total++;
   }
+  readGroups();
+}
+function readGroups() {
+  for (const [key,group] of groups) {
+    try {group.done=localStorage.getItem(key)==='1'}
+    catch {group.done=false}
+  }
+}
+function currentGroup() {
+  return groups.get(groupKey(state.level,state.family));
+}
+function syncGroups() {
+  readGroups();
+  if (!data || state.type!=='body') return;
   if (['done','todo'].includes($('#review').value)) render({keepLimit:true});
   else updateProgress();
 }
-function doneButton(x) {
-  const btn=node('button','done-button','已完成');
-  btn.asset=x;
-  paintDone(btn);
-  btn.onclick=()=>{
-    const key=completionKey(x), done=isDone(x);
-    try {
-      if (done) localStorage.removeItem(key);
-      else localStorage.setItem(key,'1');
-    } catch {
-      const note=btn.closest('.issue-actions')?.querySelector('span');
-      if (note) note.textContent='无法保存，请允许浏览器存储';
-      else toast('无法保存完成记录，请允许浏览器存储');
-      return;
-    }
-    syncDone(key);
-    if (!$('#detail').open) toast(done?'已取消完成':'已记录完成，仅保存在此浏览器');
-  };
-  return btn;
-}
+$('#group-done').onclick=()=>{
+  const group=currentGroup();
+  if (state.type!=='body' || !group) return;
+  const key=groupKey(group.level,group.family);
+  const done=!group.done;
+  try {
+    if (done) localStorage.setItem(key,'1');
+    else localStorage.removeItem(key);
+  } catch {
+    toast('无法保存进度，请允许浏览器存储');
+    return;
+  }
+  syncGroups();
+  toast(levels[group.level]+' · '+familyName(group.family)+(done?' 整组已完成':' 已取消完成'));
+};
 window.addEventListener('storage',e=>{
-  if (e.key===null || e.key.startsWith(completionPrefix)) syncDone(e.key);
+  if (e.key===null || e.key.startsWith(groupPrefix)) syncGroups();
 });
 function mediaUrl(item, media) {
   if (isPublic) return media.publicUrl;
@@ -124,7 +126,7 @@ const query = () => $('#search').value.trim().toLowerCase();
 const familyName = key => data.family_names[key] || key || '未分类';
 const systemText = s => [s.id,s.emitter,s.name].join(' ').toLowerCase();
 const format = n => n == null ? '待测' : n.toLocaleString('en-US')+' Tris';
-function matches(x,ignoreCompletion=false) {
+function matches(x) {
   if (x.kind !== state.type) return false;
   if ($('#status').value && x.status !== $('#status').value) return false;
   if (x.kind === 'body') {
@@ -133,7 +135,7 @@ function matches(x,ignoreCompletion=false) {
     if (review==='issue') {
       if (!hasIssue(x.card_id)) return false;
     } else if (review==='done' || review==='todo') {
-      if (!ignoreCompletion && isDone(x)!==(review==='done')) return false;
+      if (groups.get(groupKey(x.level,x.family))?.done!==(review==='done')) return false;
     } else if (review && x.needs_review !== (review==='review')) return false;
     if ($('#hair').value && Boolean(x.systemCount) !== ($('#hair').value==='with')) return false;
   }
@@ -144,28 +146,39 @@ function setFamily(key) {
   state.family=key;
   render();
 }
-// Keep the denominator stable while switching between completed and unfinished cards.
 function updateProgress() {
-  if (state.type!=='body') return;
-  const base=data.entries.filter(x=>matches(x,true));
-  const done=new Set(base.filter(isDone).map(x=>x.card_id));
-  const ratio=items=>items.filter(x=>done.has(x.card_id)).length+'/'+items.length;
-  const family=base.filter(x=>!state.family || state.family===x.family);
-  const level=base.filter(x=>state.level==='all' || state.level===x.level);
+  const panel=$('#group-progress');
+  panel.hidden=state.type!=='body';
+  if (panel.hidden) return;
+  const group=currentGroup(), btn=$('#group-done');
+  const allGroups=[...groups.values()];
+  const inLevel=allGroups.filter(g=>state.level==='all'||g.level===state.level);
+  const inScope=inLevel.filter(g=>!state.family||g.family===state.family);
+  const complete=items=>items.length>0 && items.every(g=>g.done);
+  const ratio=items=>items.filter(g=>g.done).length+'/'+items.length;
+  const scope=[levels[state.level],state.family && familyName(state.family)].filter(Boolean).join(' · ');
+  $('#group-title').textContent=scope || '全部白模';
+  $('#group-note').textContent=group ? '整组 '+group.total+' 份 · '+levels[state.level]+'已完成 '+ratio(inLevel)+' 组'
+    : inScope.length ? '已完成 '+ratio(inScope)+' 组 · '+(state.level==='all'?'请选择具体档位':'请选择动物类别')
+    : '该档位没有此类别的白模';
+  btn.hidden=!group;
+  btn.setAttribute('aria-pressed',String(!!group?.done));
+  btn.setAttribute('aria-label',scope+(group?.done?' · 已完成，点击取消':' · 标记整组已完成'));
+  btn.title=group?.done?'取消整组完成':'标记整个档位与类别，包括未加载及已过滤的白模';
   for (const el of all('[data-level]')) {
-    const text=ratio(family.filter(x=>el.dataset.level==='all'||el.dataset.level===x.level));
-    el.querySelector('b').textContent=text;
-    el.title='已完成 / 总数　'+text;
+    const matches=allGroups.filter(g=>(!state.family||g.family===state.family) &&
+      (el.dataset.level==='all'||g.level===el.dataset.level));
+    el.classList.toggle('group-checked',complete(matches));
+    el.title='已完成 '+ratio(matches)+' 组';
   }
   const buttons=all('#family-list button');
   for (const option of $('#mobile-family').options) {
-    const key=option.value;
-    const text=ratio(level.filter(x=>!key || x.family===key));
-    buttons[option.index].querySelector('b').textContent=text;
-    option.textContent=(key?familyName(key):'全部类别')+' · '+text;
+    const matches=inLevel.filter(g=>!option.value||g.family===option.value);
+    const button=buttons[option.index], done=complete(matches);
+    button.classList.toggle('group-checked',done);
+    button.title='已完成 '+ratio(matches)+' 组';
+    option.textContent=(done?'✓ ':'')+option.dataset.label;
   }
-  const visible=level.filter(x=>!state.family || state.family===x.family);
-  $('#progress-count').textContent=' · 已完成 '+ratio(visible);
 }
 function families(items) {
   $('#taxonomy').hidden = $('#mobile-family').hidden = state.type==='seed';
@@ -184,6 +197,7 @@ function families(items) {
     const label=key?familyName(key):'全部类别', count=key?counts.get(key):items.length;
     const option=node('option','',label+' · '+count);
     option.value=key;
+    option.dataset.label=option.textContent;
     select.append(option);
     const button=node('button','family'+(state.family===key?' active':''));
     button.append(node('span','',label),node('b','',count));
@@ -226,7 +240,7 @@ function cardView(x) {
   const wrapper=node('div','body-card');
   const footer=node('div','body-footer');
   if (x.systemCount) meta.insertBefore(node('span','hair-count',x.systemCount+' 个系统'),meta.lastChild);
-  footer.append(bodyComments.shortcut(x),issueButton(x),doneButton(x));
+  footer.append(bodyComments.shortcut(x),issueButton(x));
   info.append(displayActions.badge(x));
   wrapper.append(card,footer);
   return wrapper;
@@ -259,7 +273,7 @@ function render({more=false,keepLimit=false}={}) {
   $('#admit').setAttribute('aria-pressed',String(shortlist));
   for (const id of ['levels','action','review','hair']) $('#'+id).hidden=!body;
   $('#systems').hidden=!seed;
-  const items=data.entries.filter(x=>matches(x));
+  const items=data.entries.filter(matches);
   const inFamily=x=>!state.family || x.family===state.family;
   const byFamily=items.filter(inFamily);
   for (const el of all('[data-level]')) {
@@ -276,13 +290,7 @@ function render({more=false,keepLimit=false}={}) {
   $('#result-count').textContent=(state.family?familyName(state.family)+' · ':'')+
     (seed?total+' 组 Seed · '+results.reduce((n,x)=>n+x.systems.length,0)+' 个系统':total+' 项资产')+
     (body&&pending?' · '+pending+' 个待复核':'');
-  $('#progress-key').hidden=!body;
-  if (body) {
-    const progress=node('span');
-    progress.id='progress-count';
-    $('#result-count').append(progress);
-    updateProgress();
-  }
+  updateProgress();
   $('#empty').hidden=total>0;
   $('#more').hidden=total<=state.limit;
   const grid=$('#grid');
@@ -334,7 +342,7 @@ function showDetail(x,focusComment=false) {
   right.append(node('span','tag',origin+' / '+labels[x.kind]),node('h2','',x.name),node('p','',x.status));
   if (x.kind==='body') {
     const actions=node('div','issue-actions');
-    actions.append(issueButton(x,true),doneButton(x),node('span','','仅保存在此浏览器'));
+    actions.append(issueButton(x,true),node('span','','仅保存在此浏览器'));
     right.append(actions);
     displayActions.mount(right,x);
     comments=bodyComments.mount(right,x.card_id);
@@ -427,6 +435,7 @@ async function loadJson(url) {
 }
 loadJson(isPublic?'data/assets.json?v=55dd868f081b':'/api/assets').then(snapshot=>{
   data=snapshot;
+  indexGroups(data.entries);
   displayActions.start();
   const params=new URLSearchParams(location.search);
   if (Object.keys(labels).includes(params.get('type'))) state.type=params.get('type');

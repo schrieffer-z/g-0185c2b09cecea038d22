@@ -216,11 +216,11 @@ aside{border-right:0;border-bottom:1px solid #dfe7df;padding:0 0 14px;display:fl
 .done-button:hover{border-color:#427952;background:#f0f7f1}
 .done-button[aria-pressed=true]{background:#24583e;border-color:#24583e;color:white}
 .done-button[aria-pressed=true]::before{border:0;background:currentColor;clip-path:polygon(4% 51%,17% 38%,39% 61%,84% 13%,98% 26%,39% 89%)}
-#progress-count{color:#2e6649;font-weight:600;font-variant-numeric:tabular-nums}
-#progress-key{letter-spacing:0;font-weight:400}
-.body-footer{container-type:inline-size;gap:5px}
-.body-footer .done-button{font-size:11px;padding:6px 7px}
-@container (max-width:224px){.body-footer .done-button{width:100%}}
-@media(max-width:850px){.results-line #progress-count{display:inline}}
-@media(max-width:390px){#levels b{font-size:12px}}
+#group-progress{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#e9f0e8;color:#244a36;border-radius:9px;padding:12px 14px;margin-top:14px}
+#group-title{font-size:14px}
+#group-note{color:#4e6c5a;font-size:12px;display:inline-block;margin-left:14px;font-variant-numeric:tabular-nums}
+#group-done{padding:8px 14px;font-size:13px;gap:7px;flex:none}
+.family.group-checked span:after,#levels .group-checked b:before{content:"✓";font-weight:700;color:#23734c;margin:0 5px}
+#levels .group-checked[aria-pressed=true] b:before{color:#b5f5c7}
+@media(max-width:730px){#group-note{display:block;margin:3px 0 0}#group-progress{padding:10px}#group-done{padding:9px 10px}}
 #toast{width:max-content;max-width:calc(100vw - 32px)}

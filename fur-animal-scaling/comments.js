@@ -254,15 +254,15 @@ const bodyComments=(()=>{
         if (comments.length) rows.push({card_id:x.card_id,sha256:x.sha256,name:x.name,
           marked:hasIssue(x.card_id),current:x.action,selected:displayActions.chosen(x),comments});
       }
-      const completed=data.entries.filter(x=>x.kind==='body' && isDone(x))
-        .map(({card_id,sha256})=>({card_id,sha256}));
-      if (!rows.length && !completed.length) return toast('此浏览器暂无白模评论或完成记录');
+      const completedGroups=[...groups.values()].filter(g=>g.done)
+        .map(({level,family,total})=>({level,family,familyName:familyName(family),total}));
+      if (!rows.length && !completedGroups.length) return toast('此浏览器暂无白模评论或完成记录');
       const link=node('a');
       link.download='白模评论-'+Date.now()+'.json';
-      link.href=URL.createObjectURL(new Blob([JSON.stringify({revision:data.revision,rows,completed})],{type:'application/json'}));
+      link.href=URL.createObjectURL(new Blob([JSON.stringify({revision:data.revision,rows,completedGroups})],{type:'application/json'}));
       link.click();
       setTimeout(()=>URL.revokeObjectURL(link.href),30000);
-      toast('已导出 '+rows.length+' 份评论与附图，'+completed.length+' 份完成记录');
+      toast('已导出 '+rows.length+' 份评论与附图，'+completedGroups.length+' 组已完成');
     }catch {toast('评论导出失败，请检查浏览器存储后重试')}
     finally {button.disabled=false}
   }
