@@ -1,0 +1,219 @@
+'use strict';
+
+// Keep pasted images as local blobs, separate from the existing issue flags.
+const bodyComments=(()=>{
+  let database;
+  function openDB() {
+    if (!database) database=new Promise((resolve,reject)=>{
+      const req=indexedDB.open('fur-animal-scaling:body-comments',1);
+      req.onupgradeneeded=()=>{
+        const store=req.result.createObjectStore('comments',{keyPath:'id',autoIncrement:true});
+        store.createIndex('card','card');
+      };
+      req.onsuccess=()=>resolve(req.result);
+      req.onerror=()=>reject(req.error);
+    });
+    return database;
+  }
+  async function query(mode,operation) {
+    const db=await openDB();
+    return new Promise((resolve,reject)=>{
+      const tx=db.transaction('comments',mode);
+      const req=operation(tx.objectStore('comments'));
+      tx.oncomplete=()=>resolve(req.result);
+      tx.onabort=()=>reject(tx.error);
+    });
+  }
+  function shortcut(x) {
+    const btn=node('button','comment-link','评论');
+    btn.dataset.card=x.card_id;
+    btn.setAttribute('aria-label','查看或添加评论 · '+x.name);
+    btn.onclick=()=>showDetail(x,true);
+    query('readonly',s=>s.index('card').count(x.card_id))
+      .then(n=>setCount(btn,n)).catch(()=>{ /* Show storage errors in the editor. */ });
+    return btn;
+  }
+  function setCount(btn,n) {
+    btn.textContent=n?'评论 '+n:'评论';
+    btn.classList.toggle('has-comments',n>0);
+  }
+  function mount(parent,card) {
+    const dialog=$('#detail');
+    const panel=node('section','comments');
+    const title=node('label','comment-title','评论');
+    const input=node('textarea');
+    input.id='comment-text';
+    title.htmlFor=input.id;
+    input.rows=3;
+    input.placeholder='写下评论，也可以直接粘贴截图…';
+    const editor=node('div','comment-editor');
+    const previews=node('div','comment-images');
+    const toolbar=node('div','comment-tools');
+    const picker=node('input');
+    picker.type='file';picker.accept='image/*';picker.multiple=true;picker.hidden=true;
+    const add=node('button','attach','＋ 添加图片');
+    const cancel=node('button','','取消编辑');
+    const save=node('button','save-comment','保存评论');
+    const status=node('div','comment-status');
+    status.setAttribute('role','status');
+    const list=node('div','comment-list');
+    toolbar.append(picker,add,cancel,save);
+    editor.append(input,previews,toolbar);
+    panel.append(title,editor,status,list);
+    parent.append(panel);
+
+    let entries=[], editing=null, files=[], busy=false, loaded=false;
+    const urls=new Set();
+    function clearImages(container) {
+      for (const img of container.querySelectorAll('img')) {
+        URL.revokeObjectURL(img.src);
+        urls.delete(img.src);
+      }
+      container.replaceChildren();
+    }
+    function images(container,items,removable=false) {
+      clearImages(container);
+      items.forEach((file,i)=>{
+        const wrap=node('div','comment-thumb');
+        const view=node('button','view-image');
+        const img=node('img');
+        img.alt='查看附图 '+(i+1);
+        img.src=URL.createObjectURL(file);
+        urls.add(img.src);
+        view.append(img);
+        view.onclick=()=>{
+          const zoom=node('dialog','comment-zoom');
+          const close=node('button','close','×');
+          close.setAttribute('aria-label','关闭大图');
+          zoom.append(img.cloneNode(),close);
+          document.body.append(zoom);
+          zoom.onclick=()=>zoom.close();
+          zoom.onclose=()=>zoom.remove();
+          zoom.showModal();
+        };
+        wrap.append(view);
+        if (removable) {
+          const remove=node('button','remove-image','×');
+          remove.setAttribute('aria-label','移除附图 '+(i+1));
+          remove.onclick=()=>{files.splice(i,1);refresh()};
+          wrap.append(remove);
+        }
+        container.append(wrap);
+      });
+    }
+    function dirty() {
+      return editing ? input.value!==editing.text || files.length!==editing.files.length ||
+        files.some((f,i)=>f!==editing.files[i]) : Boolean(input.value.trim()||files.length);
+    }
+    function update() {
+      save.disabled=busy || !loaded || !(input.value.trim()||files.length);
+      input.readOnly=busy;
+      cancel.hidden=!editing;
+      save.textContent=editing?'保存修改':'保存评论';
+      for (const btn of panel.querySelectorAll('button:not(.save-comment)')) btn.disabled=busy;
+    }
+    function refresh() {
+      images(previews,files,true);
+      update();
+    }
+    function edit(entry) {
+      editing=entry;
+      input.value=entry?.text||'';
+      files=entry?[...entry.files]:[];
+      status.textContent='';
+      refresh();
+      if (entry) input.focus();
+    }
+    function attach(items) {
+      if (busy) return;
+      const pics=[...items].filter(f=>f.type.startsWith('image/'));
+      if (!pics.length) {status.textContent='请选择图片文件';return}
+      files.push(...pics);
+      status.textContent='';
+      refresh();
+    }
+    add.onclick=()=>picker.click();
+    picker.onchange=()=>{if (picker.files.length) attach(picker.files);picker.value=''};
+    input.oninput=update;
+    cancel.onclick=()=>edit(null);
+    dialog.onpaste=e=>{
+      const clipboard=e.clipboardData;
+      if (!clipboard) return;
+      const pics=[...clipboard.files].filter(f=>f.type.startsWith('image/'));
+      if (!pics.length) {
+        for (const item of clipboard.items||[]) {
+          if (item.kind==='file' && item.type.startsWith('image/')) {
+            const file=item.getAsFile();
+            if (file) pics.push(file);
+          }
+        }
+      }
+      if (pics.length) {e.preventDefault();attach(pics)}
+    };
+    function draw() {
+      clearImages(list);
+      title.textContent=entries.length?'评论 · '+entries.length:'评论';
+      for (const btn of all('.comment-link')) {
+        if (btn.dataset.card===card) setCount(btn,entries.length);
+      }
+      for (const entry of entries.slice().sort((a,b)=>b.time-a.time)) {
+        const row=node('article','comment');
+        const head=node('div','comment-head');
+        const change=node('button','','编辑');
+        const del=node('button','','删除');
+        head.append(node('time','',new Date(entry.time).toLocaleString('zh-CN')),change,del);
+        change.onclick=()=>{
+          if (!dirty() || confirm('放弃当前未保存的内容？')) edit(entry);
+        };
+        del.onclick=()=>{
+          if (confirm('删除这条评论和附图？')) write(entry,true);
+        };
+        row.append(head);
+        if (entry.text) row.append(node('div','comment-text',entry.text));
+        if (entry.files.length) {
+          const group=node('div','comment-images');
+          images(group,entry.files);
+          row.append(group);
+        }
+        list.append(row);
+      }
+    }
+    async function write(entry,remove=false) {
+      busy=true;
+      update();
+      status.textContent=remove?'正在删除…':'正在保存…';
+      try {
+        const id=await query('readwrite',s=>remove?s.delete(entry.id):s.put(entry));
+        if (!remove) entry.id=id;
+        entries=entries.filter(c=>c.id!==entry.id);
+        if (!remove) entries.push(entry);
+        if (!remove || editing?.id===entry.id) edit(null);
+        draw();
+        status.textContent=remove?'评论已删除':'已保存到此浏览器';
+      } catch {
+        status.textContent='操作失败，请检查浏览器存储权限和剩余空间后重试';
+      } finally {
+        busy=false;
+        update();
+      }
+    }
+    save.onclick=()=>write({...editing,card,text:input.value,files,time:Date.now()});
+    update();
+    query('readonly',s=>s.index('card').getAll(card)).then(rows=>{
+      if (!panel.isConnected) return;
+      entries=rows;
+      loaded=true;
+      draw();
+      update();
+    }).catch(()=>{status.textContent='无法读取评论，请允许浏览器存储后刷新'});
+    return {
+      input,
+      canClose:()=>!busy && (!dirty() || confirm('评论还没有保存，确定放弃吗？')),
+      dispose(){
+        dialog.onpaste=null;
+        for (const url of urls) URL.revokeObjectURL(url);
+      }
+    };
+  }
+  return {mount,shortcut};
+})();

@@ -154,8 +154,8 @@ function cardView(x) {
   if (x.kind!=='body') return card;
   const wrapper=node('div','body-card');
   const footer=node('div','body-footer');
-  if (x.systemCount) footer.append(node('span','hair-count',x.systemCount+' 个系统'));
-  footer.append(issueButton(x));
+  if (x.systemCount) meta.insertBefore(node('span','hair-count',x.systemCount+' 个系统'),meta.lastChild);
+  footer.append(bodyComments.shortcut(x),issueButton(x));
   wrapper.append(card,footer);
   return wrapper;
 }
@@ -233,7 +233,8 @@ function toast(message) {
   const t=$('#toast');t.textContent=message;t.classList.add('show');
   setTimeout(()=>t.classList.remove('show'),2000);
 }
-function showDetail(x) {
+let comments;
+function showDetail(x,focusComment=false) {
   all('.visual video').forEach(v=>v.pause());
   const shell=node('div','detail-grid'),left=node('div','detail-media'),right=node('div','detail-body');
   shell.append(left,right);
@@ -255,6 +256,7 @@ function showDetail(x) {
     const actions=node('div','issue-actions');
     actions.append(issueButton(x,true),node('span','','仅保存在此浏览器'));
     right.append(actions);
+    comments=bodyComments.mount(right,x.card_id);
     row(right,'网格',levels[x.level]+' · '+format(x.tris));
     row(right,'白模动作',x.action||'待补动作',x.action);
     for (const alias of x.body_aliases||[]) row(right,'已合并的原卡片',node('code','',alias.card_id),alias.card_id);
@@ -303,10 +305,20 @@ function showDetail(x) {
   }
   $('#detail').showModal();
   $('#detail').scrollTop=0;
+  if (focusComment) comments.input.focus();
 }
-$('#detail .close').onclick=()=>$('#detail').close();
-$('#detail').onclick=e=>{if(e.target===$('#detail'))$('#detail').close()};
-$('#detail').onclose=()=>{$('#detail-content').replaceChildren();watchVideos()};
+function closeDetail() {
+  if (!comments || comments.canClose()) $('#detail').close();
+}
+$('#detail .close').onclick=closeDetail;
+$('#detail').onclick=e=>{if(e.target===$('#detail'))closeDetail()};
+$('#detail').oncancel=e=>{e.preventDefault();closeDetail()};
+$('#detail').onclose=()=>{
+  comments?.dispose();
+  comments=null;
+  $('#detail-content').replaceChildren();
+  watchVideos();
+};
 function reset() {
   state.family='';
   for(const id of controls) $('#'+id).value='';
