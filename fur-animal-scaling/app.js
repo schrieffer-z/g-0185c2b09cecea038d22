@@ -142,7 +142,6 @@ function cardView(x) {
     tag=format(x.tris);
     note=x.needs_review?'待复核':levels[x.level];
     sub=familyName(x.family)+' · '+(x.action || '待补动作');
-    if (x.systemCount) visual.append(node('span','hair-count',x.systemCount+' 个系统'));
   } else if (x.kind==='seed') {
     tag=x.systems.length+' 个系统';
     sub='来源 · '+x.source_name;
@@ -154,7 +153,10 @@ function cardView(x) {
   card.onclick=()=>showDetail(x);
   if (x.kind!=='body') return card;
   const wrapper=node('div','body-card');
-  wrapper.append(card,issueButton(x));
+  const footer=node('div','body-footer');
+  if (x.systemCount) footer.append(node('span','hair-count',x.systemCount+' 个系统'));
+  footer.append(issueButton(x));
+  wrapper.append(card,footer);
   return wrapper;
 }
 function watchVideos() {
