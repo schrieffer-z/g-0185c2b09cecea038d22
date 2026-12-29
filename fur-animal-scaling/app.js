@@ -29,7 +29,9 @@ function syncIssue(id) {
   for (const btn of all('.issue-button')) {
     if (!id || btn.dataset.id===id) updateIssueButton(btn,hasIssue(btn.dataset.id));
   }
-  if ($('#review').value==='issue') render({keepLimit:true});
+  if (id) displayActions.refresh(id);
+  else render({keepLimit:true});
+  if (id && $('#review').value==='issue') render({keepLimit:true});
 }
 function issueButton(x,detail=false) {
   const btn=node('button','issue-button');
@@ -156,6 +158,7 @@ function cardView(x) {
   const footer=node('div','body-footer');
   if (x.systemCount) meta.insertBefore(node('span','hair-count',x.systemCount+' 个系统'),meta.lastChild);
   footer.append(bodyComments.shortcut(x),issueButton(x));
+  info.append(displayActions.badge(x));
   wrapper.append(card,footer);
   return wrapper;
 }
@@ -182,6 +185,7 @@ function render({more=false,keepLimit=false}={}) {
   $('#kicker').textContent=seed?'SHARED FUR':state.type==='product'?'SYNTHETIC ASSETS':'STARTING ASSETS';
   $('#search').placeholder=seed?'搜索系统、发射面、来源或 ID':body?'搜索动物、展示动作或 ID':'搜索名称或 ID';
   $('#admit').hidden=!body;
+  displayActions.updateExport();
   const shortlist=state.level==='high' && $('#hair').value==='with' && $('#review').value==='candidate';
   $('#admit').setAttribute('aria-pressed',String(shortlist));
   for (const id of ['levels','action','review','hair']) $('#'+id).hidden=!body;
@@ -256,9 +260,10 @@ function showDetail(x,focusComment=false) {
     const actions=node('div','issue-actions');
     actions.append(issueButton(x,true),node('span','','仅保存在此浏览器'));
     right.append(actions);
+    displayActions.mount(right,x);
     comments=bodyComments.mount(right,x.card_id);
     row(right,'网格',levels[x.level]+' · '+format(x.tris));
-    row(right,'白模动作',x.action||'待补动作',x.action);
+    row(right,'当前动作 ID',x.action||'待补动作',x.action);
     for (const alias of x.body_aliases||[]) row(right,'已合并的原卡片',node('code','',alias.card_id),alias.card_id);
     if (x.systemCount) {
       const link=node('a','',x.systemCount+' 个 · 查看来源工程 ↗');
@@ -314,6 +319,7 @@ $('#detail .close').onclick=closeDetail;
 $('#detail').onclick=e=>{if(e.target===$('#detail'))closeDetail()};
 $('#detail').oncancel=e=>{e.preventDefault();closeDetail()};
 $('#detail').onclose=()=>{
+  displayActions.close();
   comments?.dispose();
   comments=null;
   $('#detail-content').replaceChildren();
@@ -332,6 +338,7 @@ $('#admit').onclick=()=>{
   $('#review').value='candidate';
   render();
 };
+$('#export-actions').onclick=displayActions.download;
 $('#reset').onclick=()=>{reset();state.level='all';render()};
 $('#mobile-family').onchange=e=>setFamily(e.target.value);
 for (const id of controls) $('#'+id).oninput=()=>render();
@@ -343,6 +350,7 @@ async function loadJson(url) {
 }
 loadJson(isPublic?'data/assets.json?v=1222':'/api/assets').then(snapshot=>{
   data=snapshot;
+  displayActions.start();
   const params=new URLSearchParams(location.search);
   if (Object.keys(labels).includes(params.get('type'))) state.type=params.get('type');
   if (all('[data-level]').some(el=>el.dataset.level===params.get('level'))) state.level=params.get('level');

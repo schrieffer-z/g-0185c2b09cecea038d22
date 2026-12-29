@@ -198,3 +198,14 @@ aside{border-right:0;border-bottom:1px solid #dfe7df;padding:0 0 14px;display:fl
 .comment-zoom{width:fit-content;max-width:96vw;max-height:94vh;background:#f5f6f2;cursor:zoom-out}
 .comment-zoom img{display:block;max-width:96vw;max-height:94vh;object-fit:contain}
 @media(max-width:540px){.comment-editor textarea{font-size:16px}.comment-link{padding:6px 2px}.comment-tools{gap:3px}.comments .save-comment{padding:8px}.body-card .meta{font-size:9px}}
+
+.action-picker{margin-top:14px;padding:12px;background:#f4f8f4;border-radius:9px;color:#305440;font-size:12px}
+.action-heading{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:9px 0 5px}
+.action-heading label{font-size:13px;font-weight:600}
+.action-heading button{border:none;background:none;color:#34664a;font-size:12px;padding:3px;cursor:pointer;text-decoration:underline}
+.playing{overflow-wrap:anywhere;line-height:1.5}
+#display-action{width:100%;min-width:0;font-size:12px;padding:9px 6px;color:#203e2c;text-overflow:ellipsis}
+.action-hint,.action-rule{overflow-wrap:anywhere;margin-top:5px;line-height:1.55;color:#506c5b}
+.action-hint.on-hold,.action-status.paused{color:#87501c}
+.action-status{margin-top:7px;font-size:11px;color:#246344;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#export-actions{background:#24523e;color:white;cursor:pointer;padding:8px 10px;border:0;border-radius:7px;font-size:12px}

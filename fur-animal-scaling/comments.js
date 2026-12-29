@@ -3,6 +3,14 @@
 // Keep pasted images as local blobs, separate from the existing issue flags.
 const bodyComments=(()=>{
   let database;
+  const channel=typeof BroadcastChannel==='function'?new BroadcastChannel('fur-animal-scaling:comments'):null;
+  if (channel) channel.onmessage=async ({data:id})=>{
+    try {
+      const n=await count(id);
+      displayActions.countChanged(id,n);
+      for (const btn of all('.comment-link')) if (btn.dataset.card===id) setCount(btn,n);
+    } catch { /* The editor and export verify browser storage separately. */ }
+  };
   function openDB() {
     if (!database) database=new Promise((resolve,reject)=>{
       const req=indexedDB.open('fur-animal-scaling:body-comments',1);
@@ -24,16 +32,20 @@ const bodyComments=(()=>{
       tx.onabort=()=>reject(tx.error);
     });
   }
+  function count(id) {
+    return query('readonly',s=>s.index('card').count(id));
+  }
   function shortcut(x) {
     const btn=node('button','comment-link','评论');
     btn.dataset.card=x.card_id;
     btn.setAttribute('aria-label','查看或添加评论 · '+x.name);
     btn.onclick=()=>showDetail(x,true);
-    query('readonly',s=>s.index('card').count(x.card_id))
+    count(x.card_id)
       .then(n=>setCount(btn,n)).catch(()=>{ /* Show storage errors in the editor. */ });
     return btn;
   }
   function setCount(btn,n) {
+    displayActions.countChanged(btn.dataset.card,n);
     btn.textContent=n?'评论 '+n:'评论';
     btn.classList.toggle('has-comments',n>0);
   }
@@ -152,6 +164,7 @@ const bodyComments=(()=>{
     };
     function draw() {
       clearImages(list);
+      displayActions.countChanged(card,entries.length);
       title.textContent=entries.length?'评论 · '+entries.length:'评论';
       for (const btn of all('.comment-link')) {
         if (btn.dataset.card===card) setCount(btn,entries.length);
@@ -184,6 +197,7 @@ const bodyComments=(()=>{
       status.textContent=remove?'正在删除…':'正在保存…';
       try {
         const id=await query('readwrite',s=>remove?s.delete(entry.id):s.put(entry));
+        channel?.postMessage(card);
         if (!remove) entry.id=id;
         entries=entries.filter(c=>c.id!==entry.id);
         if (!remove) entries.push(entry);
@@ -215,5 +229,5 @@ const bodyComments=(()=>{
       }
     };
   }
-  return {mount,shortcut};
+  return {mount,shortcut,count};
 })();
