@@ -433,7 +433,7 @@ async function loadJson(url) {
   if (!response.ok) throw Error(response.status);
   return response.json();
 }
-loadJson(isPublic?'data/assets.json?v=55dd868f081b':'/api/assets').then(snapshot=>{
+loadJson(isPublic?'data/assets.json?v=bba02255c332':'/api/assets').then(snapshot=>{
   data=snapshot;
   indexGroups(data.entries);
   displayActions.start();

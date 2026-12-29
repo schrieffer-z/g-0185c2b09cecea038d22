@@ -7,7 +7,7 @@ const displayActions=(()=>{
   let catalog,loading,current;
   const key=x=>prefix+x.card_id+':'+x.sha256;
   function load(){
-    if (!loading) loading=loadJson('data/actions.json?v=55dd868f081b')
+    if (!loading) loading=loadJson('data/actions.json?v=bba02255c332')
       .then(result=>catalog=result).catch(error=>{loading=null;throw error});
     return loading;
   }
