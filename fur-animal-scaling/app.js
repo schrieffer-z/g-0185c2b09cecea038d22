@@ -13,6 +13,50 @@ function node(tag, className, text) {
   if (text !== undefined) el.textContent = text;
   return el;
 }
+const issuePrefix='fur-animal-scaling:body-issue:';
+function hasIssue(id) {
+  try {return localStorage.getItem(issuePrefix+id)==='1'}
+  catch {return false}
+}
+function updateIssueButton(btn,marked) {
+  btn.setAttribute('aria-pressed',String(marked));
+  btn.title=marked?'取消标记':'标记有问题';
+  btn.setAttribute('aria-label',btn.title+' · '+btn.dataset.name);
+  btn.textContent=btn.classList.contains('detail-issue') ? btn.title : (marked?'有问题':'标记问题');
+}
+function syncIssue(id) {
+  if (!data || state.type!=='body') return;
+  for (const btn of all('.issue-button')) {
+    if (!id || btn.dataset.id===id) updateIssueButton(btn,hasIssue(btn.dataset.id));
+  }
+  if ($('#review').value==='issue') render({keepLimit:true});
+}
+function issueButton(x,detail=false) {
+  const btn=node('button','issue-button');
+  btn.dataset.id=x.card_id;
+  btn.dataset.name=x.name;
+  if (detail) btn.classList.add('detail-issue');
+  updateIssueButton(btn,hasIssue(x.card_id));
+  btn.onclick=()=>{
+    const key=issuePrefix+x.card_id;
+    const marked=hasIssue(x.card_id);
+    try {
+      if (marked) localStorage.removeItem(key);
+      else localStorage.setItem(key,'1');
+    } catch {
+      if (detail) btn.nextElementSibling.textContent='无法保存，请允许浏览器存储';
+      else toast('无法保存标记，请允许浏览器存储');
+      return;
+    }
+    syncIssue(x.card_id);
+    if (!detail) toast(marked?'已取消标记':'已标记有问题，仅保存在此浏览器');
+  };
+  return btn;
+}
+window.addEventListener('storage',e=>{
+  if (e.key===null) syncIssue();
+  else if (e.key.startsWith(issuePrefix)) syncIssue(e.key.slice(issuePrefix.length));
+});
 function mediaUrl(item, media) {
   if (isPublic) return media.publicUrl;
   return '/media/'+item.collection+'/'+encodeURIComponent(item.bundle)+'/'+media.path.split('/').map(encodeURIComponent).join('/')+'?v='+media.sha256;
@@ -39,7 +83,10 @@ function matches(x) {
   if ($('#status').value && x.status !== $('#status').value) return false;
   if (x.kind === 'body') {
     if ($('#action').value && motion(x.action) !== $('#action').value) return false;
-    if ($('#review').value && x.needs_review !== ($('#review').value==='review')) return false;
+    const review=$('#review').value;
+    if (review==='issue') {
+      if (!hasIssue(x.card_id)) return false;
+    } else if (review && x.needs_review !== (review==='review')) return false;
     if ($('#hair').value && Boolean(x.systemCount) !== ($('#hair').value==='with')) return false;
   }
   if (x.kind === 'seed' && $('#systems').value && (x.systems.length===1) !== ($('#systems').value==='one')) return false;
@@ -105,7 +152,10 @@ function cardView(x) {
   info.append(meta,node('h3','',x.name),caption);
   card.append(visual,info);
   card.onclick=()=>showDetail(x);
-  return card;
+  if (x.kind!=='body') return card;
+  const wrapper=node('div','body-card');
+  wrapper.append(card,issueButton(x));
+  return wrapper;
 }
 function watchVideos() {
   observer?.disconnect();
@@ -120,9 +170,9 @@ function watchVideos() {
   all('.visual video').forEach(v=>observer.observe(v));
 }
 document.addEventListener('visibilitychange',watchVideos);
-function render(more=false) {
+function render({more=false,keepLimit=false}={}) {
   if (!data) return;
-  if (!more) state.limit=36;
+  if (!more && !keepLimit) state.limit=36;
   const body=state.type==='body', seed=state.type==='seed';
   for (const el of all('.nav')) el.classList.toggle('active',el.dataset.type===state.type);
   $('#revision').textContent='版本 '+(state.type==='product' && data.product_revision || data.revision);
@@ -200,6 +250,9 @@ function showDetail(x) {
   const origin=x.kind==='seed'?'共享库':familyName(x.family);
   right.append(node('span','tag',origin+' / '+labels[x.kind]),node('h2','',x.name),node('p','',x.status));
   if (x.kind==='body') {
+    const actions=node('div','issue-actions');
+    actions.append(issueButton(x,true),node('span','','仅保存在此浏览器'));
+    right.append(actions);
     row(right,'网格',levels[x.level]+' · '+format(x.tris));
     row(right,'白模动作',x.action||'待补动作',x.action);
     for (const alias of x.body_aliases||[]) row(right,'已合并的原卡片',node('code','',alias.card_id),alias.card_id);
@@ -268,7 +321,7 @@ $('#admit').onclick=()=>{
 $('#reset').onclick=()=>{reset();state.level='all';render()};
 $('#mobile-family').onchange=e=>setFamily(e.target.value);
 for (const id of controls) $('#'+id).oninput=()=>render();
-$('#more').onclick=()=>{state.limit+=36;render(true)};
+$('#more').onclick=()=>{state.limit+=36;render({more:true})};
 async function loadJson(url) {
   const response=await fetch(url);
   if (!response.ok) throw Error(response.status);

@@ -153,3 +153,12 @@ aside{border-right:0;border-bottom:1px solid #dfe7df;padding:0 0 14px;display:fl
 .hair-count{position:absolute;left:8px;bottom:8px;padding:3px 7px;color:white;background:#17322bab;border-radius:5px;font-size:10px;pointer-events:none}
 .detail-row a{color:#24523e}
 @media(max-width:540px){.intro{display:none}.top{height:54px}main{padding-top:16px}.layout{gap:10px}.filters{gap:5px}.filters select,#admit{font-size:11px;padding:7px 4px}#context{margin:10px 0}.search-wrap input{min-width:0}.nav{padding:8px 6px}.content-head{margin-bottom:10px}}
+
+.body-card{position:relative;min-width:0;align-self:start}
+.body-card .card{display:block;width:100%}
+.issue-button{display:inline-flex;align-items:center;gap:5px;padding:7px 10px;border:1px solid #dce5de;border-radius:7px;background:#fff;color:#40594b;font-size:12px;line-height:16px;cursor:pointer}
+.issue-button::before{content:"";width:12px;height:14px;background:currentColor;clip-path:polygon(0 0,100% 0,78% 32%,100% 64%,13% 64%,13% 100%,0 100%)}
+.body-card .issue-button{position:absolute;top:8px;right:8px;box-shadow:0 1px 5px #142b2021;font-size:11px;padding:6px 8px}
+.issue-button:hover{color:#a22e21;border-color:#cc897d}
+.issue-button[aria-pressed=true]{color:white;background:#ad392c;border-color:#ad392c}
+.issue-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:14px 0 4px;font-size:12px;color:#63786b}
