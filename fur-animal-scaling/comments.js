@@ -229,5 +229,40 @@ const bodyComments=(()=>{
       }
     };
   }
-  return {mount,shortcut,count};
+  async function download() {
+    const button=$('#export-feedback');
+    if (!data) return;
+    button.disabled=true;
+    try {
+      const entries=await query('readonly',s=>s.getAll());
+      const rows=[];
+      for (const x of data.entries) {
+        if (x.kind!=='body') continue;
+        const comments=[];
+        for (const c of entries.filter(c=>c.card===x.card_id)) {
+          const images=[];
+          for (const file of c.files) {
+            images.push(await new Promise((resolve,reject)=>{
+              const reader=new FileReader();
+              reader.onload=()=>resolve(reader.result);
+              reader.onerror=()=>reject(reader.error);
+              reader.readAsDataURL(file);
+            }));
+          }
+          if (c.text.trim() || images.length) comments.push({id:c.id,time:c.time,text:c.text,images});
+        }
+        if (comments.length) rows.push({card_id:x.card_id,sha256:x.sha256,name:x.name,
+          marked:hasIssue(x.card_id),current:x.action,selected:displayActions.chosen(x),comments});
+      }
+      if (!rows.length) return toast('此浏览器暂无白模评论');
+      const link=node('a');
+      link.download='白模评论-'+Date.now()+'.json';
+      link.href=URL.createObjectURL(new Blob([JSON.stringify({revision:data.revision,rows})],{type:'application/json'}));
+      link.click();
+      setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+      toast('已导出 '+rows.length+' 个白模的评论和附图');
+    }catch {toast('评论导出失败，请检查浏览器存储后重试')}
+    finally {button.disabled=false}
+  }
+  return {mount,shortcut,count,download};
 })();

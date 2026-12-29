@@ -174,5 +174,5 @@ const displayActions=(()=>{
       }).catch(()=>{counts.delete(x.card_id);refresh(x.card_id)});
     }
   });
-  return {mount,badge,start,refresh,countChanged,updateExport,download,close(){current=null}};
+  return {chosen,mount,badge,start,refresh,countChanged,updateExport,download,close(){current=null}};
 })();

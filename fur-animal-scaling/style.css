@@ -208,4 +208,4 @@ aside{border-right:0;border-bottom:1px solid #dfe7df;padding:0 0 14px;display:fl
 .action-hint,.action-rule{overflow-wrap:anywhere;margin-top:5px;line-height:1.55;color:#506c5b}
 .action-hint.on-hold,.action-status.paused{color:#87501c}
 .action-status{margin-top:7px;font-size:11px;color:#246344;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#export-actions{background:#24523e;color:white;cursor:pointer;padding:8px 10px;border:0;border-radius:7px;font-size:12px}
+#export-feedback,#export-actions{background:#24523e;color:white;cursor:pointer;padding:8px 10px;border:0;border-radius:7px;font-size:12px}

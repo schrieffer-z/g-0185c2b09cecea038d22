@@ -184,7 +184,7 @@ function render({more=false,keepLimit=false}={}) {
   $('#section-title').textContent=labels[state.type];
   $('#kicker').textContent=seed?'SHARED FUR':state.type==='product'?'SYNTHETIC ASSETS':'STARTING ASSETS';
   $('#search').placeholder=seed?'搜索系统、发射面、来源或 ID':body?'搜索动物、展示动作或 ID':'搜索名称或 ID';
-  $('#admit').hidden=!body;
+  $('#admit').hidden=$('#export-feedback').hidden=!body;
   displayActions.updateExport();
   const shortlist=state.level==='high' && $('#hair').value==='with' && $('#review').value==='candidate';
   $('#admit').setAttribute('aria-pressed',String(shortlist));
@@ -338,6 +338,7 @@ $('#admit').onclick=()=>{
   $('#review').value='candidate';
   render();
 };
+$('#export-feedback').onclick=bodyComments.download;
 $('#export-actions').onclick=displayActions.download;
 $('#reset').onclick=()=>{reset();state.level='all';render()};
 $('#mobile-family').onchange=e=>setFamily(e.target.value);
