@@ -46,7 +46,7 @@ function issueButton(x,detail=false) {
       if (marked) localStorage.removeItem(key);
       else localStorage.setItem(key,'1');
     } catch {
-      if (detail) btn.nextElementSibling.textContent='无法保存，请允许浏览器存储';
+      if (detail) btn.parentElement.querySelector('span').textContent='无法保存，请允许浏览器存储';
       else toast('无法保存标记，请允许浏览器存储');
       return;
     }
@@ -58,6 +58,50 @@ function issueButton(x,detail=false) {
 window.addEventListener('storage',e=>{
   if (e.key===null) syncIssue();
   else if (e.key.startsWith(issuePrefix)) syncIssue(e.key.slice(issuePrefix.length));
+});
+// Review completion belongs to this version of a white body. Issue flags stay independent.
+const completionPrefix='fur-animal-scaling:body-done:';
+const completionKey=x=>completionPrefix+x.card_id+':'+x.sha256;
+function isDone(x) {
+  try {return localStorage.getItem(completionKey(x))==='1'}
+  catch {return false}
+}
+function paintDone(btn) {
+  const done=isDone(btn.asset);
+  btn.setAttribute('aria-pressed',String(done));
+  btn.title=done?'取消完成':'标记为已完成';
+  btn.setAttribute('aria-label',btn.title+' · '+btn.asset.name);
+}
+function syncDone(key) {
+  if (!data || state.type!=='body') return;
+  for (const btn of all('.done-button')) {
+    if (!key || key===completionKey(btn.asset)) paintDone(btn);
+  }
+  if (['done','todo'].includes($('#review').value)) render({keepLimit:true});
+  else updateProgress();
+}
+function doneButton(x) {
+  const btn=node('button','done-button','已完成');
+  btn.asset=x;
+  paintDone(btn);
+  btn.onclick=()=>{
+    const key=completionKey(x), done=isDone(x);
+    try {
+      if (done) localStorage.removeItem(key);
+      else localStorage.setItem(key,'1');
+    } catch {
+      const note=btn.closest('.issue-actions')?.querySelector('span');
+      if (note) note.textContent='无法保存，请允许浏览器存储';
+      else toast('无法保存完成记录，请允许浏览器存储');
+      return;
+    }
+    syncDone(key);
+    if (!$('#detail').open) toast(done?'已取消完成':'已记录完成，仅保存在此浏览器');
+  };
+  return btn;
+}
+window.addEventListener('storage',e=>{
+  if (e.key===null || e.key.startsWith(completionPrefix)) syncDone(e.key);
 });
 function mediaUrl(item, media) {
   if (isPublic) return media.publicUrl;
@@ -80,7 +124,7 @@ const query = () => $('#search').value.trim().toLowerCase();
 const familyName = key => data.family_names[key] || key || '未分类';
 const systemText = s => [s.id,s.emitter,s.name].join(' ').toLowerCase();
 const format = n => n == null ? '待测' : n.toLocaleString('en-US')+' Tris';
-function matches(x) {
+function matches(x,ignoreCompletion=false) {
   if (x.kind !== state.type) return false;
   if ($('#status').value && x.status !== $('#status').value) return false;
   if (x.kind === 'body') {
@@ -88,6 +132,8 @@ function matches(x) {
     const review=$('#review').value;
     if (review==='issue') {
       if (!hasIssue(x.card_id)) return false;
+    } else if (review==='done' || review==='todo') {
+      if (!ignoreCompletion && isDone(x)!==(review==='done')) return false;
     } else if (review && x.needs_review !== (review==='review')) return false;
     if ($('#hair').value && Boolean(x.systemCount) !== ($('#hair').value==='with')) return false;
   }
@@ -97,6 +143,29 @@ function matches(x) {
 function setFamily(key) {
   state.family=key;
   render();
+}
+// Keep the denominator stable while switching between completed and unfinished cards.
+function updateProgress() {
+  if (state.type!=='body') return;
+  const base=data.entries.filter(x=>matches(x,true));
+  const done=new Set(base.filter(isDone).map(x=>x.card_id));
+  const ratio=items=>items.filter(x=>done.has(x.card_id)).length+'/'+items.length;
+  const family=base.filter(x=>!state.family || state.family===x.family);
+  const level=base.filter(x=>state.level==='all' || state.level===x.level);
+  for (const el of all('[data-level]')) {
+    const text=ratio(family.filter(x=>el.dataset.level==='all'||el.dataset.level===x.level));
+    el.querySelector('b').textContent=text;
+    el.title='已完成 / 总数　'+text;
+  }
+  const buttons=all('#family-list button');
+  for (const option of $('#mobile-family').options) {
+    const key=option.value;
+    const text=ratio(level.filter(x=>!key || x.family===key));
+    buttons[option.index].querySelector('b').textContent=text;
+    option.textContent=(key?familyName(key):'全部类别')+' · '+text;
+  }
+  const visible=level.filter(x=>!state.family || state.family===x.family);
+  $('#progress-count').textContent=' · 已完成 '+ratio(visible);
 }
 function families(items) {
   $('#taxonomy').hidden = $('#mobile-family').hidden = state.type==='seed';
@@ -157,7 +226,7 @@ function cardView(x) {
   const wrapper=node('div','body-card');
   const footer=node('div','body-footer');
   if (x.systemCount) meta.insertBefore(node('span','hair-count',x.systemCount+' 个系统'),meta.lastChild);
-  footer.append(bodyComments.shortcut(x),issueButton(x));
+  footer.append(bodyComments.shortcut(x),issueButton(x),doneButton(x));
   info.append(displayActions.badge(x));
   wrapper.append(card,footer);
   return wrapper;
@@ -190,7 +259,7 @@ function render({more=false,keepLimit=false}={}) {
   $('#admit').setAttribute('aria-pressed',String(shortlist));
   for (const id of ['levels','action','review','hair']) $('#'+id).hidden=!body;
   $('#systems').hidden=!seed;
-  const items=data.entries.filter(matches);
+  const items=data.entries.filter(x=>matches(x));
   const inFamily=x=>!state.family || x.family===state.family;
   const byFamily=items.filter(inFamily);
   for (const el of all('[data-level]')) {
@@ -207,6 +276,13 @@ function render({more=false,keepLimit=false}={}) {
   $('#result-count').textContent=(state.family?familyName(state.family)+' · ':'')+
     (seed?total+' 组 Seed · '+results.reduce((n,x)=>n+x.systems.length,0)+' 个系统':total+' 项资产')+
     (body&&pending?' · '+pending+' 个待复核':'');
+  $('#progress-key').hidden=!body;
+  if (body) {
+    const progress=node('span');
+    progress.id='progress-count';
+    $('#result-count').append(progress);
+    updateProgress();
+  }
   $('#empty').hidden=total>0;
   $('#more').hidden=total<=state.limit;
   const grid=$('#grid');
@@ -258,7 +334,7 @@ function showDetail(x,focusComment=false) {
   right.append(node('span','tag',origin+' / '+labels[x.kind]),node('h2','',x.name),node('p','',x.status));
   if (x.kind==='body') {
     const actions=node('div','issue-actions');
-    actions.append(issueButton(x,true),node('span','','仅保存在此浏览器'));
+    actions.append(issueButton(x,true),doneButton(x),node('span','','仅保存在此浏览器'));
     right.append(actions);
     displayActions.mount(right,x);
     comments=bodyComments.mount(right,x.card_id);

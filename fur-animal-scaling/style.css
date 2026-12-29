@@ -209,3 +209,18 @@ aside{border-right:0;border-bottom:1px solid #dfe7df;padding:0 0 14px;display:fl
 .action-hint.on-hold,.action-status.paused{color:#87501c}
 .action-status{margin-top:7px;font-size:11px;color:#246344;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #export-feedback,#export-actions{background:#24523e;color:white;cursor:pointer;padding:8px 10px;border:0;border-radius:7px;font-size:12px}
+
+/* White-body review progress */
+.done-button{display:inline-flex;justify-content:center;align-items:center;gap:5px;border:1px solid #b9cfc0;background:white;color:#315e45;padding:7px 10px;border-radius:7px;font-size:12px;line-height:16px;cursor:pointer;white-space:nowrap}
+.done-button::before{content:"";box-sizing:border-box;width:13px;height:13px;border:1.4px solid currentColor;border-radius:4px}
+.done-button:hover{border-color:#427952;background:#f0f7f1}
+.done-button[aria-pressed=true]{background:#24583e;border-color:#24583e;color:white}
+.done-button[aria-pressed=true]::before{border:0;background:currentColor;clip-path:polygon(4% 51%,17% 38%,39% 61%,84% 13%,98% 26%,39% 89%)}
+#progress-count{color:#2e6649;font-weight:600;font-variant-numeric:tabular-nums}
+#progress-key{letter-spacing:0;font-weight:400}
+.body-footer{container-type:inline-size;gap:5px}
+.body-footer .done-button{font-size:11px;padding:6px 7px}
+@container (max-width:224px){.body-footer .done-button{width:100%}}
+@media(max-width:850px){.results-line #progress-count{display:inline}}
+@media(max-width:390px){#levels b{font-size:12px}}
+#toast{width:max-content;max-width:calc(100vw - 32px)}
