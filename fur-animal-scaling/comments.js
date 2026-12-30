@@ -35,6 +35,21 @@ const bodyComments=(()=>{
   function count(id) {
     return query('readonly',s=>s.index('card').count(id));
   }
+  // Read only the index keys, including cards beyond the current page.
+  async function totals() {
+    const counts=new Map();
+    await query('readonly',s=>{
+      const req=s.index('card').openKeyCursor();
+      req.onsuccess=()=>{
+        const cursor=req.result;
+        if (!cursor) return;
+        counts.set(cursor.key,(counts.get(cursor.key)||0)+1);
+        cursor.continue();
+      };
+      return req;
+    });
+    return counts;
+  }
   function shortcut(x) {
     const btn=node('button','comment-link','评论');
     btn.dataset.card=x.card_id;
@@ -229,13 +244,36 @@ const bodyComments=(()=>{
       }
     };
   }
+  function exclusion(x) {
+    return {card_id:x.card_id,sha256:x.sha256,name:x.name,level:x.level,family:x.family,marked:true,comments:[]};
+  }
+  function saveJSON(name,payload) {
+    const link=node('a');
+    link.download=name+'-'+Date.now()+'.json';
+    link.href=URL.createObjectURL(new Blob([JSON.stringify(payload)],{type:'application/json'}));
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+  }
+  async function downloadExcluded() {
+    if (!data) return;
+    const button=$('#export-excluded');
+    button.disabled=true;
+    try {
+      const counts=await totals();
+      const excluded=data.entries.filter(x=>x.kind==='body' && hasIssue(x.card_id) && !counts.has(x.card_id)).map(exclusion);
+      if (!excluded.length) return toast('此浏览器暂无未入库白模');
+      saveJSON('白模未入库',{revision:data.revision,excluded});
+      toast('已导出全部 '+excluded.length+' 份未入库白模记录');
+    } catch {toast('清单导出失败，请检查浏览器存储后重试')}
+    finally {button.disabled=false}
+  }
   async function download() {
     const button=$('#export-feedback');
     if (!data) return;
     button.disabled=true;
     try {
       const entries=await query('readonly',s=>s.getAll());
-      const rows=[];
+      const rows=[],excluded=[];
       for (const x of data.entries) {
         if (x.kind!=='body') continue;
         const comments=[];
@@ -253,18 +291,15 @@ const bodyComments=(()=>{
         }
         if (comments.length) rows.push({card_id:x.card_id,sha256:x.sha256,name:x.name,
           marked:hasIssue(x.card_id),current:x.action,selected:displayActions.chosen(x),comments});
+        else if (hasIssue(x.card_id)) excluded.push(exclusion(x));
       }
       const completedGroups=[...groups.values()].filter(g=>g.done)
         .map(({level,family,total})=>({level,family,familyName:familyName(family),total}));
-      if (!rows.length && !completedGroups.length) return toast('此浏览器暂无白模评论或完成记录');
-      const link=node('a');
-      link.download='白模评论-'+Date.now()+'.json';
-      link.href=URL.createObjectURL(new Blob([JSON.stringify({revision:data.revision,rows,completedGroups})],{type:'application/json'}));
-      link.click();
-      setTimeout(()=>URL.revokeObjectURL(link.href),30000);
-      toast('已导出 '+rows.length+' 份评论与附图，'+completedGroups.length+' 组已完成');
+      if (!rows.length && !completedGroups.length && !excluded.length) return toast('此浏览器暂无审核记录');
+      saveJSON('白模评论',{revision:data.revision,rows,completedGroups,excluded});
+      toast('已导出 '+rows.length+' 份评论与附图，'+completedGroups.length+' 组已完成，'+excluded.length+' 份未入库');
     }catch {toast('评论导出失败，请检查浏览器存储后重试')}
     finally {button.disabled=false}
   }
-  return {mount,shortcut,count,download};
+  return {mount,shortcut,count,totals,download,downloadExcluded};
 })();

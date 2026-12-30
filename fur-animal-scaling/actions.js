@@ -27,7 +27,7 @@ const displayActions=(()=>{
   function paintCard(x,el){
     el.classList.toggle('paused',paused(x.card_id));
     const pending=choice(x);
-    el.textContent=paused(x.card_id)?'暂无评论 · 暂不处理':pending?'待替换 · '+pending.name:'';
+    el.textContent=paused(x.card_id)?'未入库 · 无评论':pending?'待替换 · '+pending.name:'';
     el.title=el.textContent;
     el.hidden=!el.textContent;
   }
@@ -47,8 +47,10 @@ const displayActions=(()=>{
   }
   function countChanged(id,n){
     if (counts.get(id)===n) return;
+    const wasExcluded=paused(id);
     counts.set(id,n);
     refresh(id);
+    if (data && wasExcluded!==paused(id)) render({keepLimit:true});
   }
   function mount(parent,x){
     const panel=node('section','action-picker');
@@ -76,7 +78,7 @@ const displayActions=(()=>{
       reset.hidden=!pending;
       select.value=pending?.name||'';
       hint.classList.toggle('on-hold',hold);
-      hint.textContent=hold?'暂不处理 · 保存一条评论后可选择动作。':
+      hint.textContent=hold?'未入库，原件已保留。取消标记或保存评论可恢复入库。':
         failed?'动作清单读取失败，请重新打开详情。':
         !ready?'正在读取动作…':
         !counts.has(id)?'正在核对评论状态…':
@@ -169,10 +171,14 @@ const displayActions=(()=>{
       }
       const x=data.entries.find(item=>item.kind==='body' && key(item)===e.key);
       if (x) bodyComments.count(x.card_id).then(n=>{
-        counts.set(x.card_id,n);
+        countChanged(x.card_id,n);
         refresh(x.card_id);
-      }).catch(()=>{counts.delete(x.card_id);refresh(x.card_id)});
+      }).catch(()=>{$('#storage-warning').hidden=false});
     }
   });
-  return {chosen,mount,badge,start,refresh,countChanged,updateExport,download,close(){current=null}};
+  async function prime(entries){
+    const totals=await bodyComments.totals();
+    for (const x of entries) if (x.kind==='body') counts.set(x.card_id,totals.get(x.card_id)||0);
+  }
+  return {chosen,paused,prime,mount,badge,start,refresh,countChanged,updateExport,download,close(){current=null}};
 })();

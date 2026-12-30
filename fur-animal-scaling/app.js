@@ -16,7 +16,7 @@ function node(tag, className, text) {
 const issuePrefix='fur-animal-scaling:body-issue:';
 function hasIssue(id) {
   try {return localStorage.getItem(issuePrefix+id)==='1'}
-  catch {return false}
+  catch {$('#storage-warning').hidden=false;return false}
 }
 function updateIssueButton(btn,marked) {
   btn.setAttribute('aria-pressed',String(marked));
@@ -25,13 +25,12 @@ function updateIssueButton(btn,marked) {
   btn.textContent=btn.classList.contains('detail-issue') ? btn.title : (marked?'有问题':'标记问题');
 }
 function syncIssue(id) {
-  if (!data || state.type!=='body') return;
+  if (!data) return;
   for (const btn of all('.issue-button')) {
     if (!id || btn.dataset.id===id) updateIssueButton(btn,hasIssue(btn.dataset.id));
   }
   if (id) displayActions.refresh(id);
-  else render({keepLimit:true});
-  if (id && $('#review').value==='issue') render({keepLimit:true});
+  render({keepLimit:true});
 }
 function issueButton(x,detail=false) {
   const btn=node('button','issue-button');
@@ -51,7 +50,7 @@ function issueButton(x,detail=false) {
       return;
     }
     syncIssue(x.card_id);
-    if (!detail) toast(marked?'已取消标记':'已标记有问题，仅保存在此浏览器');
+    if (!detail) toast(marked?'已取消标记':displayActions.paused(x.card_id)?'已移入「未入库」，原件已保留':'已标记有问题，仅保存在此浏览器');
   };
   return btn;
 }
@@ -132,7 +131,10 @@ function matches(x) {
   if (x.kind === 'body') {
     if ($('#action').value && motion(x.action) !== $('#action').value) return false;
     const review=$('#review').value;
-    if (review==='issue') {
+    if (review==='excluded') {
+      if (!displayActions.paused(x.card_id)) return false;
+    } else if (displayActions.paused(x.card_id)) return false;
+    else if (review==='issue') {
       if (!hasIssue(x.card_id)) return false;
     } else if (review==='done' || review==='todo') {
       if (groups.get(groupKey(x.level,x.family))?.done!==(review==='done')) return false;
@@ -158,7 +160,7 @@ function updateProgress() {
   const ratio=items=>items.filter(g=>g.done).length+'/'+items.length;
   const scope=[levels[state.level],state.family && familyName(state.family)].filter(Boolean).join(' · ');
   $('#group-title').textContent=scope || '全部白模';
-  $('#group-note').textContent=group ? '整组 '+group.total+' 份 · '+levels[state.level]+'已完成 '+ratio(inLevel)+' 组'
+  $('#group-note').textContent=group ? '库内 '+(group.total-group.excluded)+' 份 · 未入库 '+group.excluded+' 份 · '+levels[state.level]+'已完成 '+ratio(inLevel)+' 组'
     : inScope.length ? '已完成 '+ratio(inScope)+' 组 · '+(state.level==='all'?'请选择具体档位':'请选择动物类别')
     : '该档位没有此类别的白模';
   btn.hidden=!group;
@@ -267,7 +269,21 @@ function render({more=false,keepLimit=false}={}) {
   $('#section-title').textContent=labels[state.type];
   $('#kicker').textContent=seed?'SHARED FUR':state.type==='product'?'SYNTHETIC ASSETS':'STARTING ASSETS';
   $('#search').placeholder=seed?'搜索系统、发射面、来源或 ID':body?'搜索动物、展示动作或 ID':'搜索名称或 ID';
-  $('#admit').hidden=$('#export-feedback').hidden=!body;
+  const excludedView=body && $('#review').value==='excluded';
+  $('#admit').hidden=$('#excluded').hidden=$('#export-feedback').hidden=!body;
+  $('#export-excluded').hidden=!excludedView;
+  $('#excluded').setAttribute('aria-pressed',String(excludedView));
+  let available=0, excluded=0;
+  for (const group of groups.values()) group.excluded=0;
+  for (const x of data.entries) {
+    if (x.kind!=='body') continue;
+    if (!displayActions.paused(x.card_id)) {available++;continue}
+    excluded++;
+    const group=groups.get(groupKey(x.level,x.family));
+    if (group) group.excluded++;
+  }
+  $('.nav[data-type="body"] b').textContent=$('#stats .stat strong').textContent=available;
+  $('#excluded').textContent='未入库（'+excluded+'）';
   displayActions.updateExport();
   const shortlist=state.level==='high' && $('#hair').value==='with' && $('#review').value==='candidate';
   $('#admit').setAttribute('aria-pressed',String(shortlist));
@@ -284,12 +300,12 @@ function render({more=false,keepLimit=false}={}) {
   families(scoped);
   const results=scoped.filter(inFamily);
   $('#context').hidden=!body&&!seed;
-  $('#context').textContent=body?'入库流程　① 白模去重　② 关闭毛发，渲染一个动作　③ 判断毛发是否进入共享 Seed 库。入库候选仅显示同工程有毛发系统、已选动作且无需复核的高模。':'所有动物共用同一套毛发库。来源用于追溯，打开卡片可查看发射面和每个系统的 ID。';
+  $('#context').textContent=excludedView?'仅标记问题且没有评论的白模保留原件和预览，不计入资产库。取消标记或保存评论后恢复入库。标记与评论仅保存在当前浏览器。':body?'入库流程　① 白模去重　② 关闭毛发，渲染一个动作　③ 判断毛发是否进入共享 Seed 库。入库候选仅显示同工程有毛发系统、已选动作且无需复核的高模。':'所有动物共用同一套毛发库。来源用于追溯，打开卡片可查看发射面和每个系统的 ID。';
   const total=results.length;
   const pending=results.filter(x=>x.needs_review).length;
   $('#result-count').textContent=(state.family?familyName(state.family)+' · ':'')+
-    (seed?total+' 组 Seed · '+results.reduce((n,x)=>n+x.systems.length,0)+' 个系统':total+' 项资产')+
-    (body&&pending?' · '+pending+' 个待复核':'');
+    (seed?total+' 组 Seed · '+results.reduce((n,x)=>n+x.systems.length,0)+' 个系统':excludedView?total+' 份未入库':total+' 项资产')+
+    (body&&!excludedView&&pending?' · '+pending+' 个待复核':'');
   updateProgress();
   $('#empty').hidden=total>0;
   $('#more').hidden=total<=state.limit;
@@ -422,6 +438,14 @@ $('#admit').onclick=()=>{
   $('#review').value='candidate';
   render();
 };
+$('#excluded').onclick=()=>{
+  const show=$('#review').value!=='excluded';
+  reset();
+  state.level='all';
+  if (show) $('#review').value='excluded';
+  render();
+};
+$('#export-excluded').onclick=bodyComments.downloadExcluded;
 $('#export-feedback').onclick=bodyComments.download;
 $('#export-actions').onclick=displayActions.download;
 $('#reset').onclick=()=>{reset();state.level='all';render()};
@@ -433,7 +457,9 @@ async function loadJson(url) {
   if (!response.ok) throw Error(response.status);
   return response.json();
 }
-loadJson(isPublic?'data/assets.json?v=bba02255c332':'/api/assets').then(snapshot=>{
+loadJson(isPublic?'data/assets.json?v=bba02255c332':'/api/assets').then(async snapshot=>{
+  try {await displayActions.prime(snapshot.entries)}
+  catch {$('#storage-warning').hidden=false}
   data=snapshot;
   indexGroups(data.entries);
   displayActions.start();

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>动物资产库 · Fur Animal Scaling</title>
-<link rel="stylesheet" href="style.css?v=1229-7">
-<script defer src="actions.js?v=bba02255c332"></script>
-<script defer src="comments.js?v=1229-7"></script>
-<script defer src="app.js?v=bba02255c332"></script>
+<link rel="stylesheet" href="style.css?v=1230-exclusion1">
+<script defer src="actions.js?v=1230-exclusion1"></script>
+<script defer src="comments.js?v=1230-exclusion1"></script>
+<script defer src="app.js?v=1230-exclusion1"></script>
 </head>
 <body data-public="true">
 <header class="top">
@@ -39,16 +39,18 @@
     <button data-level="low">低模<b></b><small>0 – 29,999</small></button>
     <button data-level="all">全部<b></b><small>所有面数</small></button>
    </div>
-   <p id="context"></p>
+   <p id="context"></p><p id="storage-warning" role="alert" hidden>无法核对白模标记或评论，未入库统计可能不完整。请允许浏览器存储后刷新。</p>
    <div class="filters">
     <button id="admit" title="高模、同工程已登记毛发系统、展示动作已核对且无待复核标记">入库候选</button>
+    <button id="excluded" aria-pressed="false" title="查看所有仅标记问题且无评论的白模">未入库</button>
+    <button id="export-excluded" hidden title="下载全部未入库白模的清单，不含评论和附图">导出未入库清单</button>
     <select id="mobile-family" aria-label="动物类别"></select>
     <select id="action" aria-label="筛选展示动作"><option value="">全部动作</option><option value="walk">行走</option><option value="run">跑动</option><option value="idle">待机</option><option value="other">其他动作</option></select>
     <select id="hair" aria-label="同工程毛发系统"><option value="">全部毛发记录</option><option value="with">有登记毛发系统</option><option value="without">未登记毛发系统</option></select>
     <select id="systems" aria-label="毛发系统数量"><option value="">全部系统数</option><option value="one">单系统</option><option value="many">多系统</option></select>
-    <select id="review" aria-label="白模审阅"><option value="">全部审阅状态</option><option value="candidate">白模候选</option><option value="review">待复核</option><option value="issue">有问题</option><option value="done">已完成的组</option><option value="todo">未完成的组</option></select>
+    <select id="review" aria-label="白模审阅"><option value="">全部库内白模</option><option value="candidate">白模候选</option><option value="review">待复核</option><option value="issue">库内有问题</option><option value="excluded">未入库</option><option value="done">已完成的组</option><option value="todo">未完成的组</option></select>
     <select id="status" aria-label="预览状态"><option value="">全部预览状态</option><option>已渲染</option><option>未渲染</option></select>
-    <button id="export-feedback" title="下载此浏览器全部白模的评论、附图、完成记录及评论对应的问题标记和动作选择，仅保存到本机">导出评论、附图和进度</button>
+    <button id="export-feedback" title="下载此浏览器全部白模的评论、附图、完成记录、未入库清单及评论对应的问题标记和动作选择，仅保存到本机">导出评论、附图和进度</button>
     <button id="export-actions" hidden title="导出所有待替换的白模动作，不包含评论和图片">导出动作选择</button>
     <button id="reset">清除筛选</button>
    </div>

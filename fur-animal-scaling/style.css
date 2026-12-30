@@ -148,11 +148,11 @@ aside{border-right:0;border-bottom:1px solid #dfe7df;padding:0 0 14px;display:fl
  .empty{padding:42px 12px}
 }
 
-#admit{background:white;border:1px solid #c9dbcc;border-radius:7px;font-size:12px;color:#285b42;padding:8px 12px;cursor:pointer}
-#admit[aria-pressed=true]{background:#dcece0;border-color:#6d977a}
+:is(#admit,#excluded){background:white;border:1px solid #c9dbcc;border-radius:7px;font-size:12px;color:#285b42;padding:8px 12px;cursor:pointer}
+:is(#admit,#excluded)[aria-pressed=true]{background:#dcece0;border-color:#6d977a}
 .hair-count{padding:3px 7px;color:#365e4a;background:#eaf2ea;border-radius:5px;font-size:10px;white-space:nowrap}
 .detail-row a{color:#24523e}
-@media(max-width:540px){.intro{display:none}.top{height:54px}main{padding-top:16px}.layout{gap:10px}.filters{gap:5px}.filters select,#admit{font-size:11px;padding:7px 4px}#context{margin:10px 0}.search-wrap input{min-width:0}.nav{padding:8px 6px}.content-head{margin-bottom:10px}}
+@media(max-width:540px){.intro{display:none}.top{height:54px}main{padding-top:16px}.layout{gap:10px}.filters{gap:5px}.filters select,:is(#admit,#excluded){font-size:11px;padding:7px 4px}#context{margin:10px 0}.search-wrap input{min-width:0}.nav{padding:8px 6px}.content-head{margin-bottom:10px}}
 
 .body-card{min-width:0;align-self:start;background:white;border:1px solid #e7ede7;border-radius:10px;overflow:hidden}
 .body-card .card:hover{transform:none;box-shadow:none;background:#f7faf7}
@@ -208,7 +208,7 @@ aside{border-right:0;border-bottom:1px solid #dfe7df;padding:0 0 14px;display:fl
 .action-hint,.action-rule{overflow-wrap:anywhere;margin-top:5px;line-height:1.55;color:#506c5b}
 .action-hint.on-hold,.action-status.paused{color:#87501c}
 .action-status{margin-top:7px;font-size:11px;color:#246344;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#export-feedback,#export-actions{background:#24523e;color:white;cursor:pointer;padding:8px 10px;border:0;border-radius:7px;font-size:12px}
+#export-feedback,#export-actions,#export-excluded{background:#24523e;color:white;cursor:pointer;padding:8px 10px;border:0;border-radius:7px;font-size:12px}
 
 /* White-body review progress */
 .done-button{display:inline-flex;justify-content:center;align-items:center;gap:5px;border:1px solid #b9cfc0;background:white;color:#315e45;padding:7px 10px;border-radius:7px;font-size:12px;line-height:16px;cursor:pointer;white-space:nowrap}
@@ -224,3 +224,5 @@ aside{border-right:0;border-bottom:1px solid #dfe7df;padding:0 0 14px;display:fl
 #levels .group-checked[aria-pressed=true] b:before{color:#b5f5c7}
 @media(max-width:730px){#group-note{display:block;margin:3px 0 0}#group-progress{padding:10px}#group-done{padding:9px 10px}}
 #toast{width:max-content;max-width:calc(100vw - 32px)}
+
+#storage-warning{color:#964420;font-size:13px}
