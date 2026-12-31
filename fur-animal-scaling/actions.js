@@ -16,7 +16,7 @@ const displayActions=(()=>{
     catch {return ''}
   }
   function paused(id){
-    return hasIssue(id) && counts.get(id)===0;
+    return hasIssue(id) && (counts.has(id) ? counts.get(id)===0 : publishedExclusions.has(id));
   }
   function choice(x){
     const name=chosen(x);
@@ -78,7 +78,7 @@ const displayActions=(()=>{
       reset.hidden=!pending;
       select.value=pending?.name||'';
       hint.classList.toggle('on-hold',hold);
-      hint.textContent=hold?'未入库，原件已保留。取消标记或保存评论可恢复入库。':
+      hint.textContent=hold?'未入库，原件已保留。取消标记或保存评论可在此浏览器恢复显示。':
         failed?'动作清单读取失败，请重新打开详情。':
         !ready?'正在读取动作…':
         !counts.has(id)?'正在核对评论状态…':

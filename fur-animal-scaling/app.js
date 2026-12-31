@@ -14,9 +14,14 @@ function node(tag, className, text) {
   return el;
 }
 const issuePrefix='fur-animal-scaling:body-issue:';
+// Keep the published library and the reviewer's local changes separate.
+const publishedExclusions=new Set();
 function hasIssue(id) {
-  try {return localStorage.getItem(issuePrefix+id)==='1'}
-  catch {$('#storage-warning').hidden=false;return false}
+  try {
+    const value=localStorage.getItem(issuePrefix+id);
+    if (value!==null) return value==='1';
+  } catch {$('#storage-warning').hidden=false}
+  return publishedExclusions.has(id);
 }
 function updateIssueButton(btn,marked) {
   btn.setAttribute('aria-pressed',String(marked));
@@ -42,7 +47,8 @@ function issueButton(x,detail=false) {
     const key=issuePrefix+x.card_id;
     const marked=hasIssue(x.card_id);
     try {
-      if (marked) localStorage.removeItem(key);
+      if (marked && publishedExclusions.has(x.card_id)) localStorage.setItem(key,'0');
+      else if (marked) localStorage.removeItem(key);
       else localStorage.setItem(key,'1');
     } catch {
       if (detail) btn.parentElement.querySelector('span').textContent='无法保存，请允许浏览器存储';
@@ -300,7 +306,7 @@ function render({more=false,keepLimit=false}={}) {
   families(scoped);
   const results=scoped.filter(inFamily);
   $('#context').hidden=!body&&!seed;
-  $('#context').textContent=excludedView?'仅标记问题且没有评论的白模保留原件和预览，不计入资产库。取消标记或保存评论后恢复入库。标记与评论仅保存在当前浏览器。':body?'入库流程　① 白模去重　② 关闭毛发，渲染一个动作　③ 判断毛发是否进入共享 Seed 库。入库候选仅显示同工程有毛发系统、已选动作且无需复核的高模。':'所有动物共用同一套毛发库。来源用于追溯，打开卡片可查看发射面和每个系统的 ID。';
+  $('#context').textContent=excludedView?'仅标记问题且没有评论的白模保留原件和预览，不计入资产库。取消标记或保存评论可在此浏览器恢复显示。正式库更新需导出审核记录并同步。':body?'入库流程　① 白模去重　② 关闭毛发，渲染一个动作　③ 判断毛发是否进入共享 Seed 库。入库候选仅显示同工程有毛发系统、已选动作且无需复核的高模。':'所有动物共用同一套毛发库。来源用于追溯，打开卡片可查看发射面和每个系统的 ID。';
   const total=results.length;
   const pending=results.filter(x=>x.needs_review).length;
   $('#result-count').textContent=(state.family?familyName(state.family)+' · ':'')+
@@ -457,7 +463,13 @@ async function loadJson(url) {
   if (!response.ok) throw Error(response.status);
   return response.json();
 }
-loadJson(isPublic?'data/assets.json?v=bba02255c332':'/api/assets').then(async snapshot=>{
+loadJson(isPublic?'data/assets.json?v=c8052b9d0850':'/api/assets').then(async snapshot=>{
+  // Include retained records for the review view and group history only.
+  for (const x of snapshot.excludedBodies||[]) {
+    if (x.kind!=='body') continue;
+    publishedExclusions.add(x.card_id);
+    snapshot.entries.push(x);
+  }
   try {await displayActions.prime(snapshot.entries)}
   catch {$('#storage-warning').hidden=false}
   data=snapshot;
