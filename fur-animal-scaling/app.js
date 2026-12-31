@@ -19,7 +19,7 @@ const publishedExclusions=new Set();
 function hasIssue(id) {
   try {
     const value=localStorage.getItem(issuePrefix+id);
-    if (value!==null) return value==='1';
+    if (value!==null) return value==='1' || value.startsWith('open:');
   } catch {$('#storage-warning').hidden=false}
   return publishedExclusions.has(id);
 }
@@ -49,7 +49,7 @@ function issueButton(x,detail=false) {
     try {
       if (marked && publishedExclusions.has(x.card_id)) localStorage.setItem(key,'0');
       else if (marked) localStorage.removeItem(key);
-      else localStorage.setItem(key,'1');
+      else localStorage.setItem(key,bodyComments.hasHistory(x.card_id)?'open:'+x.sha256:'1');
     } catch {
       if (detail) btn.parentElement.querySelector('span').textContent='无法保存，请允许浏览器存储';
       else toast('无法保存标记，请允许浏览器存储');
@@ -463,13 +463,16 @@ async function loadJson(url) {
   if (!response.ok) throw Error(response.status);
   return response.json();
 }
-loadJson(isPublic?'data/assets.json?v=c8052b9d0850':'/api/assets').then(async snapshot=>{
+loadJson(isPublic?'data/assets.json?v=1231-resolved1':'/api/assets').then(async snapshot=>{
   // Include retained records for the review view and group history only.
   for (const x of snapshot.excludedBodies||[]) {
     if (x.kind!=='body') continue;
     publishedExclusions.add(x.card_id);
     snapshot.entries.push(x);
   }
+  try {
+    await bodyComments.resolveHistory(snapshot.resolvedFeedback,snapshot.entries);
+  } catch {$('#storage-warning').hidden=false}
   try {await displayActions.prime(snapshot.entries)}
   catch {$('#storage-warning').hidden=false}
   data=snapshot;

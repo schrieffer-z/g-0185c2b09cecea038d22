@@ -226,3 +226,9 @@ aside{border-right:0;border-bottom:1px solid #dfe7df;padding:0 0 14px;display:fl
 #toast{width:max-content;max-width:calc(100vw - 32px)}
 
 #storage-warning{color:#964420;font-size:13px}
+
+.comment-link.resolved{color:#427157}
+.comment-link.resolved:before{clip-path:polygon(0 50%,12% 38%,39% 65%,88% 9%,100% 21%,40% 90%)}
+.comment-history{margin-top:12px;border-top:1px solid #dce7de;padding-top:10px}
+.comment-history summary{cursor:pointer;color:#486552;font-weight:600}
+.comment-history .comment:last-child{border:0}

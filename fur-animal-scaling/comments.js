@@ -32,27 +32,60 @@ const bodyComments=(()=>{
       tx.onabort=()=>reject(tx.error);
     });
   }
-  function count(id) {
-    return query('readonly',s=>s.index('card').count(id));
+  // Only exact matches with a published repair are history. The local records stay intact.
+  const archived=new Set(), historyCards=new Set();
+  const hasHistory=card=>historyCards.has(card);
+  const recordKey=c=>JSON.stringify([c.card,c.id,c.time]);
+  const isHistory=c=>archived.has(recordKey(c));
+  async function fingerprint(c) {
+    const meta=JSON.stringify([c.card,c.id,c.time,c.text,c.files.map(f=>f.size)]);
+    const bytes=await new Blob([meta,...c.files]).arrayBuffer();
+    const digest=await crypto.subtle.digest('SHA-256',bytes);
+    return Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
   }
-  // Read only the index keys, including cards beyond the current page.
+  async function resolveHistory(receipts,bodies) {
+    if (!receipts) return;
+    const entries=await query('readonly',s=>s.getAll());
+    const versions=new Map(bodies.filter(x=>x.kind==='body').map(x=>[x.card_id,x.sha256]));
+    const matches=[];
+    for (const entry of entries) {
+      try {matches.push(await fingerprint(entry))}
+      catch {matches.push(null);$('#storage-warning').hidden=false}
+    }
+    const resolvedMarks=new Set(), fresh=new Set();
+    entries.forEach((c,i)=>{
+      const marked=receipts[matches[i]];
+      if (typeof marked!=='boolean') {fresh.add(c.card);return}
+      archived.add(recordKey(c));
+      historyCards.add(c.card);
+      if (marked) resolvedMarks.add(c.card);
+    });
+    // Only close legacy flags or those raised on an earlier model revision.
+    for (const card of resolvedMarks) {
+      if (!versions.has(card) || fresh.has(card) || publishedExclusions.has(card)) continue;
+      const key=issuePrefix+card;
+      try {
+        const value=localStorage.getItem(key);
+        if (value==='1' || (value?.startsWith('open:') && value!=='open:'+versions.get(card))) {
+          localStorage.setItem(key,'0');
+        }
+      } catch {$('#storage-warning').hidden=false}
+    }
+  }
+  function count(id) {
+    if (!hasHistory(id)) return query('readonly',s=>s.index('card').count(id));
+    return query('readonly',s=>s.index('card').getAll(id)).then(rows=>rows.filter(c=>!isHistory(c)).length);
+  }
   async function totals() {
     const counts=new Map();
-    await query('readonly',s=>{
-      const req=s.index('card').openKeyCursor();
-      req.onsuccess=()=>{
-        const cursor=req.result;
-        if (!cursor) return;
-        counts.set(cursor.key,(counts.get(cursor.key)||0)+1);
-        cursor.continue();
-      };
-      return req;
-    });
+    for (const c of await query('readonly',s=>s.getAll())) {
+      if (!isHistory(c)) counts.set(c.card,(counts.get(c.card)||0)+1);
+    }
     return counts;
   }
   function shortcut(x) {
     const btn=node('button','comment-link','评论');
-    btn.dataset.card=x.card_id;
+    btn.dataset.card=x.card_id;btn.dataset.name=x.name;
     btn.setAttribute('aria-label','查看或添加评论 · '+x.name);
     btn.onclick=()=>showDetail(x,true);
     count(x.card_id)
@@ -61,7 +94,11 @@ const bodyComments=(()=>{
   }
   function setCount(btn,n) {
     displayActions.countChanged(btn.dataset.card,n);
-    btn.textContent=n?'评论 '+n:'评论';
+    const done=!n && hasHistory(btn.dataset.card) && !hasIssue(btn.dataset.card);
+    btn.classList.toggle('resolved',done);
+    btn.setAttribute('aria-label',(done?'已修复，查看历史评论或添加评论':'查看或添加评论')+' · '+btn.dataset.name);
+    btn.title=done?'查看已修复的历史评论或添加新评论':'查看或添加评论';
+    btn.textContent=n?'评论 '+n:done?'已修复':'评论';
     btn.classList.toggle('has-comments',n>0);
   }
   function mount(parent,card) {
@@ -86,7 +123,11 @@ const bodyComments=(()=>{
     const list=node('div','comment-list');
     toolbar.append(picker,add,cancel,save);
     editor.append(input,previews,toolbar);
-    panel.append(title,editor,status,list);
+    const history=node('details','comment-history');
+    const summary=node('summary'),past=node('div','history-list');
+    history.hidden=true;
+    history.append(summary,past);
+    panel.append(title,editor,status,list,history);
     parent.append(panel);
 
     let entries=[], editing=null, files=[], busy=false, loaded=false;
@@ -179,17 +220,23 @@ const bodyComments=(()=>{
     };
     function draw() {
       clearImages(list);
-      displayActions.countChanged(card,entries.length);
-      title.textContent=entries.length?'评论 · '+entries.length:'评论';
+      clearImages(past);
+      const active=entries.filter(c=>!isHistory(c)).length;
+      history.hidden=active===entries.length;
+      summary.textContent='已修复的历史评论（'+(entries.length-active)+'）';
+      displayActions.countChanged(card,active);
+      title.textContent=active?'评论 · '+active:'评论';
       for (const btn of all('.comment-link')) {
-        if (btn.dataset.card===card) setCount(btn,entries.length);
+        if (btn.dataset.card===card) setCount(btn,active);
       }
       for (const entry of entries.slice().sort((a,b)=>b.time-a.time)) {
         const row=node('article','comment');
         const head=node('div','comment-head');
         const change=node('button','','编辑');
         const del=node('button','','删除');
-        head.append(node('time','',new Date(entry.time).toLocaleString('zh-CN')),change,del);
+        const resolved=isHistory(entry);
+        head.append(node('time','',new Date(entry.time).toLocaleString('zh-CN')));
+        if (!resolved) head.append(change,del);
         change.onclick=()=>{
           if (!dirty() || confirm('放弃当前未保存的内容？')) edit(entry);
         };
@@ -203,7 +250,7 @@ const bodyComments=(()=>{
           images(group,entry.files);
           row.append(group);
         }
-        list.append(row);
+        (resolved?past:list).append(row);
       }
     }
     async function write(entry,remove=false) {
@@ -273,10 +320,10 @@ const bodyComments=(()=>{
     button.disabled=true;
     try {
       const entries=await query('readonly',s=>s.getAll());
-      const rows=[],excluded=[];
+      const rows=[],excluded=[],resolvedRows=[];
       for (const x of data.entries) {
         if (x.kind!=='body') continue;
-        const comments=[];
+        const comments=[],previous=[];
         for (const c of entries.filter(c=>c.card===x.card_id)) {
           const images=[];
           for (const file of c.files) {
@@ -287,19 +334,20 @@ const bodyComments=(()=>{
               reader.readAsDataURL(file);
             }));
           }
-          if (c.text.trim() || images.length) comments.push({id:c.id,time:c.time,text:c.text,images});
+          if (c.text.trim() || images.length) (isHistory(c)?previous:comments).push({id:c.id,time:c.time,text:c.text,images});
         }
+        if (previous.length) resolvedRows.push({card_id:x.card_id,name:x.name,comments:previous});
         if (comments.length) rows.push({card_id:x.card_id,sha256:x.sha256,name:x.name,
           marked:hasIssue(x.card_id),current:x.action,selected:displayActions.chosen(x),comments});
         else if (hasIssue(x.card_id)) excluded.push(exclusion(x));
       }
       const completedGroups=[...groups.values()].filter(g=>g.done)
         .map(({level,family,total})=>({level,family,familyName:familyName(family),total}));
-      if (!rows.length && !completedGroups.length && !excluded.length) return toast('此浏览器暂无审核记录');
-      saveJSON('白模评论',{revision:data.revision,rows,completedGroups,excluded});
-      toast('已导出 '+rows.length+' 份评论与附图，'+completedGroups.length+' 组已完成，'+excluded.length+' 份未入库');
+      if (!rows.length && !resolvedRows.length && !completedGroups.length && !excluded.length) return toast('此浏览器暂无审核记录');
+      saveJSON('白模评论',{revision:data.revision,rows,resolvedRows,completedGroups,excluded});
+      toast('已导出当前反馈 '+rows.length+' 份，已修复 '+resolvedRows.length+' 份，未入库 '+excluded.length+' 份');
     }catch {toast('评论导出失败，请检查浏览器存储后重试')}
     finally {button.disabled=false}
   }
-  return {mount,shortcut,count,totals,download,downloadExcluded};
+  return {mount,shortcut,count,totals,download,downloadExcluded,resolveHistory,hasHistory};
 })();
