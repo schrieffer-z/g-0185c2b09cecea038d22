@@ -3,8 +3,8 @@ const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
 const labels = {body:'白模',seed:'毛发 Seed',other:'其他',product:'合成资产'};
 const levels = {high:'高模',medium:'中模',low:'低模',unknown:'待测'};
-const state = {type:'body',level:'high',family:'',limit:36};
-const controls = ['action','hair','systems','review','status','search'];
+const state = {type:'body',level:'high',family:'',limit:36,admit:false};
+const controls = ['systems','review','status','search'];
 const isPublic = document.body.dataset.public === 'true';
 let data, observer;
 function node(tag, className, text) {
@@ -121,12 +121,6 @@ function choose(item) {
     video:item.media.clayMotion || item.media.project_video || item.media.video || values.find(m=>m.path.endsWith('.mp4'))
   };
 }
-function motion(name) {
-  if (/walk|行走|步行/i.test(name)) return 'walk';
-  if (/run|trot|sprint|gallop|canter|跑/i.test(name)) return 'run';
-  if (/idle|rest|stand|待机/i.test(name)) return 'idle';
-  return 'other';
-}
 const query = () => $('#search').value.trim().toLowerCase();
 const familyName = key => data.family_names[key] || key || '未分类';
 const systemText = s => [s.id,s.emitter,s.name].join(' ').toLowerCase();
@@ -135,17 +129,18 @@ function matches(x) {
   if (x.kind !== state.type) return false;
   if ($('#status').value && x.status !== $('#status').value) return false;
   if (x.kind === 'body') {
-    if ($('#action').value && motion(x.action) !== $('#action').value) return false;
     const review=$('#review').value;
     if (review==='excluded') {
       if (!displayActions.paused(x.card_id)) return false;
     } else if (displayActions.paused(x.card_id)) return false;
-    else if (review==='issue') {
+    else if (review==='repaired') {
+      if (!displayActions.isRepaired(x.card_id)) return false;
+    } else if (review==='issue') {
       if (!hasIssue(x.card_id)) return false;
     } else if (review==='done' || review==='todo') {
       if (groups.get(groupKey(x.level,x.family))?.done!==(review==='done')) return false;
     } else if (review && x.needs_review !== (review==='review')) return false;
-    if ($('#hair').value && Boolean(x.systemCount) !== ($('#hair').value==='with')) return false;
+    if (state.admit && (!x.systemCount || !x.action)) return false;
   }
   if (x.kind === 'seed' && $('#systems').value && (x.systems.length===1) !== ($('#systems').value==='one')) return false;
   return !query() || x.searchText.includes(query());
@@ -154,9 +149,18 @@ function setFamily(key) {
   state.family=key;
   render();
 }
+function viewingRepairs() {
+  return state.type==='body' && $('#review').value==='repaired';
+}
 function updateProgress() {
   const panel=$('#group-progress');
-  panel.hidden=state.type!=='body';
+  panel.hidden=state.type!=='body' || viewingRepairs();
+  if (viewingRepairs()) {
+    for (const el of all('[data-level]')) {
+      el.classList.remove('group-checked');
+      el.removeAttribute('title');
+    }
+  }
   if (panel.hidden) return;
   const group=currentGroup(), btn=$('#group-done');
   const allGroups=[...groups.values()];
@@ -233,13 +237,13 @@ function cardView(x) {
   let tag=labels[x.kind], note=x.status, sub=familyName(x.family)+' · '+x.bundle.slice(0,8);
   if (x.kind==='body') {
     tag=format(x.tris);
-    note=x.needs_review?'待复核':levels[x.level];
+    note=x.needs_review && !viewingRepairs()?'待复核':levels[x.level];
     sub=familyName(x.family)+' · '+(x.action || '待补动作');
   } else if (x.kind==='seed') {
     tag=x.systems.length+' 个系统';
     sub='来源 · '+x.source_name;
   } else if (x.review_status) note=x.source_verifier_reward===0?'制作校验未通过':'待审阅';
-  meta.append(node('span','kind',tag),node('span',x.needs_review?'flag':'',note));
+  meta.append(node('span','kind',tag),node('span',x.needs_review && !viewingRepairs()?'flag':'',note));
   const caption=node('div','sub',sub);caption.title=sub;
   info.append(meta,node('h3','',x.name),caption);
   card.append(visual,info);
@@ -270,30 +274,39 @@ function render({more=false,keepLimit=false}={}) {
   if (!data) return;
   if (!more && !keepLimit) state.limit=36;
   const body=state.type==='body', seed=state.type==='seed';
-  for (const el of all('.nav')) el.classList.toggle('active',el.dataset.type===state.type);
+  const repairedView=viewingRepairs();
+  for (const el of all('.nav')) {
+    const active=repairedView?el.id==='repaired':el.dataset.type===state.type;
+    el.classList.toggle('active',active);
+    if (active) el.setAttribute('aria-current','page');
+    else el.removeAttribute('aria-current');
+  }
   $('#revision').textContent='版本 '+(state.type==='product' && data.product_revision || data.revision);
-  $('#section-title').textContent=labels[state.type];
-  $('#kicker').textContent=seed?'SHARED FUR':state.type==='product'?'SYNTHETIC ASSETS':'STARTING ASSETS';
+  $('#section-title').textContent=repairedView?'已修复白模':labels[state.type];
+  $('#kicker').textContent=repairedView?'REPAIRED ASSETS':seed?'SHARED FUR':state.type==='product'?'SYNTHETIC ASSETS':'STARTING ASSETS';
   $('#search').placeholder=seed?'搜索系统、发射面、来源或 ID':body?'搜索动物、展示动作或 ID':'搜索名称或 ID';
   const excludedView=body && $('#review').value==='excluded';
-  $('#admit').hidden=$('#excluded').hidden=$('#export-feedback').hidden=!body;
+  $('#admit').hidden=$('#excluded').hidden=!body || repairedView;
+  $('#export-feedback').hidden=!body;
   $('#export-excluded').hidden=!excludedView;
   $('#excluded').setAttribute('aria-pressed',String(excludedView));
-  let available=0, excluded=0;
+  let available=0, excluded=0, repaired=0;
   for (const group of groups.values()) group.excluded=0;
   for (const x of data.entries) {
     if (x.kind!=='body') continue;
+    if (displayActions.isRepaired(x.card_id)) repaired++;
     if (!displayActions.paused(x.card_id)) {available++;continue}
     excluded++;
     const group=groups.get(groupKey(x.level,x.family));
     if (group) group.excluded++;
   }
   $('.nav[data-type="body"] b').textContent=$('#stats .stat strong').textContent=available;
+  $('#repaired b').textContent=repaired;
   $('#excluded').textContent='未入库（'+excluded+'）';
   displayActions.updateExport();
-  const shortlist=state.level==='high' && $('#hair').value==='with' && $('#review').value==='candidate';
-  $('#admit').setAttribute('aria-pressed',String(shortlist));
-  for (const id of ['levels','action','review','hair']) $('#'+id).hidden=!body;
+  if (!body || state.level!=='high' || $('#review').value!=='candidate') state.admit=false;
+  $('#admit').setAttribute('aria-pressed',String(state.admit));
+  for (const id of ['levels','review']) $('#'+id).hidden=!body;
   $('#systems').hidden=!seed;
   const items=data.entries.filter(matches);
   const inFamily=x=>!state.family || x.family===state.family;
@@ -306,12 +319,12 @@ function render({more=false,keepLimit=false}={}) {
   families(scoped);
   const results=scoped.filter(inFamily);
   $('#context').hidden=!body&&!seed;
-  $('#context').textContent=excludedView?'仅标记问题且没有评论的白模保留原件和预览，不计入资产库。取消标记或保存评论可在此浏览器恢复显示。正式库更新需导出审核记录并同步。':body?'入库流程　① 白模去重　② 关闭毛发，渲染一个动作　③ 判断毛发是否进入共享 Seed 库。入库候选仅显示同工程有毛发系统、已选动作且无需复核的高模。':'所有动物共用同一套毛发库。来源用于追溯，打开卡片可查看发射面和每个系统的 ID。';
+  $('#context').textContent=repairedView?'这里展示已发布修复版的白模。重新标记或添加新评论后，该白模会移出此页。':excludedView?'仅标记问题且没有评论的白模保留原件和预览，不计入资产库。取消标记或保存评论可在此浏览器恢复显示。正式库更新需导出审核记录并同步。':body?'入库流程　① 白模去重　② 关闭毛发，渲染一个动作　③ 判断毛发是否进入共享 Seed 库。入库候选仅显示同工程有毛发系统、已选动作且无需复核的高模。':'所有动物共用同一套毛发库。来源用于追溯，打开卡片可查看发射面和每个系统的 ID。';
   const total=results.length;
   const pending=results.filter(x=>x.needs_review).length;
   $('#result-count').textContent=(state.family?familyName(state.family)+' · ':'')+
-    (seed?total+' 组 Seed · '+results.reduce((n,x)=>n+x.systems.length,0)+' 个系统':excludedView?total+' 份未入库':total+' 项资产')+
-    (body&&!excludedView&&pending?' · '+pending+' 个待复核':'');
+    (seed?total+' 组 Seed · '+results.reduce((n,x)=>n+x.systems.length,0)+' 个系统':excludedView?total+' 份未入库':repairedView?total+' 份已修复':total+' 项资产')+
+    (body&&!excludedView&&pending?' · '+pending+(repairedView?' 份保留原待复核标记':' 个待复核'):'');
   updateProgress();
   $('#empty').hidden=total>0;
   $('#more').hidden=total<=state.limit;
@@ -321,8 +334,9 @@ function render({more=false,keepLimit=false}={}) {
   watchVideos();
   const params=new URLSearchParams();
   if (!body) params.set('type',state.type);
-  if (body&&state.level!=='high') params.set('level',state.level);
+  if (body && state.level!==(repairedView?'all':'high')) params.set('level',state.level);
   if (state.family) params.set('family',state.family);
+  if (state.admit) params.set('admit','1');
   for (const id of controls) if ($('#'+id).value) params.set(id,$('#'+id).value);
   history.replaceState(null,'',location.pathname+(params.size?'?'+params:'')+location.hash);
 }
@@ -368,6 +382,8 @@ function showDetail(x,focusComment=false) {
     right.append(actions);
     displayActions.mount(right,x);
     comments=bodyComments.mount(right,x.card_id);
+    if (x.body_revision) row(right,'修复批次',x.body_revision);
+    if (x.body_revision && x.needs_review) row(right,'原审核状态','待复核');
     row(right,'网格',levels[x.level]+' · '+format(x.tris));
     row(right,'当前动作 ID',x.action||'待补动作',x.action);
     for (const alias of x.body_aliases||[]) row(right,'已合并的原卡片',node('code','',alias.card_id),alias.card_id);
@@ -432,16 +448,26 @@ $('#detail').onclose=()=>{
   watchVideos();
 };
 function reset() {
+  state.admit=false;
   state.family='';
   for(const id of controls) $('#'+id).value='';
 }
-all('.nav').forEach(btn=>btn.onclick=()=>{state.type=btn.dataset.type;reset();render()});
+all('.nav[data-type]').forEach(btn=>btn.onclick=()=>{state.type=btn.dataset.type;reset();render()});
 all('[data-level]').forEach(btn=>btn.onclick=()=>{state.level=btn.dataset.level;render()});
+function showRepairs() {
+  reset();
+  state.type='body';
+  state.level='all';
+  $('#review').value='repaired';
+  render();
+}
+$('#repaired').onclick=showRepairs;
 $('#admit').onclick=()=>{
+  const show=!state.admit;
   reset();
   state.level='high';
-  $('#hair').value='with';
-  $('#review').value='candidate';
+  state.admit=show;
+  if (show) $('#review').value='candidate';
   render();
 };
 $('#excluded').onclick=()=>{
@@ -454,7 +480,10 @@ $('#excluded').onclick=()=>{
 $('#export-excluded').onclick=bodyComments.downloadExcluded;
 $('#export-feedback').onclick=bodyComments.download;
 $('#export-actions').onclick=displayActions.download;
-$('#reset').onclick=()=>{reset();state.level='all';render()};
+$('#reset').onclick=()=>{
+  if (viewingRepairs()) return showRepairs();
+  reset();state.level='all';render();
+};
 $('#mobile-family').onchange=e=>setFamily(e.target.value);
 for (const id of controls) $('#'+id).oninput=()=>render();
 $('#more').onclick=()=>{state.limit+=36;render({more:true})};
@@ -479,6 +508,7 @@ loadJson(isPublic?'data/assets.json?v=1231-resolved1':'/api/assets').then(async 
   indexGroups(data.entries);
   displayActions.start();
   const params=new URLSearchParams(location.search);
+  state.admit=params.get('admit')==='1';
   if (Object.keys(labels).includes(params.get('type'))) state.type=params.get('type');
   if (all('[data-level]').some(el=>el.dataset.level===params.get('level'))) state.level=params.get('level');
   const initialFamily=params.get('family');
@@ -486,6 +516,7 @@ loadJson(isPublic?'data/assets.json?v=1231-resolved1':'/api/assets').then(async 
     state.family=initialFamily;
   }
   for (const id of controls) $('#'+id).value=params.get(id)||'';
+  if (viewingRepairs() && !params.has('level')) state.level='all';
   const counts=new Map();
   for(const x of data.entries.filter(x=>x.kind==='seed')) counts.set(x.bundle,(counts.get(x.bundle)||0)+x.systems.length);
   for(const x of data.entries) {
@@ -495,7 +526,7 @@ loadJson(isPublic?'data/assets.json?v=1231-resolved1':'/api/assets').then(async 
       familyName(x.source_family||x.family),...(x.systems||[]).map(systemText)].join(' ').toLowerCase();
   }
   const count=kind=>data.entries.filter(x=>x.kind===kind).length;
-  for (const el of all('.nav')) el.querySelector('b').textContent=count(el.dataset.type);
+  for (const el of all('.nav[data-type]')) el.querySelector('b').textContent=count(el.dataset.type);
   for (const [n,label] of [[count('body'),'白模'],[count('seed'),'共享 Seed'],[[...counts.values()].reduce((a,b)=>a+b,0),'毛发系统']]) {
     const el=node('div','stat');el.append(node('strong','',n),node('span','',label));$('#stats').append(el);
   }

@@ -4,6 +4,10 @@
 const displayActions=(()=>{
   const prefix='fur-animal-scaling:display-action:';
   const counts=new Map();
+  const publishedRepairs=new Set();
+  function isRepaired(id){
+    return publishedRepairs.has(id) && !hasIssue(id) && !counts.get(id);
+  }
   let catalog,loading,current;
   const key=x=>prefix+x.card_id+':'+x.sha256;
   function load(){
@@ -47,10 +51,10 @@ const displayActions=(()=>{
   }
   function countChanged(id,n){
     if (counts.get(id)===n) return;
-    const wasExcluded=paused(id);
+    const wasExcluded=paused(id), wasRepaired=isRepaired(id);
     counts.set(id,n);
     refresh(id);
-    if (data && wasExcluded!==paused(id)) render({keepLimit:true});
+    if (data && (wasExcluded!==paused(id) || wasRepaired!==isRepaired(id))) render({keepLimit:true});
   }
   function mount(parent,x){
     const panel=node('section','action-picker');
@@ -177,8 +181,11 @@ const displayActions=(()=>{
     }
   });
   async function prime(entries){
+    for (const x of entries) {
+      if (x.kind==='body' && x.body_revision) publishedRepairs.add(x.card_id);
+    }
     const totals=await bodyComments.totals();
     for (const x of entries) if (x.kind==='body') counts.set(x.card_id,totals.get(x.card_id)||0);
   }
-  return {chosen,paused,prime,mount,badge,start,refresh,countChanged,updateExport,download,close(){current=null}};
+  return {chosen,paused,isRepaired,prime,mount,badge,start,refresh,countChanged,updateExport,download,close(){current=null}};
 })();

@@ -94,10 +94,10 @@ const bodyComments=(()=>{
   }
   function setCount(btn,n) {
     displayActions.countChanged(btn.dataset.card,n);
-    const done=!n && hasHistory(btn.dataset.card) && !hasIssue(btn.dataset.card);
+    const done=displayActions.isRepaired(btn.dataset.card);
     btn.classList.toggle('resolved',done);
-    btn.setAttribute('aria-label',(done?'已修复，查看历史评论或添加评论':'查看或添加评论')+' · '+btn.dataset.name);
-    btn.title=done?'查看已修复的历史评论或添加新评论':'查看或添加评论';
+    btn.title=done && hasHistory(btn.dataset.card)?'查看已修复的历史评论或添加新评论':'查看或添加评论';
+    btn.setAttribute('aria-label',(done?'已修复，':'')+btn.title+' · '+btn.dataset.name);
     btn.textContent=n?'评论 '+n:done?'已修复':'评论';
     btn.classList.toggle('has-comments',n>0);
   }
